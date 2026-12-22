@@ -1,0 +1,26 @@
+# Wheels core files for Quartus (MiSTer template layout).
+# Add new files here by hand, never through the Quartus IDE.
+# The PLL (rtl/pll.qip) is included by sys/pll_q17.qip.
+set_global_assignment -name VERILOG_FILE rtl/wheels_cen.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_timing.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_credit.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_speed.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_course.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_ccar.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_rcar_v.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_rcar_h.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_rcar_prog.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_extplay.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_score.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_audio.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_motor.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_crash.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_sndmix.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_testpat.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_controls.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_srpanel.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_gearosd.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_flip.v
+set_global_assignment -name VERILOG_FILE rtl/wheels_game.v
+set_global_assignment -name SDC_FILE Wheels.sdc
+set_global_assignment -name SYSTEMVERILOG_FILE Wheels.sv
