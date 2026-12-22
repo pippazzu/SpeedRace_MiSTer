@@ -1,0 +1,7 @@
+# The MiSTer framework (this sys/ folder), vendored unchanged.
+# Never edit the files here. To update: copy sys/ from a newer commit of
+# the template, change the two lines below, run scripts/check_sys.py.
+repository https://github.com/MiSTer-devel/Template_MiSTer
+commit e901a9fa6548f4eb024619357b89d48be94fd9f8
+# commit date 3 November 2026 ("hps_io: support for analog RT/LT input");
+# vendored 12 November 2026
