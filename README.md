@@ -5,7 +5,7 @@ MiSTer FPGA core for Taito's Speed Race (1974) and Midway's Wheels (1975), based
 ## Differences
 Wheels is a heavily modified licensed version of Speed Race. Midway added analog acceleration, shifter, on-screen score and timer, and a higher difficulty. Unlike Speed Race, Wheels' green overlay covers the entire screen.
 
-##Implementation
+## Implementation
 - **Wheels** is the board as drawn, all eleven sheets. Where the scans are cut off or unreadable, the join is a parameter, listed in [docs/GAME_TOP.md](docs/GAME_TOP.md).
 - **Speed Race** runs on the same Wheels board. No Speed Race schematic was available, so the differences are stand-ins, not original circuitry, measured from recordings, photos and the service manual: [docs/SPEED_RACE.md](docs/SPEED_RACE.md).
 
