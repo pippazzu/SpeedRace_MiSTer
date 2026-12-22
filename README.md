@@ -7,7 +7,7 @@ Wheels is a heavily modified licensed version of Speed Race. Midway added analog
 
 ## Implementation
 - **Wheels** is the board as drawn, all eleven sheets. Where the scans are cut off or unreadable, the join is a parameter, listed in [docs/GAME_TOP.md](docs/GAME_TOP.md).
-- **Speed Race** runs on the same Wheels board. No Speed Race schematic was available, so the differences are stand-ins, not original circuitry, measured from recordings, photos and the service manual: [docs/SPEED_RACE.md](docs/SPEED_RACE.md).
+- **Speed Race** is the basis of the Wheels board. No Speed Race schematic was available, so the differences are stand-ins, not original circuitry, measured from recordings, photos and the service manual: [docs/SPEED_RACE.md](docs/SPEED_RACE.md).
 
 The games have no CPU, no ROM and no PROM: the whole board is TTL logic plus analog speed and sound circuits, and the cars are diode matrices drawn on the schematics.
 
