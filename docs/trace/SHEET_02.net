@@ -1,0 +1,194 @@
+# Midway Wheels sheet 2: COURSE GENERATION & SPEED CONTROL / VIDEO
+# SUMMATION. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_02_TRACE.md. Format and wire names: docs/NET_NAMES.md. This file
+# holds pins only; scripts/net2v.py makes the names and
+# tests/sheet_02_reference.v.
+#
+# Open readings used here (see the trace, "Unresolved"):
+#   U1  most wire-end labels of the bottom row are blurred; the count bits
+#       are read from the glyph shapes (digit count, overbar) and from the
+#       set of signals sheet 1 makes (only /8(H) /64(H) /256(H) /2(V) /4(V)
+#       /8(V) /64(V) /128(V) /256(V) exist inverted).
+#   U2  J5 and J6: every pin digit is a blot. The data pins are placed so
+#       that the drawn +5 and ground ties load 0x39 (0x38 when the speed
+#       bit is low): 512 - 57 = 455, one line. The other readings give a
+#       course that never stands still, or J6 outputs stuck high.
+#   U3  J6's three outputs: QA on the wire to L6.13 and K6.2 (test point
+#       29, 1/2-inch columns = 16 pixels); QB and QC by drawing order.
+#   U4  E3: the top and bottom input pins both print like 13; one is 10.
+#   U5  the barred label at the 270-ohm resistor and F4.13 is a black blot;
+#       read as /COMPSYNC (sheet 1 makes it), alternatives in the trace.
+#   U6  the label at K1.2 is one blot: no reading; named by the tracer.
+#   U7  CRSBR / CRSBL: placed by sheet 3's probe notes (TP32, TP33).
+#   U8  the top label on B4.6 reads CRMTN (no overbar seen); the C car in
+#       motion signal CAMTN is B4.3 (bottom label and its note).
+#   U9  the output label on the H2 latch reads like ?DG-STY (first glyph
+#       unreadable), the same shapes as sheet 7's input ?DG-STY.
+#   U10 COIN, /IGNTN and CRASH at D3: letters blurred.
+#   U15 the hay-bale gate is printed "K3 7410" (second glyph a closed oval:
+#       3, 8 or 9), but sheet 1 uses K3's other two sections and sheet 8
+#       prints "K3 7410" plainly on the same section. K9 section a is the
+#       only 7410 section free on the board (sheet 5 uses K9's other two).
+#       It was placed there on 19 November 2026; the same day it became the
+#       gate HAYBALE, package not settled, as the ttl-wire-rename skill of
+#       17 November asks ("do not pick a section"). Readings: K9a (the free
+#       section, and K9's troubleshooting line "Missing boundary lines"),
+#       or a misprint elsewhere. Ports a b c y = drawn pins 1 2 13 12.
+#
+# Parts: the four video resistors, the 4.7 MF coupling capacitor and the
+# .01 MF capacitor on J4.6 have no drawn references; each is named after
+# what it connects to.
+
+chip A4 7410
+note A4 one gate (1,2,13 -> 12): the speed bar
+chip B4 7400
+note B4 three gates: the C car in motion latch, the speed pulse TH
+chip C3 74107
+note C3 the other (C car stop)
+chip D3 7427
+note D3 two gates (3,4,5 -> 6 and 1,2,13 -> 12)
+chip E3 7425
+note E3 one half (8-13): car video; two pins print like 13 (trace U4)
+chip E4 7404
+note E4 three (3 -> 4, 11 -> 10, 13 -> 12)
+chip F4 7400
+note F4 three gates (4,5 -> 6; 9,10 -> 8; 12,13 -> 11): video drivers
+chip H2 7400
+note H2 two (the boundary latch)
+chip H3 7402
+note H3 two gates (8,9 -> 10 and 11,12 -> 13); printed like N3
+chip H4 7420
+note H4 one gate (9,10,12,13 -> 8): upper boundary
+chip J4 7425
+note J4 the two boundary bars
+chip J5 74161
+note J5 course counter, low half; pin digits unreadable (trace U2)
+chip J6 74161
+note J6 course counter, high half; pin digits unreadable (trace U2)
+chip J9 7410
+note J9 one gate (1,2,13 -> 12): the course counter's load
+chip K1 7486
+note K1 one gate (1,2 -> 3)
+gate HAYBALE 7410            # drawn "K3 7410", pins 1,2,13 -> 12; U15
+note HAYBALE hay bales; printed K3 (pins 1,2,13 -> 12), which sheet 8 uses; K9a is the only free 7410 section (U15)
+chip K5 7420
+note K5 one gate (9,10,12,13 -> 8): lower boundary
+chip K6 7425
+note K6 one half (1-6): hay bales
+chip K7 7474
+note K7 the other (pins 8-13)
+chip L5 74107
+note L5 both halves (course window; course counter's extra bit)
+chip L6 7400
+note L6 the other three gates
+
+# ---- C car stop: D3, C3 -------------------------------------------------
+net COIN     D3.5 BOARD                     # U10
+net /IGNTN   D3.4 BOARD                     # U10
+net CRASH    D3.3 BOARD                     # U10
+net -        D3.6 C3.13                     # TP16
+net LOSHFT   C3.1 BOARD
+net GND      C3.4
+net /128(V)  C3.12 J4.9 BOARD               # U1; C3's clock, once a frame
+net CASTOP   C3.2 BOARD                     # three labels (top x2, bottom right); TP17
+net -        C3.3 B4.5
+
+# ---- C car in motion and speed: A4, B4, E4 --------------------------------
+net DSPED2   A4.1 BOARD                     # glyphs DSPED2 (lower label)
+net DSPED1   A4.2 BOARD                     # glyphs DSPED1 (upper label)
+net /VRST    A4.13 B4.12 BOARD              # U1
+net [SPEED]  A4.12 B4.2 B4.13 J5.3          # TP18
+net CAMTN    B4.3 B4.4 BOARD                # bottom label, note C CAR IN MOTION; U8
+net CRMTN    B4.6 B4.1 BOARD                # top label; U8
+net -        B4.11 E4.3
+net TH       E4.4 BOARD                     # TP19, note ~ C CAR SPEED
+
+# ---- course counter: J5, J6, J9, L5 ---------------------------------------
+net CLK      J5.2 J6.2 BOARD
+net VCC      J5.1 J6.1 J5.6 J5.7 J5.10 J6.3 J6.4 J6.10 L5.8 L5.11 L5.10   # U2
+net GND      J5.4 J5.5 J6.5 J6.6                                         # U2
+net [LOAD_n] J9.12 J5.9 J6.9                # TP23
+net [J5RCO]  J5.15 J6.7 J9.2                # TP20
+net [J6RCO]  J6.15 L5.9 J9.13               # TP21
+net -        L5.5 J9.1                      # TP22
+net NC       L5.6                           # J5's four outputs and J6.11 (QD) are not drawn
+net [J6QA]   J6.14 K6.2 L6.13               # U3; TP29 by L6.11
+net -        J6.13 K6.4                     # U3
+net -        J6.12 K6.5                     # U3
+
+# ---- course window: L6c, L5a ----------------------------------------------
+net 32(H)    L6.9 BOARD                     # U1
+net 128(H)   L6.10 BOARD                    # U1
+net -        L6.8 L5.13
+net HRST     L5.12 BOARD                    # U1
+net VCC      L5.1
+net GND      L5.4
+net NC       L5.3
+net [WINDOW] L5.2 L6.12 L6.4 F4.10
+
+# ---- course boundaries: J4, H4, K5, H2 ------------------------------------
+net 128(V)   J4.2 BOARD                     # U1
+net 32(V)    J4.1 J4.13 BOARD               # U1
+net /64(V)   J4.4 J4.10 BOARD               # U1
+net 16(V)    J4.5 J4.12 BOARD               # U1
+net VCC      J4.3 J4.11
+part C_J4_6 C .01MF  # .01 MF, from J4.6 to ground
+net CRSBR    J4.6 H4.9 C_J4_6.1 BOARD         # U7; also J4.6's .01 MF
+net /2(V)    H4.12 BOARD                    # U1
+net /4(V)    H4.13 BOARD                    # U1
+net /8(V)    H4.10 BOARD                    # U1
+net [UPPER_n] H4.8 H3.12 H2.13              # TP25: upper boundary line
+net CRSBL    J4.8 K5.13 BOARD               # U7; TP26
+net 8(V)     K5.12 K7.12 HAYBALE.c BOARD        # U1
+net 4(V)     K5.9 BOARD                     # U1
+net 2(V)     K5.10 K7.11 BOARD              # U1
+net [LOWER_n] K5.8 H3.8 H2.9                # TP27: lower boundary line
+net -        H2.11 H2.10
+net ?DG-STY  H2.8 H2.12 HAYBALE.a F4.9 BOARD     # U9: the latch, between the boundaries
+
+# ---- hay bales: K7, HAYBALE (drawn K3), K6, L6b -------------------------------------------
+net VCC      K7.10 K7.13
+net -        K7.9 HAYBALE.b
+net NC       K7.8
+net -        HAYBALE.y K6.1
+net VCC      K6.3
+net -        K6.6 L6.5                      # TP24
+net -        L6.6 E4.13                     # TP30
+
+# ---- car and course video: L6d, H3, E3, K1, D3a ---------------------------
+net [COLUMNS_n] L6.11 H3.11 H3.9            # TP29
+net -        H3.13 E3.13                    # U4
+net -        H3.10 E3.12
+net RCAR     E3.9 BOARD                     # drawn R CAR (R like A)
+net CCAR     E3.10 BOARD                    # U4
+net VCC      E3.11
+net -        E3.8 K1.1                      # TP28
+net [K1_PIN2] K1.2 BOARD                    # U6: label one blot
+net -        K1.3 D3.1
+net VBLNK    D3.2 BOARD                     # U1 (or H BLNK: same gate)
+net HBLNK    D3.13 BOARD                    # U1
+net -        D3.12 E4.11
+
+# ---- video summation: F4, E4f, resistors ----------------------------------
+part R_VID_27K R 2.7K  # 2.7K, from E4.12 to the video bus
+part R_VID_22K R 2.2K  # 2.2K, from F4.11 to the video bus
+part R_VID_820 R 820  # 820 ohm, from F4.6 to the video bus
+part R_VID_270 R 270  # 270 ohm, from the /COMPSYNC wire to the video bus
+part C_VID C 4.7MF  # 4.7 MF, video bus (+, pin 1) to VIDEO OUT (-)
+net -        F4.8 F4.12                     # TP31
+net /COMPSYNC F4.13 R_VID_270.1 BOARD # U5
+net -        F4.11 R_VID_22K.1
+net -        E4.10 F4.5
+net /SCRVID  F4.4 BOARD
+net -        F4.6 R_VID_820.1
+net -        E4.12 R_VID_27K.1
+# The bus joins the four resistors and C_VID's + side; VIDEO OUT (circled
+# 20) is C_VID's - side. Neither touches a chip pin.
+
+# ---- part pins tied to the supply (typed parts, 19 November 2026)
+net GND      C_J4_6.2
+
+# the video bus and VIDEO OUT (circled 20): no chip pin
+net -      R_VID_27K.2 R_VID_22K.2 R_VID_820.2 R_VID_270.2 C_VID.1
+net -      C_VID.2                     # VIDEO OUT, circled 20

@@ -1,0 +1,39 @@
+<misterromdescription>
+	<name>Speed Race</name>
+	<region></region>
+	<homebrew>no</homebrew>
+	<bootleg>no</bootleg>
+	<version>development</version>
+	<alternative></alternative>
+	<platform></platform>
+	<series></series>
+	<year>1974</year>
+	<manufacturer>Taito</manufacturer>
+	<category>Driving</category>
+
+	<setname>speedrace</setname>
+	<mameversion></mameversion>
+	<rbf>speedrace</rbf>
+	<about>Taito Speed Race on the Midway Wheels board (its American version), rebuilt from the Wheels schematics. NOT ORIGINAL CIRCUITRY for the differences: the road fills the screen, the score and a 16-LED time ring are drawn over the picture, a coin starts the game, the pedal is a switch and there is no gear shift.</about>
+
+	<resolution>15kHz</resolution>
+	<rotation>vertical (cw)</rotation>
+	<flip></flip>
+
+	<players>1</players>
+	<joystick></joystick>
+	<special_controls>steering wheel or paddle</special_controls>
+	<num_buttons>4</num_buttons>
+	<buttons names="Gas,Champion,Coin,Next play" default="A,B,Select,Start"/>
+
+	<switches></switches>
+
+	<!-- The board has no PROM and no ROM. The one byte tells the Speed Race
+	     RBF which game to be: 00 Wheels, 01 Speed Race. -->
+	<rom index="1"><part>01</part></rom>
+
+	<nvram></nvram>
+
+	<!-- Install: SpeedRace_YYYYMMDD.rbf in _Arcade/cores/, this file in _Arcade/. -->
+	<remark></remark>
+</misterromdescription>

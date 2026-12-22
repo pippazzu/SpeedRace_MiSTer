@@ -1,0 +1,245 @@
+# Midway Wheels sheet 5: R CAR PROGRAM. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_05_TRACE.md (reviewed by an independent reading the same day: no
+# wiring change, see "Independent review" in the trace). Format and wire names:
+# docs/NET_NAMES.md. This file holds pins only; scripts/net2v.py makes the
+# names and the reference. Parts are written in the typed form (part NAME
+# KIND VALUE, wired by pin) of net2v of 19 November 2026.
+#
+# Open readings used here (see the trace, "Unresolved"; boxes are page
+# pixels in schematics/wheels/wheels-sch-p05.png):
+#   U1  K5 inputs printed CRY 4 (digit drawn like 9), CRY 6 (or 8), CRY 5
+#       (620,880,780,980); taken as sheet 4's CRY4, CRY6, CRY5.
+#   U2  the vertical labels /H SYNC (overline seen, letters blurred) and
+#       H RST (no bar seen) (740,700,840,790); taken as sheet 1's /HSYNC
+#       (M5.8) and HRST (K7.6).
+#   U3  strobe inputs R5, R9, R12, R8, R3: first letter drawn like A, the
+#       digits are blots ((840,2180,940,2230), (1240,2210,1330,2250),
+#       (1650,2245,1720,2275), (2040,2275,2095,2300), (2445,2300,2500,
+#       2325)). Taken as sheet 4's H6 outputs, the same set of five; the
+#       output names RCR 59 / RCR 812 / RCR 3 pair them the same way.
+#   U4  the output by TP86 reads "RCR" + an ink blot (1560,2180,1680,2230);
+#       taken as RCR59 (sheet 3 input), being the NAND of the R5 and R9
+#       groups (TP86 "combination of TP84 and TP85").
+#   U5  the two right-hand inputs (3020,2210,3150,2280) read ADCR 1 and
+#       ADCR 2 with a wide, smudged last glyph (2, 23 or 2B); a bar over
+#       the letters may be an overline merged with bold letters. Named
+#       ADCR1 and ADCR2 here. Likely sheet 11's /ADCAR1 and /ADCAR2 (ADD
+#       CARS); the join is settled when sheet 11 is traced. The same wires
+#       carry the named-wire labels L@200 (ADCR1, H12.1) and L@300 (ADCR2,
+#       H12.12), printed with a filled O like sheet 11's L@200.
+#   U6  the output "20" (2860,2270,2930,2310): first glyph 2 or Z, second
+#       0 or D; destination unknown (sheet 3's input reads a clean "10",
+#       a different label as printed).
+#   U7  the circled test point printed "61" (2630,820,2730,880) is on
+#       matrix row 2, whose probe note is TP81's; read as TP81.
+#
+# Parts: no part on this sheet has a drawn reference; each is named after
+# what it connects to. The 8-unit 15K block (note "BLOCK RESISTOR 8 - 15K
+# 5%") is RB_P1..RB_P5 for the five units used; units 6-8 are drawn with
+# their outer ends free (1430,1130,1580,1270) and are not declared. The
+# layout prints a long resistor-pack outline "RB1" under the 7493 at M12
+# (wheels-ops-p06.png (250,225,420,265)), so this block is probably RB1
+# (review, 19 November 2026; probable, the layout gives no value). The
+# layout also prints "1N914" and "100K" under the 555 at M11.
+#
+# ---- the diode matrix ---------------------------------------------------
+# Here the 74154 outputs drive the columns and the rows are the wired-AND
+# nodes (the opposite of sheet 4). Five row wires, top to bottom at
+# y 857, 913, 970, 1027, 1083, each pulled up to +5 by a 15K unit. Sixteen
+# column wires, column n = L11 output Yn (pins 1-11, 13-17), left to right.
+# A 1N914 joins a row to a column where drawn, anode (dot) on the row,
+# cathode on the column. A row is low while L11 selects one of its columns:
+# row = AND of its columns. net2v models neither diodes nor wired AND: each
+# row net has no chip output and is an input of the reference, which the
+# testbench drives with the AND below from the reference's own L11 outputs.
+#   PROW1 (J9.3)  = Y2 & Y9 & Y11                       (no probe note)
+#   PROW2 (H12.13)= Y0 & Y2 & Y8 & Y15                  (TP81, printed 61)
+#   PROW3 (K11.3) = Y1 & Y3 & Y5 & Y6 & Y11 & Y13       (TP80, inverted)
+#   PROW4 (H12.2) = Y1 & Y2 & Y4 & Y5 & Y7 & Y9 & Y10 & Y12 & Y14   (TP79)
+#   PROW5 (K11.1) = Y6 & Y11 & Y13                      (TP78, inverted)
+# Each row agrees exactly with its probe note; row 1 also agrees with the
+# visible part of TP90 (the complement of 2, 9, 11).
+
+chip F8 7400
+note F8 all four gates: group 1 latch and output (R5), group 2 latch lower half (R9)
+chip F9 7410
+note F9 all three gates: group 1 set/reset (R5), group 2 reset (R9)
+chip H3 7402
+note H3 one gate (2,3 -> 1): group 5 output NOR, RCR3; printed like N3
+chip H8 7400
+note H8 all four gates: group 4 latch and output (R8), RCR812 combine
+chip H9 7410
+note H9 all three gates: group 2 set (R9), group 4 set/reset (R8); printed like N9
+chip H12 7400                 # printed N12
+note H12 two gates (1,2 -> 3 and 13,12 -> 11): matrix rows 4 and 2 gated by ADCR1/ADCR2 (L@200/L@300); printed like N12
+chip J7 7404
+note J7 all six inverters: the five strobe inverters and HSYNC (11 -> 10)
+chip J8 7400
+note J8 all four gates: group 2 latch upper half and output (R9), group 5 latch (R3)
+chip J9 7410
+note J9 two gates (3,4,5 -> 6 and 9,10,11 -> 8): group 5 set/reset (R3); J9.6 also drives the output 20 (U6)
+chip K5 7420
+note K5 one gate (1,2,4,5 -> 6): HRST and CRY4/5/6 trigger the program timer (TP75); CRY digits uncertain (U1)
+chip K8 7400
+note K8 all four gates: group 3 latch and output (R12), RCR59 combine
+chip K9 7410
+note K9 two gates (3,4,5 -> 6 and 9,10,11 -> 8): group 3 set/reset (R12); section a is free here (sheet 2 U15)
+chip K11 7404
+note K11 two inverters (1 -> 2 and 3 -> 4): matrix rows 5 and 3
+chip L11 74154
+note L11 program decoder; outputs drive the 16 diode-matrix columns
+chip M11 555
+note M11 program step timer, monostable about 0.1 s (TP76); 100K, 1 MF, 1N914 on pin 7
+chip M12 7493
+note M12 program counter, free-running 4 bits; QA is ODD (TP77 note ambiguous, U8)
+
+# ---- program clock: K5a, M11 ------------------------------------------------
+net HRST     K5.4 BOARD                     # U2
+net CRY4     K5.5 BOARD                     # U1
+net CRY6     K5.1 BOARD                     # U1
+net CRY5     K5.2 BOARD                     # U1
+net -        K5.6 M11.2                     # TP75; crosses the 100K/1 MF riser without a dot (985,910,1020,945)
+part R_M11_6 R 100K  # 100K, from +5 to the M11.6 node
+part C_M11_6 C 1MF  # 1 MF electrolytic, + on the M11.6 node, - to ground
+part D_M11_7 D 1N914  # 1N914, anode on the M11.6 node, cathode on M11.7
+part C_M11_5 C 0.1MF  # 0.1 MF, from M11.5 to ground
+net -        M11.6 R_M11_6.2 C_M11_6.1 D_M11_7.A   # timing node (analog input of the reference)
+net -        M11.7 D_M11_7.K
+net -        M11.5 C_M11_5.1
+net VCC      M11.4 M11.8
+net GND      M11.1
+
+# ---- program counter: M12 ---------------------------------------------------
+net -        M11.3 M12.14                   # TP76
+net ODD      M12.12 M12.1 L11.23 BOARD      # TP77; note PROGRAM COUNTER ODD
+net -        M12.9 L11.22
+net -        M12.8 L11.21
+net -        M12.11 L11.20
+net VCC      M12.5
+net GND      M12.10 M12.2 M12.3
+
+# ---- program decoder: L11 ---------------------------------------------------
+net VCC      L11.24
+net GND      L11.12 L11.18 L11.19
+
+# ---- diode matrix -------------------------------------------------------------
+part RB_P1 R 15K  # 15K, unit 1 of the block, from +5 to row 1 (J9.3)
+part RB_P2 R 15K  # 15K, unit 2 of the block, from +5 to row 2 (H12.13)
+part RB_P3 R 15K  # 15K, unit 3 of the block, from +5 to row 3 (K11.3)
+part RB_P4 R 15K  # 15K, unit 4 of the block, from +5 to row 4 (H12.2)
+part RB_P5 R 15K  # 15K, unit 5 of the block, from +5 to row 5 (K11.1)
+part D_P1_Y2 D 1N914  # anode on row 1, cathode on L11.3 (Y2)
+part D_P1_Y9 D 1N914  # anode on row 1, cathode on L11.10 (Y9)
+part D_P1_Y11 D 1N914  # anode on row 1, cathode on L11.13 (Y11)
+part D_P2_Y0 D 1N914  # anode on row 2, cathode on L11.1 (Y0)
+part D_P2_Y2 D 1N914  # anode on row 2, cathode on L11.3 (Y2)
+part D_P2_Y8 D 1N914  # anode on row 2, cathode on L11.9 (Y8)
+part D_P2_Y15 D 1N914  # anode on row 2, cathode on L11.17 (Y15)
+part D_P3_Y1 D 1N914  # anode on row 3, cathode on L11.2 (Y1)
+part D_P3_Y3 D 1N914  # anode on row 3, cathode on L11.4 (Y3)
+part D_P3_Y5 D 1N914  # anode on row 3, cathode on L11.6 (Y5)
+part D_P3_Y6 D 1N914  # anode on row 3, cathode on L11.7 (Y6)
+part D_P3_Y11 D 1N914  # anode on row 3, cathode on L11.13 (Y11)
+part D_P3_Y13 D 1N914  # anode on row 3, cathode on L11.15 (Y13)
+part D_P4_Y1 D 1N914  # anode on row 4, cathode on L11.2 (Y1)
+part D_P4_Y2 D 1N914  # anode on row 4, cathode on L11.3 (Y2)
+part D_P4_Y4 D 1N914  # anode on row 4, cathode on L11.5 (Y4)
+part D_P4_Y5 D 1N914  # anode on row 4, cathode on L11.6 (Y5)
+part D_P4_Y7 D 1N914  # anode on row 4, cathode on L11.8 (Y7)
+part D_P4_Y9 D 1N914  # anode on row 4, cathode on L11.10 (Y9)
+part D_P4_Y10 D 1N914  # anode on row 4, cathode on L11.11 (Y10)
+part D_P4_Y12 D 1N914  # anode on row 4, cathode on L11.14 (Y12)
+part D_P4_Y14 D 1N914  # anode on row 4, cathode on L11.16 (Y14)
+part D_P5_Y6 D 1N914  # anode on row 5, cathode on L11.7 (Y6)
+part D_P5_Y11 D 1N914  # anode on row 5, cathode on L11.13 (Y11)
+part D_P5_Y13 D 1N914  # anode on row 5, cathode on L11.15 (Y13)
+
+net [PROW1_n] J9.3 RB_P1.2 D_P1_Y2.A D_P1_Y9.A D_P1_Y11.A   # = Y2 & Y9 & Y11
+net [PROW2_n] H12.13 RB_P2.2 D_P2_Y0.A D_P2_Y2.A D_P2_Y8.A D_P2_Y15.A   # TP81 (printed 61); = Y0 & Y2 & Y8 & Y15
+net [PROW3_n] K11.3 RB_P3.2 D_P3_Y1.A D_P3_Y3.A D_P3_Y5.A D_P3_Y6.A D_P3_Y11.A D_P3_Y13.A   # = Y1 & Y3 & Y5 & Y6 & Y11 & Y13
+net [PROW4_n] H12.2 RB_P4.2 D_P4_Y1.A D_P4_Y2.A D_P4_Y4.A D_P4_Y5.A D_P4_Y7.A D_P4_Y9.A D_P4_Y10.A D_P4_Y12.A D_P4_Y14.A   # TP79; = Y1 & Y2 & Y4 & Y5 & Y7 & Y9 & Y10 & Y12 & Y14
+net [PROW5_n] K11.1 RB_P5.2 D_P5_Y6.A D_P5_Y11.A D_P5_Y13.A   # = Y6 & Y11 & Y13
+
+net -        L11.1 D_P2_Y0.K                                # Y0
+net [PC1_n]  L11.2 D_P3_Y1.K D_P4_Y1.K                      # Y1
+net [PC2_n]  L11.3 D_P1_Y2.K D_P2_Y2.K D_P4_Y2.K            # Y2
+net -        L11.4 D_P3_Y3.K                                # Y3
+net -        L11.5 D_P4_Y4.K                                # Y4
+net [PC5_n]  L11.6 D_P3_Y5.K D_P4_Y5.K                      # Y5
+net [PC6_n]  L11.7 D_P3_Y6.K D_P5_Y6.K                      # Y6
+net -        L11.8 D_P4_Y7.K                                # Y7
+net -        L11.9 D_P2_Y8.K                                # Y8
+net [PC9_n]  L11.10 D_P1_Y9.K D_P4_Y9.K                     # Y9
+net -        L11.11 D_P4_Y10.K                              # Y10
+net [PC11_n] L11.13 D_P1_Y11.K D_P3_Y11.K D_P5_Y11.K        # Y11
+net -        L11.14 D_P4_Y12.K                              # Y12
+net [PC13_n] L11.15 D_P3_Y13.K D_P5_Y13.K                   # Y13
+net -        L11.16 D_P4_Y14.K                              # Y14
+net -        L11.17 D_P2_Y15.K                              # Y15
+
+# ---- row decodes and score thresholds: K11a, K11b, H12a, H12d ------------------
+net -        K11.2 F9.3                     # TP78 (high at 6, 11, 13)
+net -        K11.4 K9.3                     # TP80 (high at 1, 3, 5, 6, 11, 13)
+net ADCR1    H12.1 BOARD                    # U5; named wire L@200; TP82 (low from score 200)
+net ADCR2    H12.12 BOARD                   # U5; named wire L@300; TP83 (low from score 300)
+net -        H12.3 H9.2                     # note PULSATING 0-199, H = 200+
+net -        H12.11 H9.3                    # note PULSATING 0-299, H = 300+
+
+# ---- horizontal sync for the latches: J7f -------------------------------------
+net /HSYNC   J7.11 BOARD                    # U2
+net [HSYNC]  J7.10 F9.4 F9.11 H9.1 F9.1 K9.4 K9.11 H9.4 H9.11 J9.4 J9.11
+
+# ---- group 1 (R5, cars at 6, 11, 13): F9b, F9c, J7a, F8c, F8d, F8a -------------
+net R5       J7.1 BOARD                     # TP84; U3
+net [STB5]   J7.2 F9.5 F9.10 F8.1
+net [SET5_n] F9.6 F9.9 F8.9
+net -        F9.8 F8.13
+net [LATCH5] F8.8 F8.12 F8.2
+net -        F8.11 F8.10
+net -        F8.3 K8.5
+
+# ---- group 2 (R9, cars at 1, 2, 4, 5, 7, 9, 10, 12, 14; all from 200): ---------
+# ---- H9a, F9a, J7c, J8b, F8b, J8a, K8b ------------------------------------------
+part C_H9_12 C 0.1MF  # 0.1 MF, from the H9.12 wire to ground
+part C_F9_12 C 0.1MF  # 0.1 MF, from the F9.12 wire to ground
+net R9       J7.5 BOARD                     # TP85; U3
+net [STB9]   J7.6 H9.13 F9.13 J8.1
+net [SET9_n] H9.12 F9.2 J8.4 C_H9_12.1
+net -        F9.12 F8.4 C_F9_12.1
+net [LATCH9] J8.6 F8.5 J8.2
+net -        F8.6 J8.5
+net -        J8.3 K8.4
+net RCR59    K8.6 BOARD                     # TP86; U4
+
+# ---- group 3 (R12, cars at 1, 3, 5, 6, 11, 13): K9b, K9c, J7d, K8c, K8d, K8a -----
+net R12      J7.9 BOARD                     # TP87; U3
+net [STB12]  J7.8 K9.5 K9.10 K8.1
+net [SET12_n] K9.6 K9.9 K8.9
+net -        K9.8 K8.13
+net [LATCH12] K8.8 K8.12 K8.2
+net -        K8.11 K8.10
+net -        K8.3 H8.5
+
+# ---- group 4 (R8, cars at 0, 2, 8, 15; all from 300): H9b, H9c, J7b, H8 --------
+net R8       J7.3 BOARD                     # TP88; U3
+net [STB8]   J7.4 H9.5 H9.10 H8.1
+net [SET8_n] H9.6 H9.9 H8.9
+net -        H9.8 H8.13
+net [LATCH8] H8.8 H8.12 H8.2
+net -        H8.11 H8.10
+net -        H8.3 H8.4
+net RCR812   H8.6 BOARD                     # TP89; drawn like ACR 812
+
+# ---- group 5 (R3, cars except at 2, 9, 11): J9b, J9c, J7e, J8c, J8d, H3a ---------
+net R3       J7.13 H3.2 BOARD               # TP90; U3
+net [STB3]   J7.12 J9.5 J9.10
+net 20       J9.6 J9.9 J8.9 BOARD           # U6
+net -        J9.8 J8.13
+net -        J8.8 J8.12
+net [LATCH3_n] J8.11 J8.10 H3.3
+net RCR3     H3.1 BOARD                     # TP91
+
+# ---- part pins tied to the supply -----------------------------------------------
+net VCC      R_M11_6.1 RB_P1.1 RB_P2.1 RB_P3.1 RB_P4.1 RB_P5.1
+net GND      C_M11_6.2 C_M11_5.2 C_H9_12.2 C_F9_12.2

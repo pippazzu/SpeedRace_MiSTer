@@ -1,0 +1,68 @@
+{
+  "sheet": 6,
+  "function": "SCORE COUNT (analog: LM3900 integrator/comparator with CD4016 switches producing gated score pulses at a rate that varies with C car speed) and AUDIO GEN (crash and motor sound: 555 timers B2/D1, LM3900 VCO-like stages, CD4016 switches, 2N3394 transistor noise/filter chain, 741 and LM380 audio amplifier to AUDIO OUT with a 5K volume pot). Probe notes: pulses during crash, pulse rate varies with C car speed.",
+  "titles": ["SCORE COUNT", "AUDIO GEN.", "note 'GATED SCORE PULSES' (by BTSCR output)", "note 'MINIMUM OF 3 SQ. IN. HEAT SINK AREA' (by A1)", "note '5K POT AUDIO VOL.'"],
+  "ics": [
+    {"pos": "F1", "part": "LM3900", "box": [1125, 995, 1215, 1080], "confidence": "certain", "notes": "Norton op-amp section, pins 6(-),1(+)->5; 0.47 uF Mylar feedback; layout F1 = 3900"},
+    {"pos": "F1", "part": "LM3900", "box": [1390, 1005, 1480, 1095], "confidence": "certain", "notes": "section pins 11,12->10 (TP95 on output)"},
+    {"pos": "F2", "part": "CD4016", "box": [825, 1135, 895, 1230], "confidence": "certain", "notes": "analog switch, I pin 4, O pin 3, C pin 5; layout F2 = 4016"},
+    {"pos": "F2", "part": "CD4016", "box": [995, 1135, 1065, 1230], "confidence": "certain", "notes": "switch I pin 1, O pin 2, C pin 13"},
+    {"pos": "C2", "part": "CD4016", "box": [1875, 980, 1950, 1075], "confidence": "certain", "notes": "switch I pin 11, O pin 10, C pin 12; layout C2 = 4016"},
+    {"pos": "C1", "part": "LM3900", "box": [1700, 1130, 1820, 1220], "confidence": "uncertain", "notes": "section pins 11,12->10; designator C1 vs E1 (both 3900 on layout)"},
+    {"pos": "C1", "part": "LM3900", "box": [2135, 980, 2240, 1080], "confidence": "uncertain", "notes": "section pins 8,13->9; designator glyph unclear (C1/E1)"},
+    {"pos": "C2", "part": "CD4016", "box": [2255, 1140, 2325, 1240], "confidence": "certain", "notes": "switch I pin 8, O pin 9, C pin 6"},
+    {"pos": "C1", "part": "LM3900", "box": [2460, 985, 2545, 1080], "confidence": "uncertain", "notes": "section pins 3,2->4; C1 vs E1"},
+    {"pos": "B1", "part": "741", "box": [2775, 965, 2855, 1060], "confidence": "uncertain", "notes": "op-amp pins 2,3->6, supplies +12 / -12 (pins 7, 4); printed '741 B1' blurred; layout B1 = 741"},
+    {"pos": "A1", "part": "LM380", "box": [3000, 1005, 3080, 1095], "confidence": "uncertain", "notes": "audio power amp, pin 14 to +12?, output pin 8, ground pins listed in a box '[3,4,5,10,11,12]'; layout A1 = 380"},
+    {"pos": "A4", "part": "7410", "box": [810, 1430, 900, 1525], "confidence": "certain", "notes": "3-input NAND pins 10,9,11->8 (third section; others on sheet 2/3?)"},
+    {"pos": "F3", "part": "7402", "box": [1275, 1175, 1350, 1235], "confidence": "certain", "notes": "NOR pins 8,9->10"},
+    {"pos": "F3", "part": "7402", "box": [1470, 1370, 1550, 1425], "confidence": "certain", "notes": "NOR pins 12,11->13"},
+    {"pos": "F4", "part": "7400", "box": [1470, 1440, 1550, 1495], "confidence": "certain", "notes": "NAND pins 1,2->3 (TP93/TP94 area)"},
+    {"pos": "E4", "part": "7404", "box": [1105, 1505, 1160, 1565], "confidence": "uncertain", "notes": "inverter drawn vertically between B2 and D1, pins 1?->2; type text '04' blurred; layout E4 = 7404"},
+    {"pos": "B2", "part": "555", "box": [1000, 1580, 1100, 1705], "confidence": "certain", "notes": "timer with 82K, 1N914, 3.3? uF, 0.1 uF; layout B2 = 555"},
+    {"pos": "D1", "part": "555", "box": [1280, 1550, 1375, 1675], "confidence": "certain", "notes": "timer with 120K, 1N914, 10 uF, 0.1 uF; layout D1 = 555"}
+  ],
+  "signals": [
+    {"label": "TRIPP?", "dir": "in (chevron)", "box": [610, 705, 690, 725], "confidence": "uncertain", "notes": "illegible: 'TRIPP'/'ZRIPP'/'EXTND'?; TP96 leader nearby"},
+    {"label": "BTSCR", "dir": "out (arrow)", "box": [700, 700, 775, 722], "confidence": "uncertain", "notes": "annotated 'GATED SCORE PULSES'; letters B/G T S C R"},
+    {"label": "CRASH", "dir": "out (arrow, pointing left)", "box": [590, 725, 650, 745], "confidence": "uncertain", "notes": "reads 'CRASH'/'CRASW'"},
+    {"label": "CRSTOP", "dir": "in (chevron)", "box": [2300, 690, 2390, 715], "confidence": "certain", "notes": "to AUDIO GEN 100K"},
+    {"label": "AUDIO OUT", "dir": "out (arrow)", "box": [3150, 630, 3260, 660], "confidence": "certain", "notes": "followed by a circle cut off at the scan edge (edge connector pin number?)"},
+    {"label": "+16V", "dir": "in (supply)", "box": [3240, 690, 3300, 715], "confidence": "uncertain", "notes": "'+16 v' partly cut off at the scan edge"},
+    {"label": "D4", "dir": "in (chevron)", "box": [475, 1975, 525, 1995], "confidence": "uncertain", "notes": "D4 vs Q4 vs 04 (sheet 4 has output D4)"},
+    {"label": "HI SHFT", "dir": "in (chevron)", "box": [575, 2005, 660, 2025], "confidence": "uncertain", "notes": "reads 'NISHFT'/'HISHFT'; sheet 2 has LO SHFT"},
+    {"label": "RPM", "dir": "in (chevron)", "box": [620, 1975, 680, 1995], "confidence": "uncertain", "notes": "R P M"},
+    {"label": "BDSHFT", "dir": "in (chevron)", "box": [640, 1945, 720, 1965], "confidence": "uncertain", "notes": "reads 'BDSHFT'/'BOSHFT'"},
+    {"label": "R CAR", "dir": "in (chevron)", "box": [680, 1925, 740, 1945], "confidence": "uncertain", "notes": "reads 'R CAR'/'A CAR'"},
+    {"label": "CRSHSN", "dir": "in (chevron)", "box": [800, 1972, 880, 1992], "confidence": "uncertain", "notes": "reads 'CRSHSN'/'CRSHSW'"},
+    {"label": "C CAR", "dir": "in (chevron)", "box": [775, 2000, 835, 2020], "confidence": "uncertain", "notes": "reads 'CCAR'/'CSHR'"},
+    {"label": "(unlabelled output, left)", "dir": "out (arrow)", "box": [2970, 1820, 3030, 1850], "confidence": "uncertain", "notes": "bottom right, wire end with a dot-like glyph, no readable label (speaker lead?)"},
+    {"label": "(unlabelled output, right)", "dir": "out (arrow)", "box": [3100, 1820, 3180, 1850], "confidence": "uncertain", "notes": "bottom right, second wire end, no readable label"}
+  ],
+  "testpoints": [
+    {"tp": 92, "logic": "Pulses LO during crash.", "video": "", "at": "A4 pin 8 / B2 input line, approx"},
+    {"tp": 93, "logic": "Drops LO during crash; returns HI when C Car is redisplayed.", "video": "", "at": "F4 / F3 output area (x~1560,y~1470), approx"},
+    {"tp": 94, "logic": "Pulses HI and LO during crash.", "video": "", "at": "F4 pin 3 output, approx"},
+    {"tp": 95, "logic": "Pulse rate varies with C Car speed.", "video": "", "at": "F1 pin 10 output"},
+    {"tp": 96, "logic": "Pulse rate varies wi[th ...] (cut off at right edge of scan)", "video": "", "at": "top-left input line (TRIPP?/BTSCR), approx"}
+  ],
+  "proms": [],
+  "diode_matrices": [],
+  "other": [
+    "Power: +5, +12 and -12 (boxed) supplies on the audio amplifiers; '+16 V' input at top right (cut off)",
+    "5K POT 'AUDIO VOL.' at about (3060,1240,3160,1320)",
+    "Six 2N3394 transistors: (1640,1540,1720,1620), (1620,1690,1700,1770), (1950,1620,2030,1700), (2400,1600,2480,1690), (2560,1600,2640,1690), (2840,1660,2920,1740) (positions approx)",
+    "Zener/diode '1N5239'? (value uncertain) near (1890,1640,1960,1680); several 1N914 diodes at B2/D1",
+    "Large output capacitor '500 uF 16V' to AUDIO OUT near (3150,800,3210,860); 47 uF decoupling on +12",
+    "Many resistors/capacitors (score count: 820K, 470K, 100K, 47K, 270K, 470K, 0.47 uF Mylar, 0.047 uF; audio: 5.6M x4, 120K, 1.8M, 6.8M, 470K, 680K, 47K, 220K, 33K, 2.7K, 270 ohm, 15K, 330K, 22K, 6.8K, 4.7K, 3.3K, 100K, 27K, 1K ...) - not individually indexed",
+    "No crystal, no edge connector pin numbers legible (circle after AUDIO OUT cut off)"
+  ],
+  "unresolved": [
+    "LM3900 designators C1 vs E1 at (1700,1130,1820,1220), (2135,980,2240,1080), (2460,985,2545,1080).",
+    "Top-left labels TRIPP?/BTSCR/CRASH (590,700,775,745) and bottom-left labels D4/HI SHFT/RPM/BDSHFT/R CAR/CRSHSN/C CAR (475,1925,880,2025): characters doubtful.",
+    "Two unlabelled outputs at bottom right (2970,1820,3180,1850).",
+    "Right scan edge cuts AUDIO OUT's circle, '+16V', and TP96's note.",
+    "A1 LM380 pin list in a box '[3,4,5,10,11,12]' blurred.",
+    "Test point attachments approximate."
+  ]
+}

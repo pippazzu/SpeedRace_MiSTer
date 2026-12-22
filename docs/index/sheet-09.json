@@ -1,0 +1,739 @@
+{
+ "sheet": 9,
+ "function": "Start-up and credit control: coin input (A3 555), coin-per-play and games-per-coin jumpers with flip-flops E8/E9, credit / game-over / extended-play / warning lamp drivers (TIP32), game time timer M10 555 with GAME TIME 500K pot, start, tilt, anti-static network, game clock (pulsating DC).",
+ "scan_note": "Right edge of the scan cut at x~3290: probe notes 142-144 truncated; label CASTOP at the top right is at the cut edge.",
+ "titles": [
+  "START UP & CREDIT CONTROL",
+  "ANTI-STATIC",
+  "note 'GAME CLOCK' (by edge pin 10)",
+  "note 'TILT OR START' (by TLTSTR)",
+  "note 'GAME TIME' (500K pot)"
+ ],
+ "ics": [
+  {
+   "pos": "A3",
+   "part": "555",
+   "box": [
+    1150,
+    1010,
+    1260,
+    1120
+   ],
+   "confidence": "certain",
+   "notes": "timer on the coin input; 2.2M, 10K and .001 uF among the parts around it (values not all read); TP136 on pin 3; layout A3 = 555"
+  },
+  {
+   "pos": "C9",
+   "part": "7404",
+   "box": [
+    1395,
+    1140,
+    1450,
+    1180
+   ],
+   "confidence": "certain",
+   "notes": "1 inverter pins 11 -> 10, printed '04'"
+  },
+  {
+   "pos": "E8",
+   "part": "7474",
+   "box": [
+    1555,
+    1020,
+    1625,
+    1140
+   ],
+   "confidence": "certain",
+   "notes": "1 D-FF printed '(74)', pins 2 D, 3 CK, 4 PR, 1 CLR, 5 Q, 6 /Q"
+  },
+  {
+   "pos": "E8",
+   "part": "7474",
+   "box": [
+    1725,
+    1020,
+    1795,
+    1140
+   ],
+   "confidence": "certain",
+   "notes": "1 D-FF, pins 12, 11, 10, 13, 9, 8"
+  },
+  {
+   "pos": "E9",
+   "part": "7474",
+   "box": [
+    1550,
+    1285,
+    1620,
+    1420
+   ],
+   "confidence": "certain",
+   "notes": "1 D-FF '(74)', pins 2,3,4,1,5,6"
+  },
+  {
+   "pos": "E9",
+   "part": "7474",
+   "box": [
+    1720,
+    1285,
+    1790,
+    1420
+   ],
+   "confidence": "certain",
+   "notes": "1 D-FF, pins 12,11,10,13,9,8"
+  },
+  {
+   "pos": "F12",
+   "part": "74107",
+   "box": [
+    1130,
+    1390,
+    1200,
+    1515
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section '(107)', pins 8,9,11,10 -> 5,6"
+  },
+  {
+   "pos": "F12",
+   "part": "74107",
+   "box": [
+    1520,
+    1510,
+    1590,
+    1630
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section, pins 1,12,4,13 -> 3,2"
+  },
+  {
+   "pos": "H12",
+   "part": "7400",
+   "box": [
+    1335,
+    1505,
+    1410,
+    1565
+   ],
+   "confidence": "uncertain",
+   "notes": "1 NAND pins 5,4 -> 6; glyph 'N12'/'H12' - H12 per layout"
+  },
+  {
+   "pos": "H12",
+   "part": "7400",
+   "box": [
+    1335,
+    1635,
+    1410,
+    1695
+   ],
+   "confidence": "uncertain",
+   "notes": "1 NAND pins 10,9 -> 8; glyph 'N12'/'H12'"
+  },
+  {
+   "pos": "J12",
+   "part": "7408",
+   "box": [
+    1095,
+    1635,
+    1175,
+    1695
+   ],
+   "confidence": "certain",
+   "notes": "1 AND pins 4,5 -> 6; drawn without an output bubble and printed 7408 (sheet 9 trace, 12 November 2026); layout and ops table 7408"
+  },
+  {
+   "pos": "J12",
+   "part": "7408",
+   "box": [
+    1445,
+    1675,
+    1515,
+    1735
+   ],
+   "confidence": "certain",
+   "notes": "1 AND pins 9,10 -> 8; drawn without an output bubble and printed 7408 (sheet 9 trace, 12 November 2026); layout and ops table 7408"
+  },
+  {
+   "pos": "J10",
+   "part": "7400",
+   "box": [
+    985,
+    1620,
+    1055,
+    1675
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND pins 5,4 -> 6"
+  },
+  {
+   "pos": "L10",
+   "part": "7400",
+   "box": [
+    1675,
+    1555,
+    1745,
+    1615
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND pins 10,9 -> 8"
+  },
+  {
+   "pos": "K11",
+   "part": "7404",
+   "box": [
+    1695,
+    1645,
+    1755,
+    1695
+   ],
+   "confidence": "certain",
+   "notes": "1 inverter pins 5 -> 6"
+  },
+  {
+   "pos": "K11",
+   "part": "7404",
+   "box": [
+    1195,
+    1815,
+    1245,
+    1865
+   ],
+   "confidence": "certain",
+   "notes": "1 inverter pins 9 -> 8 (TILT input path)"
+  },
+  {
+   "pos": "F11",
+   "part": "7427",
+   "box": [
+    1435,
+    1795,
+    1525,
+    1865
+   ],
+   "confidence": "certain",
+   "notes": "1 NOR3 pins 9,11,10 -> 8"
+  },
+  {
+   "pos": "B3",
+   "part": "7406",
+   "box": [
+    2050,
+    1095,
+    2105,
+    1145
+   ],
+   "confidence": "uncertain",
+   "notes": "1 inverter pins 11 -> 10 (G.O. lamp path); type printed '04' or '06' (blurred); layout B3 = 7406, table B3 = 7406 'game over - credit/extended play and warning lites'"
+  },
+  {
+   "pos": "B3",
+   "part": "7406",
+   "box": [
+    2045,
+    1305,
+    2100,
+    1350
+   ],
+   "confidence": "uncertain",
+   "notes": "1 inverter pins 9 -> 8 (CRDT path); '04'/'06'"
+  },
+  {
+   "pos": "B3",
+   "part": "7406",
+   "box": [
+    2050,
+    1415,
+    2105,
+    1455
+   ],
+   "confidence": "uncertain",
+   "notes": "1 inverter pins 3 -> 4 (X PLY path); '04'/'06'"
+  },
+  {
+   "pos": "B3",
+   "part": "7406",
+   "box": [
+    2520,
+    1295,
+    2575,
+    1345
+   ],
+   "confidence": "uncertain",
+   "notes": "1 inverter pins 6 -> 5, drawn pointing left (warning path to M9); '04'/'06'"
+  },
+  {
+   "pos": "M10",
+   "part": "555",
+   "box": [
+    2205,
+    1515,
+    2315,
+    1645
+   ],
+   "confidence": "certain",
+   "notes": "game time timer; 10K, 5.6K, 5.6K, 500K pot 'GAME TIME', 5 uF; layout M10 = 555"
+  },
+  {
+   "pos": "L9",
+   "part": "74107",
+   "box": [
+    2470,
+    1520,
+    2540,
+    1645
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section, pins 1 J, 12 CK, 4 K, 13 CLR, 3 Q; TP142 near pin 3"
+  },
+  {
+   "pos": "E10",
+   "part": "74107",
+   "box": [
+    1950,
+    1680,
+    2020,
+    1805
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section '(107)', pins 8,9,11,10 -> 5,6"
+  },
+  {
+   "pos": "D8",
+   "part": "7400",
+   "box": [
+    2080,
+    1855,
+    2165,
+    1905
+   ],
+   "confidence": "uncertain",
+   "notes": "1 NAND pins 12,13 -> 11; 'D8'/'DB'"
+  },
+  {
+   "pos": "M9",
+   "part": "555",
+   "box": [
+    2660,
+    1295,
+    2755,
+    1425
+   ],
+   "confidence": "certain",
+   "notes": "timer printed '5K5'-like (555); 10K, 100K, 5 uF; TP144 nearby; layout M9 = 555"
+  },
+  {
+   "pos": "L6",
+   "part": "7400",
+   "box": [
+    2615,
+    1510,
+    2685,
+    1570
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND pins 2,1 -> 3; the designator looks like 'L8' but is L6 (sheet 9 trace, 12 November 2026: glyph, layout row L, and the one free gate of L6)"
+  },
+  {
+   "pos": "H2",
+   "part": "7400",
+   "box": [
+    2765,
+    1510,
+    2835,
+    1570
+   ],
+   "confidence": "uncertain",
+   "notes": "1 NAND pins 1,2(?) -> 3, inputs tied; glyph 'N2' - H2 per layout (7400)"
+  }
+ ],
+ "signals": [
+  {
+   "label": "OT",
+   "dir": "in",
+   "box": [
+    455,
+    820,
+    525,
+    850
+   ],
+   "confidence": "certain",
+   "notes": "open chevron (from sheet 7)"
+  },
+  {
+   "label": "GMCKLD",
+   "dir": "in",
+   "box": [
+    555,
+    820,
+    665,
+    850
+   ],
+   "confidence": "uncertain",
+   "notes": "open chevron; G vs O first letter doubtful (sheet 7 'GAME CLOCK LOAD')"
+  },
+  {
+   "label": "/COIN",
+   "dir": "in (edge pin 5)",
+   "box": [
+    830,
+    820,
+    975,
+    865
+   ],
+   "confidence": "certain",
+   "notes": "overlined; arrowhead toward circled 5 (coin switch, sheet 11)"
+  },
+  {
+   "label": "COIN",
+   "dir": "out",
+   "box": [
+    1205,
+    785,
+    1290,
+    815
+   ],
+   "confidence": "certain",
+   "notes": "A3 pin 3 (TP136), filled arrowhead, no overline (sheet 9 trace)"
+  },
+  {
+   "label": "ACTIVE",
+   "dir": "out",
+   "box": [
+    560,
+    1940,
+    660,
+    1965
+   ],
+   "confidence": "certain",
+   "notes": "filled arrowhead"
+  },
+  {
+   "label": "/START",
+   "dir": "in",
+   "box": [
+    715,
+    2000,
+    815,
+    2035
+   ],
+   "confidence": "certain",
+   "notes": "overlined, open chevron; feeds F12 pin 9. Reads /START, drawn apart from the /START row; may be /ST XPLY of sheet 11 (sheet 9 trace U1)"
+  },
+  {
+   "label": "TILT",
+   "dir": "out",
+   "box": [
+    1220,
+    1985,
+    1295,
+    2010
+   ],
+   "confidence": "certain",
+   "notes": "K11 pin 8, filled arrowhead (sheet 9 trace)"
+  },
+  {
+   "label": "X PLY",
+   "dir": "named wire",
+   "box": [
+    1925,
+    1415,
+    1985,
+    1435
+   ],
+   "confidence": "uncertain",
+   "notes": "label on the wire from L10 pin 8 to B3 pin 3 (TP140); driven on this sheet (sheet 9 trace)"
+  },
+  {
+   "label": "G.O. LITE",
+   "dir": "out (edge pin 8)",
+   "box": [
+    2240,
+    835,
+    2340,
+    865
+   ],
+   "confidence": "certain",
+   "notes": "to G.O. lamp"
+  },
+  {
+   "label": "CRDT LITE",
+   "dir": "out (edge pin 9)",
+   "box": [
+    2395,
+    835,
+    2495,
+    865
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "XPLY LITE",
+   "dir": "out (edge pin 13)",
+   "box": [
+    2555,
+    835,
+    2645,
+    865
+   ],
+   "confidence": "uncertain",
+   "notes": "first letters blurred ('SPLY'/'XPLY'); sheet 11 pin 13 = XPLY"
+  },
+  {
+   "label": "WARN LITE",
+   "dir": "out (edge pin 14)",
+   "box": [
+    2710,
+    835,
+    2805,
+    865
+   ],
+   "confidence": "uncertain",
+   "notes": "first letters blurred; sheet 11 pin 14 = WARN"
+  },
+  {
+   "label": "+PULS.D.C.",
+   "dir": "in (edge pin 10)",
+   "box": [
+    2880,
+    795,
+    2965,
+    830
+   ],
+   "confidence": "uncertain",
+   "notes": "note 'GAME CLOCK'; sheet 11 pin 10 '+PULSATING DC V'"
+  },
+  {
+   "label": "GTCNT",
+   "dir": "out",
+   "box": [
+    2985,
+    825,
+    3065,
+    855
+   ],
+   "confidence": "uncertain",
+   "notes": "filled arrowhead; first letter G vs B; to sheet 7 (in)"
+  },
+  {
+   "label": "TLTSTR",
+   "dir": "out",
+   "box": [
+    2950,
+    850,
+    3045,
+    885
+   ],
+   "confidence": "certain",
+   "notes": "filled arrowhead; note 'TILT OR START'; to sheet 7 TLT STR"
+  },
+  {
+   "label": "CAMTN",
+   "dir": "in",
+   "box": [
+    3105,
+    805,
+    3205,
+    835
+   ],
+   "confidence": "certain",
+   "notes": "open chevron"
+  },
+  {
+   "label": "/IGNTN",
+   "dir": "out",
+   "box": [
+    3090,
+    835,
+    3175,
+    865
+   ],
+   "confidence": "uncertain",
+   "notes": "filled arrowhead; overline uncertain"
+  },
+  {
+   "label": "CASTOP",
+   "dir": "in",
+   "box": [
+    3215,
+    805,
+    3300,
+    835
+   ],
+   "confidence": "uncertain",
+   "notes": "open chevron; at cut edge; sheet 10 outputs CASTOP"
+  },
+  {
+   "label": "/START",
+   "dir": "out (edge pin 4)",
+   "box": [
+    2030,
+    1955,
+    2135,
+    1990
+   ],
+   "confidence": "certain",
+   "notes": "overlined; arrow to circled 4 (start switch)"
+  },
+  {
+   "label": "/START",
+   "dir": "out",
+   "box": [
+    1955,
+    1995,
+    2045,
+    2020
+   ],
+   "confidence": "certain",
+   "notes": "overlined, filled arrowhead"
+  },
+  {
+   "label": "/START",
+   "dir": "out",
+   "box": [
+    1955,
+    2020,
+    2045,
+    2045
+   ],
+   "confidence": "certain",
+   "notes": "overlined, filled arrowhead (second)"
+  },
+  {
+   "label": "IGNTN",
+   "dir": "out",
+   "box": [
+    2545,
+    1960,
+    2655,
+    1995
+   ],
+   "confidence": "uncertain",
+   "notes": "filled arrowhead; I vs 1; overline not seen"
+  },
+  {
+   "label": "G.O. RELEASE",
+   "dir": "out (edge pin 2)",
+   "box": [
+    2675,
+    1965,
+    2775,
+    2005
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "/TLT",
+   "dir": "out (edge pin 19)",
+   "box": [
+    3015,
+    1970,
+    3085,
+    2000
+   ],
+   "confidence": "uncertain",
+   "notes": "printed 'TLT' (or 'TKT') with possible overline; sheet 11 pin 19 = TILT"
+  },
+  {
+   "label": "WARNING?",
+   "dir": "named wire",
+   "box": [
+    2580,
+    1335,
+    2640,
+    1360
+   ],
+   "confidence": "uncertain",
+   "notes": "tiny illegible label on the wire from M9 pin 3 to B3 pin 5 (sheet 9 trace)"
+  },
+  {
+   "label": "ACTIVE / G.O. / CRDT",
+   "dir": "named contacts",
+   "box": [
+    1860,
+    990,
+    1990,
+    1310
+   ],
+   "confidence": "certain",
+   "notes": "labels on the coin-per-play / games-per-coin jumper contacts (pins 1-9), internal"
+  }
+ ],
+ "testpoints": [
+  {
+   "tp": 136,
+   "logic": "Pulses HI when coin switch is operated.",
+   "video": "",
+   "at": "A3 pin 3 output wire"
+  },
+  {
+   "tp": 137,
+   "logic": "Goes HI after the coin switch has been operated once or twice depending on the position of the coin-per-play adjustment.",
+   "video": "",
+   "at": "ACTIVE jumper common wire"
+  },
+  {
+   "tp": 138,
+   "logic": "Same as TP137 except drops LO.",
+   "video": "",
+   "at": "G.O. jumper wire -> B3 pin 11"
+  },
+  {
+   "tp": 139,
+   "logic": "Goes HI when coin switch is operated. Stays HI for one or two games depending on the position of the games-per-coin adjustment.",
+   "video": "",
+   "at": "CRDT jumper wire -> B3 pin 9"
+  },
+  {
+   "tp": 140,
+   "logic": "Rises HI when extended play score is reached.",
+   "video": "",
+   "at": "X PLY wire -> B3 pin 3"
+  },
+  {
+   "tp": 141,
+   "logic": "If TP137 is HI, this TP goes HI when start switch is operated.",
+   "video": "",
+   "at": "vertical wire right of M10 (L9 area); approx"
+  },
+  {
+   "tp": 142,
+   "logic": "Pulses as time count[s ...] (cut at scan edge)",
+   "video": "",
+   "at": "L9 pin 3 area; approx"
+  },
+  {
+   "tp": 143,
+   "logic": "HI during game ov[er ...] pulsing when C Car is on CRT. F[...] mode. (cut)",
+   "video": "",
+   "at": "long vertical wire at x~3020 that ends at TLT -> 19; approx"
+  },
+  {
+   "tp": 144,
+   "logic": "Pulses slowly durin[g ...] (cut)",
+   "video": "",
+   "at": "near B3 pin 5 / M9 (warning lamp path); approx"
+  }
+ ],
+ "proms": [],
+ "diode_matrices": [],
+ "other": [
+  "Edge pins: 5 /COIN, 4 /START, 2 G.O. RELEASE, 8 G.O. LITE, 9 CRDT LITE, 13 XPLY LITE, 14 WARN LITE, 10 +PULS.D.C. (GAME CLOCK), 19 TLT",
+  "Lamp drivers: 4 x TIP32 transistors with 560 ohm / 10K bias (2210-2720, 1040-1120), driving G.O., CRDT, XPLY, WARN lites",
+  "Pot: GAME TIME 500K pot at M10 (1990,1490,2020,1600)",
+  "Jumpers: coin-per-play and games-per-coin selection contacts (pins 1-9) at E8/E9 outputs (1840,990,1990,1320)",
+  "Anti-static network (2650,1640,2950,1940): diode/SCR-like symbol, 1K, 0.1 uF, 2.2 uF tant(?), 0.1 uF, 470 ohm, 270 ohm, 1.5K? (values uncertain) - see ops p07 anti-static modification",
+  "1N4004 diode and 2.2K at E9 (1360,1250,1430,1330)"
+ ],
+ "unresolved": [
+  "Right edge cut: probe notes 142-144 truncated; CASTOP at edge.",
+  "B3 inverter type printed '04' or '06' (2045-2575, 1095-1455); layout says 7406.",
+  "TILT arrow direction (1220,1985,1295,2010) and COIN label (1205,785,1290,815) direction.",
+  "TLT vs TKT and overline at (3015,1970,3085,2000).",
+  "Anti-static component values and the triangular symbol type at (2680,1740,2720,1800).",
+  "H2/H12 drawn with N-like H glyph (no N row) - resolved by layout glance.",
+  "Settled by the sheet 9 trace: the 'L8 7400' gate is L6; J12 is a 7408. Open there: the wire on F12 pin 9 (trace U1)."
+ ]
+}

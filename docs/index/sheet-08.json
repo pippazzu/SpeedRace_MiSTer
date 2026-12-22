@@ -1,0 +1,564 @@
+{
+ "sheet": 8,
+ "function": "Controlled car ('C car') picture generation: steering-controlled position timer (M2 555), H/V-count decoding, C-car image read from a diode matrix through a 74150 multiplexer, output gating (probe notes: bars over wheels of C car, adjustable band set by steering pot, darkens image of C car).",
+ "scan_note": "Right edge of the scan cut at x~3290: probe notes 133-135 truncated; about six horizontal wires leave the right edge unlabelled at y 1620-1950.",
+ "titles": [
+  "CONTROLLED CAR. \"C CAR\" GENERATION",
+  "note 'WHEEL MODULATION' (input C)",
+  "note 'x = RESISTOR IN BLOCK RB5, y = RESISTOR IN BLOCK RB4'",
+  "note '(2) BLOCK RESISTORS 8-UNITS @ 13K OHM 5% EA.'",
+  "note 'ALL DIODES IN914'"
+ ],
+ "ics": [
+  {
+   "pos": "M2",
+   "part": "555",
+   "box": [
+    755,
+    1155,
+    865,
+    1305
+   ],
+   "confidence": "certain",
+   "notes": "timer, printed '355' (5 drawn like 3); pins 8, 7, 6, 2, 4, 3 (out), 1, 5; 100 ohm, 270 ohm, 0.33 uF, 100 uF, 0.1 uF around it; layout M2 = 555; TP131 on pin 3"
+  },
+  {
+   "pos": "L2",
+   "part": "7420",
+   "box": [
+    780,
+    1600,
+    865,
+    1715
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND4, pins 1,2,4,5 -> 6 (TP128)"
+  },
+  {
+   "pos": "L2",
+   "part": "7420",
+   "box": [
+    780,
+    1775,
+    865,
+    1895
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND4, pins 13,12,10,9 -> 8 (TP129)"
+  },
+  {
+   "pos": "M1",
+   "part": "7404",
+   "box": [
+    895,
+    915,
+    1005,
+    1005
+   ],
+   "confidence": "certain",
+   "notes": "1 inverter pins 1 -> 2, printed '04', glyph 'M1' looks like 'H1'; layout M1 = 7404"
+  },
+  {
+   "pos": "M1",
+   "part": "7404",
+   "box": [
+    1735,
+    1075,
+    1785,
+    1135
+   ],
+   "confidence": "certain",
+   "notes": "1 inverter pins 3 -> 4"
+  },
+  {
+   "pos": "M1",
+   "part": "7404",
+   "box": [
+    1735,
+    1210,
+    1785,
+    1270
+   ],
+   "confidence": "certain",
+   "notes": "1 inverter pins 9 -> 8"
+  },
+  {
+   "pos": "J1",
+   "part": "7400",
+   "box": [
+    1065,
+    950,
+    1145,
+    1005
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND, pins 13,12 -> 11"
+  },
+  {
+   "pos": "J1",
+   "part": "7400",
+   "box": [
+    1345,
+    1825,
+    1425,
+    1885
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND, pins 2,1 -> 3 (TP130)"
+  },
+  {
+   "pos": "L1",
+   "part": "7493",
+   "box": [
+    1090,
+    1185,
+    1215,
+    1270
+   ],
+   "confidence": "certain",
+   "notes": "4-bit counter, pins 14, 1, 2, 3, 12, 9, 8, 11; layout L1 = 7493"
+  },
+  {
+   "pos": "H1",
+   "part": "74107",
+   "box": [
+    1315,
+    1180,
+    1400,
+    1305
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section printed '(107)', pins 1 J, 12 CK, 4 K, 2 /Q, CLR 13; glyph 'N1'/'H1' - H1 per layout (H1 = 74107, layout glanced); confirmed by the trace (corrected by the sheet 8 trace and review, 19 November 2026)"
+  },
+  {
+   "pos": "K1",
+   "part": "7486",
+   "box": [
+    1565,
+    1065,
+    1645,
+    1125
+   ],
+   "confidence": "certain",
+   "notes": "1 XOR pins 4,5 -> 6"
+  },
+  {
+   "pos": "K1",
+   "part": "7486",
+   "box": [
+    1565,
+    1210,
+    1645,
+    1270
+   ],
+   "confidence": "certain",
+   "notes": "1 XOR pins 10,9 -> 8"
+  },
+  {
+   "pos": "J2",
+   "part": "74107",
+   "box": [
+    980,
+    1775,
+    1050,
+    1905
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section, pins 8 J, 9 CK, 11 K, 10 CLR, 5 Q"
+  },
+  {
+   "pos": "J2",
+   "part": "74107",
+   "box": [
+    1165,
+    1780,
+    1235,
+    1905
+   ],
+   "confidence": "certain",
+   "notes": "1 JK section, pins 1 J, 12 CK, 4 K, 13 CLR, 2 /Q"
+  },
+  {
+   "pos": "K3",
+   "part": "7410",
+   "box": [
+    1920,
+    1055,
+    1990,
+    1145
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND3, pins 2,13,1 -> 12 (TP132); sheet 2 also prints K3 on section a; sheet 2's gate placed at K9 (sheet 8 trace U1) (corrected by the sheet 8 trace and review, 19 November 2026)"
+  },
+  {
+   "pos": "L3",
+   "part": "7400",
+   "box": [
+    1915,
+    1210,
+    1990,
+    1265
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND, pins 1,2 -> 3 (TP133)"
+  },
+  {
+   "pos": "L3",
+   "part": "7400",
+   "box": [
+    1915,
+    1365,
+    1990,
+    1425
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND, pins 5,4 -> 6 (TP134)"
+  },
+  {
+   "pos": "L3",
+   "part": "7400",
+   "box": [
+    1645,
+    1370,
+    1715,
+    1430
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND, output pin 11"
+  },
+  {
+   "pos": "M3",
+   "part": "74150",
+   "box": [
+    2105,
+    1265,
+    3050,
+    1380
+   ],
+   "confidence": "certain",
+   "notes": "16-to-1 multiplexer; data inputs pins 8,7,6,5,4,3,2,1,23,22,21,20,19,18,17,16 each pulled up by a 13K block resistor and fed by the diode matrix; ST pin 9 grounded; select A 15, B 14, C 13, D 11 from the right-hand wires; OUT pin 10"
+  },
+  {
+   "pos": "H2",
+   "part": "7400",
+   "box": [
+    2230,
+    1575,
+    2305,
+    1635
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND, pins 4,5 -> 6 (inputs tied); glyph 'N2' - H2 per layout (H2 = 7400, layout glanced); 0.001 uF cap on its input/output line; confirmed by the trace (corrected by the sheet 8 trace and review, 19 November 2026)"
+  },
+  {
+   "pos": "H4",
+   "part": "7420",
+   "box": [
+    2425,
+    1575,
+    2495,
+    1635
+   ],
+   "confidence": "certain",
+   "notes": "1 NAND4, pins 5,2,4,1 -> 6; glyph 'N4' - H4 per layout (H4 = 7420); confirmed by the trace (corrected by the sheet 8 trace and review, 19 November 2026)"
+  },
+  {
+   "pos": "K6",
+   "part": "7425",
+   "box": [
+    2595,
+    1660,
+    2670,
+    1735
+   ],
+   "confidence": "uncertain",
+   "notes": "1 NOR4-with-strobe section, pins 9,12,13,10 + strobe 11 (to +5) -> 8; part read '7425'; designator illegible; layout has 7425 at J4 and K6 (layout glanced); settled K6 by pin usage: only K6's section b (8-13) is free (sheet 8 trace U5) (corrected by the sheet 8 trace and review, 19 November 2026)"
+  }
+ ],
+ "signals": [
+  {
+   "label": "CAMTN",
+   "dir": "in",
+   "box": [
+    275,
+    635,
+    375,
+    670
+   ],
+   "confidence": "certain",
+   "notes": "open chevron ('C car in motion' per sheet 2 note); arrives also on sheet 9"
+  },
+  {
+   "label": "/VRST",
+   "dir": "in (named wire)",
+   "box": [
+    375,
+    690,
+    395,
+    745
+   ],
+   "confidence": "uncertain",
+   "notes": "vertical label with overline; reads 'VRST' (alternative 'RAST'); sheet 10 has the same label"
+  },
+  {
+   "label": "4(V)",
+   "dir": "in (named wire)",
+   "box": [
+    405,
+    690,
+    420,
+    745
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "8(V)",
+   "dir": "in (named wire)",
+   "box": [
+    435,
+    690,
+    450,
+    745
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "128(V)",
+   "dir": "in (named wire)",
+   "box": [
+    462,
+    690,
+    478,
+    745
+   ],
+   "confidence": "uncertain",
+   "notes": "digits blurred"
+  },
+  {
+   "label": "2(V)",
+   "dir": "in (named wire)",
+   "box": [
+    492,
+    690,
+    508,
+    745
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "16(V)",
+   "dir": "in (named wire)",
+   "box": [
+    520,
+    690,
+    535,
+    745
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "32(V)",
+   "dir": "in (named wire)",
+   "box": [
+    548,
+    690,
+    563,
+    745
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "1(V)",
+   "dir": "in (named wire)",
+   "box": [
+    576,
+    690,
+    592,
+    745
+   ],
+   "confidence": "certain",
+   "notes": ""
+  },
+  {
+   "label": "C",
+   "dir": "in",
+   "box": [
+    255,
+    2190,
+    355,
+    2220
+   ],
+   "confidence": "certain",
+   "notes": "open chevron; note 'WHEEL MODULATION'"
+  },
+  {
+   "label": "STEER",
+   "dir": "in (edge pin 23)",
+   "box": [
+    590,
+    2180,
+    705,
+    2220
+   ],
+   "confidence": "certain",
+   "notes": "drawn with arrowhead toward circled 23 (edge connector pin 23; sheet 11: 25K STEERING pot)"
+  },
+  {
+   "label": "D",
+   "dir": "in",
+   "box": [
+    3210,
+    600,
+    3290,
+    625
+   ],
+   "confidence": "uncertain",
+   "notes": "open chevron pointing right, line continues off the cut right edge; could be a single letter or a cut label; input to H4 (pin 2 ACTIVE, pin 4 D) (corrected by the sheet 8 trace and review, 19 November 2026)"
+  },
+  {
+   "label": "ACTIVE",
+   "dir": "in",
+   "box": [
+    3180,
+    625,
+    3290,
+    650
+   ],
+   "confidence": "uncertain",
+   "notes": "open chevron pointing right, line continues off the cut right edge; sheet 9 outputs ACTIVE, so likely in; input to H4 (pin 2 ACTIVE, pin 4 D) (corrected by the sheet 8 trace and review, 19 November 2026)"
+  },
+  {
+   "label": "16(H)",
+   "dir": "in (named wire)",
+   "box": [
+    3150,
+    715,
+    3165,
+    790
+   ],
+   "confidence": "uncertain",
+   "notes": "vertical label; letter in parentheses looks like H; feeds 74150 select side"
+  },
+  {
+   "label": "8(H)",
+   "dir": "in (named wire)",
+   "box": [
+    3175,
+    715,
+    3190,
+    790
+   ],
+   "confidence": "uncertain",
+   "notes": "digit 8 vs 1"
+  },
+  {
+   "label": "4(H)",
+   "dir": "in (named wire)",
+   "box": [
+    3205,
+    715,
+    3220,
+    790
+   ],
+   "confidence": "uncertain",
+   "notes": ""
+  },
+  {
+   "label": "2(H)",
+   "dir": "in (named wire)",
+   "box": [
+    3230,
+    715,
+    3245,
+    790
+   ],
+   "confidence": "uncertain",
+   "notes": ""
+  },
+  {
+   "label": "(unlabelled, ~6 wires)",
+   "dir": "unknown",
+   "box": [
+    3150,
+    1600,
+    3300,
+    1960
+   ],
+   "confidence": "uncertain",
+   "notes": "horizontal wires from M3/H4/7425 area run to the cut right edge with no visible label; five wires, not six: K6 pins 9, 13, 10, 12 (inputs) and H2.6 (output, sheet 2's C CAR, trace U3) (corrected by the sheet 8 trace and review, 19 November 2026)"
+  }
+ ],
+ "testpoints": [
+  {
+   "tp": 128,
+   "logic": "HI and pulsing.",
+   "video": "Two sets of four narrow black horizontal bars at the bottom of the CRT.",
+   "at": "L2 pin 6"
+  },
+  {
+   "tp": 129,
+   "logic": "HI and pulsing.",
+   "video": "Four equally spaced narrow dark horizontal bars.",
+   "at": "L2 pin 8"
+  },
+  {
+   "tp": 130,
+   "logic": "HI and pulsing.",
+   "video": "Single dark narrow horizontal bar just above upper course boundary.",
+   "at": "J1 pin 3"
+  },
+  {
+   "tp": 131,
+   "logic": "",
+   "video": "Light adjustable horizontal band extending from TP130 to TP128. Position of band corresponds to setting of steering pot.",
+   "at": "M2 pin 3 output line"
+  },
+  {
+   "tp": 132,
+   "logic": "HI and pulsing.",
+   "video": "Two dark narrow bars over wheels of C Car which become serrated during game.",
+   "at": "K3 pin 12"
+  },
+  {
+   "tp": 133,
+   "logic": "HI and pulsing.",
+   "video": "Two dark narrow b[ars ...] C Car. (cut at scan edge)",
+   "at": "L3 pin 3"
+  },
+  {
+   "tp": 134,
+   "logic": "HI and pulsing.",
+   "video": "Single dark narrow [...] C Car. (cut)",
+   "at": "L3 pin 6"
+  },
+  {
+   "tp": 135,
+   "logic": "Darkens image of C [Car ...] (cut)",
+   "video": "",
+   "at": "H4 pin 6 -> H2 pins 4,5 wire"
+  }
+ ],
+ "proms": [],
+ "diode_matrices": [
+  "C-car image diode matrix, (2105,880,3060,1270): 3 row wires (from K3 pin 12 / TP132, L3 pin 3 / TP133, L3 pin 6 / TP134, by position, not traced) x 16 column wires into M3 74150 data inputs; 16 pull-up resistors (13K, two 8-unit blocks RB5 'x' and RB4 'y') to +5; diodes 1N914 ('ALL DIODES IN914'). Diode count about 23 (row 1: 6, row 2: 5, row 3: 12) - count uncertain, read at 1.3x. Selector: M3 74150 (select A-D from the right-hand H-count wires)."
+ ],
+ "other": [
+  "Block resistors RB5 (x) and RB4 (y), 8 units each, 13K 5% (2105,880,3110,1000)",
+  "Edge connector pin 23 (STEER) at (690,2180,720,2215)",
+  "Timer M2 555 with 100 ohm / 270 ohm / 0.33 uF / 100 uF / 0.1 uF (steering pot sets its timing via STEER, not traced)",
+  "0.001 uF capacitor at (2160,1720,2220,1790)"
+ ],
+ "unresolved": [
+  "Scan cut at right edge: probe notes 133-135 truncated; labels D and ACTIVE and ~6 horizontal wires leave the cut edge (3150-3300, 600-1960).",
+  "H1, H2, H4 printed with an N-like H glyph; resolved by layout glance (no N row exists).",
+  "7425 gate designator at (2595,1660,2670,1735): J4 or K6.",
+  "/VRST spelling (375,690,395,745).",
+  "(H) vs (V) letter in the right-edge labels 16/8/4/2 (3150,715,3245,790).",
+  "Exact diode positions/count in the matrix (needs a trace at 2-3x zoom)."
+ ]
+}

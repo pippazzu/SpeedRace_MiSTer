@@ -1,0 +1,242 @@
+# Midway Wheels sheet 8: CONTROLLED CAR "C CAR" GENERATION. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_08_TRACE.md (reviewed the same day by an independent reading,
+# no wiring change). Format and wire names:
+# docs/NET_NAMES.md. This file holds pins only; scripts/net2v.py makes the
+# names and tests/sheet_08_reference.v.
+#
+# Open readings used here (see the trace, "Unresolved"):
+#   U1  the gate printed "K3 7410" (pins 2, 13, 1 -> 12; the 3 is plain)
+#       is K3 section a here. Sheet 2 also printed K3 on its hay-bale gate
+#       (glyph 3, 8 or 9); that gate is placed at K9 section a, the only
+#       7410 section free on the board (sheet 2 netlist, U15). Settled
+#       provisionally, 19 November 2026, after the review.
+#   U2  the four right-edge select labels read 16(H) 8(H) 4(H) 2(H); the
+#       letter in brackets is a blot (H or V).
+#   U3  the output of H2.6 runs off the cut right edge with no label left.
+#       It is sheet 2's C CAR (E3.10): TP135 "Darkens image of C [car]",
+#       TP28, and the polarity (H2.6 is high on car pixels, which sheet 2's
+#       NOR E3 needs). Joined by the recovered label CCAR (review, 19
+#       November 2026); not drawn on this sheet.
+#   U4  K6's four inputs (pins 9, 13, 10, 12) run off the cut right edge
+#       with no label left; named by the tracer.
+#   U5  the 7425 is printed "J4 or K6" (designator a blot); placed at K6:
+#       it uses section b (8-13), which is free only on K6 (sheet 2 uses
+#       both halves of J4 and K6 section a).
+#   U6  L1 (7493): every pin digit is a blot; pins placed by the drawing
+#       order of sheet 1's 7493s (top 10, 5, 2, 3; left 14, 1; bottom 12,
+#       9, 8, 11) and by the QA -> clock B loop.
+#   U7  the input label D (H4.4) is one glyph with an open chevron at the
+#       top right edge; no sheet traced so far drives a D. ACTIVE (H4.2)
+#       is blurred but fits sheet 9's ACTIVE.
+#   U8  the long wire J1.13 / M1.2 -> H1.13 (y~882) has a 9-pixel break at
+#       x 1177-1186 with nothing crossing it; read as one wire.
+#
+# Parts: no part on this sheet has a drawn reference except the two
+# resistor blocks RB5 ("x") and RB4 ("y"), whose units are not numbered.
+# Each part is named after what it connects to.
+#
+# ---- the diode matrix ----------------------------------------------------
+# Three row wires (the outputs K3.12, L3.3, L3.6; active low) and sixteen
+# column wires, one per M3 data input. Each column has a 13K pull-up (one
+# unit of RB5 or RB4) to +5; a 1N914 joins a row to a column where drawn,
+# cathode on the row (bar at the row end, read at 12x). A column is
+# therefore the wired AND of the rows that have a diode on it (high when
+# none of them is low; high always when it has no diode).
+# net2v does not model diodes or wired AND, so each column wire is a net
+# of the M3 pin, its pull-up and its diodes: it has no chip output and
+# becomes an input of the reference, which the testbench drives with the
+# AND below. Each diode is a part used on two nets (its row, its column).
+#   E0  (M3.8)  = 1                    E8  (M3.23) = ROWB & ROWC
+#   E1  (M3.7)  = ROWC                 E9  (M3.22) = ROWB
+#   E2  (M3.6)  = ROWC                 E10 (M3.21) = ROWB & ROWC
+#   E3  (M3.5)  = ROWA & ROWC          E11 (M3.20) = ROWA & ROWC
+#   E4  (M3.4)  = ROWA & ROWB & ROWC   E12 (M3.19) = ROWA & ROWB & ROWC
+#   E5  (M3.3)  = ROWA & ROWC          E13 (M3.18) = ROWA & ROWC
+#   E6  (M3.2)  = ROWC                 E14 (M3.17) = 1
+#   E7  (M3.1)  = ROWC                 E15 (M3.16) = 1
+# with ROWA = K3.12, ROWB = L3.3, ROWC = L3.6. The +5 rails of the two
+# blocks touch no chip pin and are not nets here.
+
+chip H1 74107
+note H1 one half (pins 1-4, 12, 13): C car window end; printed like N1
+chip H2 7400
+note H2 one (4,5 -> 6)
+chip H4 7420
+note H4 the other (C car gate); printed like N4
+chip J1 7400
+note J1 two gates (1,2 -> 3 and 12,13 -> 11)
+chip J2 74107
+note J2 both halves (C car start line)
+chip K1 7486
+note K1 two (4,5 -> 6 and 9,10 -> 8)
+chip K3 7410
+note K3 one (1,2,13 -> 12): wheels row
+chip K6 7425
+note K6 the other (8-13), printed "J4 or K6" (trace U5)
+chip L1 7493
+note L1 C car line counter; pin digits unreadable (sheet 8 trace U6)
+chip L2 7420
+note L2 both gates (V decodes)
+chip L3 7400
+note L3 three gates (1,2 -> 3; 4,5 -> 6; 12,13 -> 11): matrix rows
+chip M1 7404
+note M1 three (1 -> 2, 3 -> 4, 9 -> 8); printed like H1 on sheet 8
+chip M2 555
+note M2 steering timer (C car vertical position)
+chip M3 74150
+note M3 C car picture selector (diode matrix)
+
+# ---- V-count decodes: L2 ------------------------------------------------
+net 32(V)    L2.1 L2.13 BOARD
+net 16(V)    L2.2 L2.12 BOARD
+net 2(V)     L2.5 BOARD
+net 128(V)   L2.4 BOARD
+net 8(V)     L2.10 BOARD
+net 4(V)     L2.9 BOARD
+net -        L2.6 M2.4                      # TP128; M2's reset
+net -        L2.8 J2.9                      # TP129
+
+# ---- start pulse: J2, J1a -------------------------------------------------
+net /VRST    J2.10 J2.13 BOARD
+net 1(V)     J2.12 L1.14 BOARD
+net VCC      J2.8
+net GND      J2.11 J2.4
+net [J2Q]    J2.5 J2.1 J1.2
+net NC       J2.6 J2.3                      # no wire drawn
+net -        J2.2 J1.1
+net -        J1.3 M2.2                      # TP130; M2's trigger
+
+# ---- steering timer: M2 ---------------------------------------------------
+part R_M2_8 R 100  # 100 ohm, from +5 to the M2.8 supply node
+part C_M2_8A C 100MF  # 100 MF, from the M2.8 supply node (+, pin 1; mark uncertain) to ground
+part C_M2_8B C 0.1MF  # 0.1 MF, from the M2.8 supply node to ground
+part R_STEER_M2_7 R 270  # 270 ohm, from the STEER row (edge pin 23) to M2.7
+part R_M2_7_6 R 270  # 270 ohm, from M2.7 to M2.6
+part C_M2_6 C 0.33MF  # 0.33 MF, from M2.6 to ground
+net VCC      M2.8                           # through R_M2_8; C_M2_8A and C_M2_8B decouple the node
+net GND      M2.1
+net OPEN     M2.5                           # control pin, not drawn
+# STEER (edge pin 23, circled 23) joins only EC23 and R_STEER_M2_7, no
+# chip pin, so it is not a net line (docs/NET_NAMES.md, analog sheets).
+net -        M2.7 R_STEER_M2_7.2 R_M2_7_6.1
+net -        M2.6 R_M2_7_6.2 C_M2_6.1
+net -        M2.3 M1.1                      # TP131
+
+# ---- 16-line window: M1a, J1d, H1, L1 ------------------------------------
+net [M2OUT_n] M1.2 J1.13 H1.13              # U8 (break in the wire to H1.13)
+net -        H1.2 J1.12
+net NC       H1.3                           # no wire drawn
+net VCC      H1.1 H1.4
+net [L1RST]  J1.11 L1.2 L1.3                # U6
+net VCC      L1.5                           # U6
+net GND      L1.10                          # U6
+net -        L1.12 L1.1                     # U6
+net -        L1.9 K1.5                      # U6
+net -        L1.8 K1.9                      # U6
+net [L1QD]   L1.11 H1.12 K1.4 K1.10         # U6
+
+# ---- row decodes: K1, M1b, M1d, K3, L3 ------------------------------------
+net [QBXQD]  K1.6 M1.3 K3.2 L3.4
+net [QCXQD]  K1.8 M1.9 L3.2 L3.5
+net -        M1.4 L3.1
+net -        M1.8 K3.1
+net CAMTN    L3.12 BOARD
+net C        L3.13 BOARD                    # drawn note WHEEL MODULATION
+net -        L3.11 K3.13                    # U1 (K3)
+
+# ---- diode matrix -----------------------------------------------------------
+part RB5_E0 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.8
+part RB5_E1 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.7
+part RB5_E2 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.6
+part RB5_E3 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.5
+part RB5_E4 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.4
+part RB4_E5 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.3
+part RB4_E6 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.2
+part RB4_E7 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.1
+part RB4_E8 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.23
+part RB4_E9 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.22
+part RB4_E10 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.21
+part RB4_E11 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.20
+part RB4_E12 R 13K  # 13K, unit of block RB4 ("y"), from +5 to M3.19
+part RB5_E13 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.18
+part RB5_E14 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.17
+part RB5_E15 R 13K  # 13K, unit of block RB5 ("x"), from +5 to M3.16
+part D_A_E3 D 1N914  # 1N914, cathode on row A (K3.12), anode on M3.5
+part D_A_E4 D 1N914  # 1N914, cathode on row A (K3.12), anode on M3.4
+part D_A_E5 D 1N914  # 1N914, cathode on row A (K3.12), anode on M3.3
+part D_A_E11 D 1N914  # 1N914, cathode on row A (K3.12), anode on M3.20
+part D_A_E12 D 1N914  # 1N914, cathode on row A (K3.12), anode on M3.19
+part D_A_E13 D 1N914  # 1N914, cathode on row A (K3.12), anode on M3.18
+part D_B_E4 D 1N914  # 1N914, cathode on row B (L3.3), anode on M3.4
+part D_B_E8 D 1N914  # 1N914, cathode on row B (L3.3), anode on M3.23
+part D_B_E9 D 1N914  # 1N914, cathode on row B (L3.3), anode on M3.22
+part D_B_E10 D 1N914  # 1N914, cathode on row B (L3.3), anode on M3.21
+part D_B_E12 D 1N914  # 1N914, cathode on row B (L3.3), anode on M3.19
+part D_C_E1 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.7
+part D_C_E2 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.6
+part D_C_E3 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.5
+part D_C_E4 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.4
+part D_C_E5 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.3
+part D_C_E6 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.2
+part D_C_E7 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.1
+part D_C_E8 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.23
+part D_C_E10 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.21
+part D_C_E11 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.20
+part D_C_E12 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.19
+part D_C_E13 D 1N914  # 1N914, cathode on row C (L3.6), anode on M3.18
+
+net [ROWA_n] K3.12 D_A_E3.K D_A_E4.K D_A_E5.K D_A_E11.K D_A_E12.K D_A_E13.K          # TP132: wheels
+net [ROWB_n] L3.3 D_B_E4.K D_B_E8.K D_B_E9.K D_B_E10.K D_B_E12.K                   # TP133
+net [ROWC_n] L3.6 D_C_E1.K D_C_E2.K D_C_E3.K D_C_E4.K D_C_E5.K D_C_E6.K D_C_E7.K D_C_E8.K D_C_E10.K D_C_E11.K D_C_E12.K D_C_E13.K   # TP134
+
+net [M3_E0]  M3.8  RB5_E0.2                                  # = 1
+net [M3_E1]  M3.7  RB5_E1.2  D_C_E1.A                          # = ROWC
+net [M3_E2]  M3.6  RB5_E2.2  D_C_E2.A                          # = ROWC
+net [M3_E3]  M3.5  RB5_E3.2  D_A_E3.A D_C_E3.A                   # = ROWA & ROWC
+net [M3_E4]  M3.4  RB5_E4.2  D_A_E4.A D_B_E4.A D_C_E4.A            # = ROWA & ROWB & ROWC
+net [M3_E5]  M3.3  RB4_E5.2  D_A_E5.A D_C_E5.A                   # = ROWA & ROWC
+net [M3_E6]  M3.2  RB4_E6.2  D_C_E6.A                          # = ROWC
+net [M3_E7]  M3.1  RB4_E7.2  D_C_E7.A                          # = ROWC
+net [M3_E8]  M3.23 RB4_E8.2  D_B_E8.A D_C_E8.A                   # = ROWB & ROWC
+net [M3_E9]  M3.22 RB4_E9.2  D_B_E9.A                          # = ROWB
+net [M3_E10] M3.21 RB4_E10.2 D_B_E10.A D_C_E10.A                 # = ROWB & ROWC
+net [M3_E11] M3.20 RB4_E11.2 D_A_E11.A D_C_E11.A                 # = ROWA & ROWC
+net [M3_E12] M3.19 RB4_E12.2 D_A_E12.A D_B_E12.A D_C_E12.A         # = ROWA & ROWB & ROWC
+net [M3_E13] M3.18 RB5_E13.2 D_A_E13.A D_C_E13.A                 # = ROWA & ROWC
+net [M3_E14] M3.17 RB5_E14.2                                 # = 1
+net [M3_E15] M3.16 RB5_E15.2                                 # = 1
+
+# ---- multiplexer: M3 ---------------------------------------------------------
+net GND      M3.9                           # strobe (printed ST; digit a blot, 9 by the pinout)
+net 2(H)     M3.15 BOARD                    # U2; select A
+net 4(H)     M3.14 BOARD                    # U2; select B
+net 8(H)     M3.13 BOARD                    # U2; select C
+net 16(H)    M3.11 BOARD                    # U2; select D
+net -        M3.10 H4.5                     # W, printed OUT
+
+# ---- output gating: H4a, K6b, H2b ---------------------------------------------
+net ACTIVE   H4.2 BOARD
+net D        H4.4 BOARD
+net [K6_PIN9]  K6.9 BOARD                   # U4: runs off the cut right edge (y~1655)
+net [K6_PIN13] K6.13 BOARD                  # U4: y~1680
+net [K6_PIN10] K6.10 BOARD                  # U4: y~1705
+net [K6_PIN12] K6.12 BOARD                  # U4: y~1732
+net VCC      K6.11                          # strobe
+net -        K6.8 H4.1                      # U5
+net [CCAR_n] H4.6 H2.4 H2.5                 # TP135
+part C_H2_6 C 0.001MF  # 0.001 MF, from the H2.6 wire to ground
+net CCAR     H2.6 C_H2_6.1 BOARD              # U3: runs off the cut right edge (y~1842); sheet 2's C CAR
+
+# ---- part pins tied to the supply (typed parts, 19 November 2026)
+net VCC      RB5_E0.1 RB5_E1.1 RB5_E2.1 RB5_E3.1 RB5_E4.1 RB4_E5.1 RB4_E6.1 RB4_E7.1
+net VCC      RB4_E8.1 RB4_E9.1 RB4_E10.1 RB4_E11.1 RB4_E12.1 RB5_E13.1 RB5_E14.1 RB5_E15.1
+net GND      C_M2_6.2 C_H2_6.2
+
+# the M2.8 supply node behind the 100 ohm (the netlist ties M2.8 to
+# VCC, as the reference needs) and the STEER row (edge pin 23, which
+# reaches no chip pin): no chip pin on either
+net -        R_M2_8.2 C_M2_8A.1 C_M2_8B.1
+net -        R_STEER_M2_7.1              # STEER, edge pin 23
+net VCC      R_M2_8.1
+net GND      C_M2_8A.2 C_M2_8B.2

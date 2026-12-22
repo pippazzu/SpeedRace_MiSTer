@@ -1,0 +1,140 @@
+# Midway Wheels sheet 11: EXTENDED PLAY & ADDED CARS, and the edge
+# connector / cabinet wiring. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_11_TRACE.md (reviewed the same day by an independent reading:
+# no wiring change, see "Independent review" in the trace). Format and wire names:
+# docs/NET_NAMES.md and the docstring of scripts/net2v.py. This file holds
+# pins only; scripts/net2v.py makes the names and the reference. Boxes are
+# page pixels in schematics/wheels/wheels-sch-p11.png.
+#
+# Made-up names (nothing on the drawing gives these parts a designator):
+#   SW_B12_1 .. SW_B12_8  the eight positions of the DIP switch at B12
+#                         (layout: "SW1" in the B12 slot); pin 1 is the
+#                         left contact (7445 side), pin 2 the right
+#                         (common) contact
+#   R_B12      5.6K pull-up of the DIP switch common (/ST XPLY)
+#   Cabinet parts (off the board, beyond the edge connector):
+#   POT_STEER  25K POT STEERING (pin 1 the free left end, 2 the wiper,
+#              3 the right end)
+#   POT_ACCEL  5K POT ACCELERATOR (pin 1 left end on the -.7V row, 2 the
+#              wiper, 3 right end on +5 REG)
+#   SW_LO, SW_HI  the two contacts of the SHIFTER SW (one lever)
+#   SW_TILT, SW_START  TILT SW, START SW
+#   SW_COIN, SW_GOREL  the two contacts of the COIN SW (to the COIN row and
+#              to the G.O. RELEASE row)
+#   COIN_METER the coin meter coil ("18V COIN METER", U9), kind L as the
+#              nearest kind net2v has for a coil
+#   D_COIN     the 1N4004 across the coin meter
+# Not declared (net2v has no kind for them): the 1 mA TACHOMETER meter
+# (RPM, edge pin 11, to GND), the speaker (AUDIO OUT, edge pin 12, to GND),
+# the four lamps G.O., CRDT, WARN, XPLY LITE (edge pins 8, 9, 14, 13, to
+# GND), the power supply PC 591-905, the monitor (VIDEO OUT, edge pin 20).
+#
+# Cabinet nets carry no ECn and no label: an edge pin or label on a net
+# with no chip pin would become an empty port of the reference (sheets 9
+# and 10 do the same). The edge pin is in the comment, and the edge
+# connector table in the trace says which sheet's net each pin joins.
+# The cabinet's +5 REG bus (edge pin 24) is the board's +5 and its GND bus
+# (edge pins 1 and 21) the board's ground, so those part pins are listed
+# under VCC and GND.
+#
+# Open readings used here (see the trace, "Unresolved"):
+#   U1  the second input label prints "SA" (680,405,745,430); taken as SB
+#       (it reaches A12.14, input B, labelled H@200).
+#   U2  A12 input D: label "H@80" + an ink blot that also covers the pin
+#       number (740,780,850,820); taken as H@800 on pin 12 (the only D
+#       pin of a 7445).
+#   U3  the outputs print /ADCAR1 and /ADCAR2 (overlined, last glyphs
+#       smudged) (1215,1995,1305,2025), (1365,2025,1470,2055); written
+#       here as sheet 5's ADCR1 and ADCR2 so the nets join. The drawn
+#       labels are active low; sheet 5's carry no bar.
+#   U4  /ST XPLY is a wired AND of the 7445 open-collector outputs through
+#       the closed DIP positions, pulled up by R_B12. net2v models neither
+#       the switches nor wired AND: the /STXPLY net has no driver and is an
+#       input of the reference.
+#   U8  the coin meter's supply side: the riser x~2845 from the meter up to
+#       the corner (2846,1244) is drawn with four pen gaps (y 1310-1319,
+#       1334-1358, 1486-1490, 1648-1651; review); taken as one
+#       wire, which puts the meter on +5 REG (the ACCEL pot's dot
+#       (2803,1244)).
+#   U10 SW_COIN and SW_GOREL share a dashed common line (2650..2762,1525);
+#       taken as a wire to the GND bus, ends at a dot there.
+
+chip A12 7445
+note A12 BCD-to-decimal on the score hundreds digit (SA-SD); outputs 2-7 to DIP positions 2-7; outputs 0, 1, 8, 9 not drawn
+chip C12 74107
+note C12 section a (1,12,4,13 -> /Q 2): set when the hundreds digit becomes 2, /ADCAR1 (L@200); section b is on sheet 7
+chip D12 74107
+note D12 both sections: a (1,12,4,13 -> /Q 2) set at hundreds digit 3, b (8,9,11,10 -> Q 5) set at digit 4; Q 3 and /Q 6 not drawn
+chip E12 7402
+note E12 gates a (2,3 -> 1) and b (6,5 -> 4): /ADCAR2 (L@300); gate c is on sheet 7; layout 7402, ops table p10 says 74192 (row 'E-12 74192 Fails to add extra R-car 300 score': type copied from the E-11 row above; this sheet supports 7402)
+
+# ---- parts on the board ---------------------------------------------------
+part R_B12 R 5.6K  # 5.6K, from +5 to the DIP switch common (/ST XPLY)
+part SW_B12_1 SW DIP-1  # position 1, both contacts drawn as free stubs
+part SW_B12_2 SW DIP-2  # position 2, A12.3 (digit 2) to the common
+part SW_B12_3 SW DIP-3  # position 3, A12.4 (digit 3) to the common
+part SW_B12_4 SW DIP-4  # position 4, A12.5 (digit 4) to the common
+part SW_B12_5 SW DIP-5  # position 5, A12.6 (digit 5) to the common
+part SW_B12_6 SW DIP-6  # position 6, A12.7 (digit 6) to the common
+part SW_B12_7 SW DIP-7  # position 7, A12.9 (digit 7) to the common
+part SW_B12_8 SW DIP-8  # position 8, both contacts drawn as free stubs (U5: the manual says SW 8 ON = 800)
+
+# ---- score hundreds digit in ----------------------------------------------
+net SA     A12.15 BOARD          # also named H@100 at the pin
+net SB     A12.14 BOARD          # drawn "SA" (U1); named H@200
+net SC     A12.13 BOARD          # named H@400
+net SD     A12.12 BOARD          # named H@800 (U2); pin number under a blot
+
+# ---- 7445 outputs: DIP switch and the added-car flip-flops -----------------
+net -      A12.3 C12.12 SW_B12_2.1    # digit 2 (score 200)
+net -      A12.4 D12.12 SW_B12_3.1    # digit 3 (score 300)
+net -      A12.5 D12.9 SW_B12_4.1     # digit 4 (score 400)
+net -      A12.6 SW_B12_5.1
+net -      A12.7 SW_B12_6.1
+net -      A12.9 SW_B12_7.1
+net -      SW_B12_1.1                 # free stub
+net -      SW_B12_1.2                 # free stub
+net -      SW_B12_8.1                 # free stub
+net -      SW_B12_8.2                 # free stub
+net /STXPLY SW_B12_2.2 SW_B12_3.2 SW_B12_4.2 SW_B12_5.2 SW_B12_6.2 SW_B12_7.2 R_B12.2 BOARD   # SET XTRA PLAY (U4)
+net VCC    R_B12.1
+
+# ---- added cars --------------------------------------------------------------
+net VCC    C12.1 D12.1 D12.8          # J
+net GND    C12.4 D12.4 D12.11         # K
+net /START C12.13 D12.13 D12.10 BOARD # CLR, from the /START input at the top
+net ADCR1  C12.2 BOARD                # drawn /ADCAR1 (U3); named L@200
+net -      D12.2 E12.2
+net ODD    E12.3 BOARD
+net -      E12.1 E12.6
+net -      D12.5 E12.5
+net ADCR2  E12.4 BOARD                # drawn /ADCAR2 (U3); named L@300
+
+# ---- cabinet (off the board) ---------------------------------------------------
+part POT_STEER POT 25K   # 25K POT STEERING
+part POT_ACCEL POT 5K    # 5K POT ACCELERATOR
+part SW_LO SW shifter-LO   # SHIFTER SW, LO contact (drawn closed)
+part SW_HI SW shifter-HI   # SHIFTER SW, HI contact (drawn open)
+part SW_TILT SW tilt       # TILT SW, to +5 REG
+part SW_START SW start     # START SW, to GND
+part SW_COIN SW coin       # COIN SW, COIN contact (drawn open)
+part SW_GOREL SW coin-GO-release  # COIN SW, G.O. RELEASE contact (drawn closed)
+part COIN_METER L 18V-coin-meter  # coin meter coil, rating read "18V" (U9)
+part D_COIN D 1N4004     # across the coin meter, cathode on the supply side
+
+net -      POT_STEER.1                # free left end (2596..2623,1159)
+net -      POT_STEER.2                # STEER, edge pin 23
+net -      POT_STEER.3                # +5V DECOUPLED from the power supply
+net -      POT_ACCEL.1                # -.7V, edge pin 17
+net -      POT_ACCEL.2                # ACCEL., edge pin 18
+net VCC    POT_ACCEL.3                # +5 REG bus, dot (2803,1244)
+net -      SW_LO.1                    # LO SHFT, edge pin 16
+net -      SW_HI.1                    # HI SHFT, edge pin 15
+net -      SW_TILT.1                  # TILT, edge pin 19
+net -      SW_START.1                 # START, edge pin 4
+net -      SW_GOREL.1                 # G.O. RELEASE, edge pin 2
+net -      SW_COIN.1 COIN_METER.1 D_COIN.A   # COIN, edge pin 5 (dot (2565,1553))
+net GND    SW_LO.2 SW_HI.2 SW_START.2 SW_COIN.2 SW_GOREL.2   # U10 for the COIN SW pair
+net VCC    SW_TILT.2
+net VCC    COIN_METER.2 D_COIN.K      # U8

@@ -1,0 +1,209 @@
+# Midway Wheels sheet 10: CONTROLLED CAR SPEED GEN. & CONTROL. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_10_TRACE.md. Format and wire names: docs/NET_NAMES.md. This file
+# holds pins only; scripts/net2v.py makes the names and
+# tests/sheet_10_reference.v.
+#
+# Most of this sheet is analog. Only wires that touch a chip pin are `net`
+# lines. The analog nodes that join passive parts only (no chip pin) are
+# described in the comments below and in the trace, section "Analog
+# nodes", but are not nets here: the reference has no use for them.
+#
+# The designators C2, E2, F2 (4016) and C1, E1, F1 (LM3900, type 3900)
+# are settled in the trace (glyphs, one switch per pin set, layout,
+# troubleshooting tables).
+#
+# 4016 sections are analog switches. In the reference the two signal pins
+# are inputs that the cell does not use, and the cell shows its state as
+# `on` = control pin high (tests/ttl_ref_cells.v, ref_4016).
+#
+# LM3900 sections are Norton amplifiers, which compare input currents. The
+# reference cannot compute currents: the testbench drives each input-pin
+# wire with the analog model's decision (tests/ttl_ref_cells.v, ref_3900).
+#
+# No part on this sheet has a drawn reference: each is named after what it
+# connects to. Values marked (U) are uncertain readings (trace, Unresolved).
+#
+# Open readings used here (see the trace):
+#   U1  the wire from F1.9 to the 100K reaches the F1.9 riser only across a
+#       30 px gap in a faint line; taken as joined.
+#   U2  the RPM wire (x 2525) has a 10 px break at y 1651-1661, read as a
+#       pen skip: the lower piece starts in empty space otherwise.
+#   U3  the cathode bars of both 1N914 point up (toward the 27K, toward P).
+#   U4  CASTOP has no driver on this sheet; its tiny arrowhead is unreadable.
+#   U13 pen skips in the CASTOP riser (x 3060, y 1508-1528) and the HI SHFT
+#       riser (x 3103, y 1486), read as unbroken (review, 15 November 2026).
+#   U14 the F2 switch's pin digits (2760,790,2880,940) are blots. They were
+#       read 1, 2, 13 (switch a), which sheet 6 draws legibly on its own
+#       F2 (wheels-sch-p06.png (985,1130,1080,1260)). The blots are one
+#       glyph each (a 1 is a thin stroke and 13, 12, 11, 10 are two glyphs
+#       on this page), so the switch is b (4,3/5) or c (8,9/6); b is drawn
+#       legibly on sheet 6 (815,1130,910,1260), so c is taken: 8 to the
+#       270 ohm, 9 to ground, control 6. Probable. Sheet 6 review, 19 November 2026.
+#
+# Reviewed by an independent reading on 15 November 2026 (trace, "Independent review"): no net changed.
+
+chip A2 555
+note A2 MAX SPEEDS OF C CAR, DSPED1 (one-shot from /VRST)
+chip C1 3900
+note C1 LM3900; uses amplifier a (1,6 -> 5): the speed voltage
+chip C2 4016
+note C2 CD4016; uses switch b (4-3, control 5): CASTOP pull-down
+chip D2 555
+note D2 BAD SHIFT one-shot
+chip E1 3900
+note E1 LM3900; uses all four: crash enable, low shift, bad-shift edge
+chip E2 4016
+note E2 CD4016; uses all four switches (shift and bad shift)
+chip F1 3900
+note F1 LM3900; uses amplifiers b and c: DSPED2 comparator, slow oscillator
+chip F2 4016
+note F2 CD4016; uses switch c (8-9, control 6): CASTOP (moved from a, 19 November 2026: U14)
+
+# ---- parts ---------------------------------------------------------------
+# Accelerator input and node N1 (the 10 MF node, (1025..1263, 973)).
+part R_ACC_N1 R 100K  # 100K, from the ACCELERATOR row (edge pin 18) to N1
+part R_ACC_D R 27K  # 27K, from the ACCELERATOR row to the cathode of D_N1
+part D_N1 D 1N914  # 1N914, cathode at R_ACC_D, anode at N1 (U3)
+part C_N1 C 10MF  # 10 MF electrolytic, + (pin 1) at N1, - to ground
+part R_N1_C2 R 330  # 330 ohm, from N1 to C2.3
+part R_N1_E2 R 33K  # 33K, from N1 to E2.10
+part R_N1_C1 R 470K  # 470K, from N1 to C1.1
+# C1 (speed follower, amp 1) and its shift-dependent feedback.
+part R_C1_1 R 2.7M  # 2.7M, from +5 to C1.1
+part R_C1_6 R 2.7M  # 2.7M, from +5 to C1.6
+part R_C1_5_6 R 470K  # 470K, from C1.5 to C1.6 (feedback)
+part R_C1_6_T R 470K  # 470K, from C1.6 to node T
+part C_T_X C -  # electrolytic, value unreadable (U5; layout lead 22 MF), from node X (pin 1) to node T (pin 2; the - mark is read there with doubt)
+part R_T_E2 R 10K  # 10K, from node T to E2.1
+# Speed voltage to the DSPED2 comparator (F1 amp 2).
+part R_C1_5_M R 220K  # 220K, from C1.5 to node M (E2.3)
+part R_M_F1 R 220K  # 220K (U, first digit faint), from node M (E2.3) to F1.2
+part R_F1_3_B R 280K  # 280K (U6: 280K, 270K or 220K), from F1.3 to node B (A2.6)
+part R_F1_3_P R 470K  # 470K, from F1.3 to node P
+# A2: MAX SPEEDS OF C CAR.
+part VR_A2 R 50K-POT  # 50K POT C CAR SPEED ADJ, wired as a rheostat (wiper strapped to its lower end), from +12 to node B
+part R_A2_7 R 270  # 270 ohm, from node B to A2.7
+part C_A2 C 0.1MFmylar  # 0.1 MF mylar, from node B to ground
+# F1 amp 3 and its 100 MF / 10 MF network (nodes Q and P).
+part D_P D 1N914  # 1N914, cathode at node P, anode to ground (U3)
+part C_P_Q C 10MF  # 10 MF electrolytic, from node P (pin 1) to node Q (pin 2); polarity marks unclear in the trace, so pin 1 is not a claim of +
+part C_Q C 100MF  # 100 MF electrolytic, + (pin 1) at node Q, - to ground
+part R_Q_F1_8 R 1.0M  # 1.0M, from node Q to F1.8
+part R_Q_F1_9 R 100K  # 100K, from node Q to F1.9 (U1)
+part R_Q_F2 R 270  # 270 ohm, from node Q to F2.8 (U14)
+part R_F1_13 R 6.8M  # 6.8M, from +5 to F1.13
+part R_F1_9_13 R 6.8M  # 6.8M, from F1.9 to F1.13 (hysteresis)
+# E1: speed threshold, crash enable, low-shift switch, bad-shift edge.
+part R_C1_5_E1 R 150K  # 150K (U, 150K or 130K), from C1.5 to E1.13
+part R_E1_8 R 470K  # 470K, from +5 to E1.8
+part R_E1_9_1 R 470K  # 470K, from E1.9 to E1.1
+part R_E1_5_1 R 680K  # 680K, from E1.5 to E1.1 (hysteresis)
+part R_E1_6 R 1.0M  # 1.0M, from +5 to E1.6
+part R_E1_6_CA R 820K  # 820K (U7: 820K, 120K or 220K), from E1.6 to the CASTOP row
+part R_E1_11 R 470K  # 470K, from +5 to E1.11
+part R_E1_12_LO R 180K  # 180K (U8: 180K or 280K), from the LO SHFT row to E1.12
+part R_E1_12_CA R 220K  # 220K, from E1.12 to the CASTOP row
+part R_E1_3 R 5.6M  # 5.6M (U9: 5.6M or 8.2M), from +5 to E1.3
+part R_E1_3_Z R 470K  # 470K (U9, blurred), from E1.3 to node Z
+part C_Z_HI C .033MF  # .033 MF (U9, blurred), from node Z to the HI SHFT row
+part R_E1_2 R 1.0M  # 1.0M, from +5 to E1.2
+part R_E1_2_C1 R 220K  # 220K (U, first digit faint), from E1.2 to C1.5
+# D2: BAD SHIFT.
+part R_D2_7 R 470K  # 470K, from +5 to D2.7
+part R_D2_7_6 R 100K  # 100K, from D2.7 to D2.6 and D2.2's capacitor node
+part C_D2 C 4.7MF  # 4.7 MF electrolytic, from D2.6 (pin 1) to ground; polarity not read
+# Shifter pull-ups and the tachometer adjustment.
+part R_HI R 2.2K  # 2.2K, from +5 to the HI SHFT row
+part R_LO R 2.2K  # 2.2K, from +5 to the LO SHFT row
+part VR_RPM R 5K-POT  # 5K POT RED LINE ADJ, wired as a rheostat (wiper strapped; which end not read), from C1.5 (RPM) to edge pin 11
+
+# ---- analog nodes with no chip pin (not nets here) ----------------------
+#   N1  R_ACC_N1 D_N1 C_N1 R_N1_C2 R_N1_E2 R_N1_C1
+#   T   R_C1_6_T C_T_X R_T_E2
+#   P   R_F1_3_P D_P C_P_Q
+#   Q   C_P_Q C_Q R_Q_F1_8 R_Q_F1_9 R_Q_F2
+#   Z   R_E1_3_Z C_Z_HI
+#   the D_N1 cathode: R_ACC_D D_N1
+#   edge pin 11: VR_RPM EC11 (labelled RPM at the pin as well)
+#   the LM3900 power: pin 14 of each to +5; pin 7 of each to the -.7V row
+#   (edge pin 17, a 1N4004 to ground, a 470 ohm 1/2 W to edge pin 7,
+#   -12 V). Drawn once, "POWER TYPICAL TO ALL LM3900's".
+
+# ---- shifter, accelerator, CASTOP ----------------------------------------
+net HISHFT  EC15 R_HI.2 E2.6 E2.5 D2.4 C_Z_HI.2 BOARD
+net LOSHFT  EC16 R_LO.2 R_E1_12_LO.1 BOARD
+net ACCELERATOR EC18 R_ACC_N1.1 R_ACC_D.1
+net CASTOP  C2.5 F2.6 R_E1_6_CA.1 R_E1_12_CA.1 BOARD   # U4
+
+# ---- the 4016 switches ---------------------------------------------------
+net GND     C2.4 E2.11 F2.9          # F2.9: U14
+net -       C2.3 R_N1_C2.2
+net -       E2.10 R_N1_E2.2
+net -       E2.1 R_T_E2.2
+net -       E2.9 E2.2 C_T_X.1
+net -       E2.3 R_C1_5_M.1 R_M_F1.1
+net -       E2.4 F1.2 R_M_F1.2
+net -       F2.8 R_Q_F2.2            # U14
+
+# ---- C1 amp 1: the speed voltage -------------------------------------------
+net -       C1.1 R_N1_C1.2 R_C1_1.2
+net -       C1.6 R_C1_6.2 R_C1_5_6.1 R_C1_6_T.1
+net RPM     C1.5 E2.8 R_C1_5_6.2 R_C1_5_M.2 R_C1_5_E1.1 R_E1_2_C1.1 VR_RPM.1 BOARD
+
+# ---- A2 and F1 amp 2: DSPED1, DSPED2 ----------------------------------------
+net VCC     A2.8 A2.4
+net GND     A2.1
+net OPEN    A2.5 D2.5                    # control pins, not drawn
+net /VRST   A2.2 BOARD
+net -       A2.6 VR_A2.2 R_A2_7.1 C_A2.1 R_F1_3_B.1
+net -       A2.7 R_A2_7.2
+net DSPED1  A2.3 BOARD
+net -       F1.3 R_F1_3_B.2 R_F1_3_P.1
+net DSPED2  F1.4 BOARD
+
+# ---- F1 amp 3 ----------------------------------------------------------------
+net -       F1.8 R_Q_F1_8.2
+net -       F1.13 R_F1_13.2 R_F1_9_13.1
+net -       F1.9 R_F1_9_13.2 R_Q_F1_9.2
+
+# ---- E1: crash enable, low-shift switch, bad-shift edge ---------------------
+net -       E1.13 R_C1_5_E1.2
+net -       E1.8 R_E1_8.2
+net -       E1.9 R_E1_9_1.1
+net -       E1.1 R_E1_9_1.2 R_E1_5_1.1
+net -       E1.6 R_E1_6.2 R_E1_6_CA.2
+net CRSHEN  E1.5 R_E1_5_1.2 BOARD
+net -       E1.11 R_E1_11.2
+net -       E1.12 R_E1_12_LO.2 R_E1_12_CA.2
+net -       E1.10 E2.13
+net -       E1.3 R_E1_3.2 R_E1_3_Z.1
+net -       E1.2 R_E1_2.2 R_E1_2_C1.2
+net -       E1.4 D2.2
+
+# ---- D2: BAD SHIFT --------------------------------------------------------------
+net VCC     D2.8
+net GND     D2.1
+net -       D2.7 R_D2_7.2 R_D2_7_6.1
+net -       D2.6 R_D2_7_6.2 C_D2.1
+net BDSHFT  D2.3 E2.12 BOARD
+
+# ---- part pins tied to the supply (typed parts, 19 November 2026)
+net VCC      R_C1_1.1 R_C1_6.1 R_F1_13.1 R_E1_8.1 R_E1_6.1 R_E1_11.1 R_E1_3.1 R_E1_2.1
+net VCC      R_D2_7.1 R_HI.1 R_LO.1
+net GND      C_A2.2
+
+# ---- analog nodes with no chip pin, as nets (typed parts, 19 November
+# 2026; listed above in the comments before)
+net -       R_ACC_N1.2 D_N1.A C_N1.1 R_N1_C2.1 R_N1_E2.1 R_N1_C1.1   # N1
+net -       R_ACC_D.2 D_N1.K            # the D_N1 cathode
+net -       R_C1_6_T.2 C_T_X.2 R_T_E2.1   # T
+net -       R_F1_3_P.2 D_P.K C_P_Q.1    # P
+net -       C_P_Q.2 C_Q.1 R_Q_F1_8.1 R_Q_F1_9.1 R_Q_F2.1   # Q
+net -       R_E1_3_Z.2 C_Z_HI.1         # Z
+net -       VR_A2.1                     # +12 (boxed)
+net -       VR_RPM.2                    # edge pin 11 (labelled RPM at the pin)
+net GND     C_N1.2 D_P.A C_Q.2 C_D2.2
+# Node M is the E2.3 wire: R_M_F1 runs from it to F1.2 (it was listed
+# at its F1.2 end only before; found with the conversion, 19 November
+# 2026).

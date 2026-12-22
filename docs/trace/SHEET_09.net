@@ -1,0 +1,216 @@
+# Midway Wheels sheet 9: START UP & CREDIT CONTROL. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_09_TRACE.md (corrected after the review the same day). Format and wire names: docs/NET_NAMES.md. This file
+# holds pins only; scripts/net2v.py makes the names and
+# tests/sheet_09_reference.v.
+#
+# Open readings used here (see the trace):
+#   U1  the label on F12.9 reads /START (review); its wire is drawn apart
+#       from the /START row and is kept as a net of its own here, so that
+#       the reference has it as a separate input (NET_START_n). The
+#       hypothesis that it is really /ST XPLY of sheet 11 is in the trace.
+#   U6  closed by the review: the /TILT rail crosses the D8.11 riser
+#       without a junction.
+#   U7  M10.2 and M10.5: blurred digits, fixed by the 555's other pins.
+#   U8  B3 is a 7406 by the layout and the troubleshooting table.
+# L6 is printed like "L8" on the sheet, and J12 is a 7408: both settled in
+# the trace.
+#
+# No part on this sheet has a drawn reference: each is named after what it
+# connects to. The jumper pads 1-9 are parts JP1-JP9; the jumpers
+# themselves are not in this file. The pad nets that a jumper feeds
+# (ACTIVE, G.O., CRDT) are inputs of the reference, and the testbench
+# fits the jumpers.
+#
+# The three 555s are chips. Their analog nodes (pins 2 and 6) are inputs
+# of the reference and carry three levels: 0 = below 1/3 Vcc, z = between,
+# 1 = above 2/3 Vcc (tests/ttl_ref_cells.v, ref_555).
+
+chip A3 555
+note A3 coin one-shot
+chip B3 7406
+note B3 lamp drivers; the print reads 04 or 06, 7406 by the layout and table
+chip C9 7404
+note C9 one (11 -> 10)
+chip D8 7400
+note D8 one gate (12,13 -> 11)
+chip E8 7474
+note E8 coins per play
+chip E9 7474
+note E9 games per coin
+chip E10 74107
+note E10 one half (pins 5, 6, 8-11)
+chip F11 7427
+note F11 one gate (9,10,11 -> 8)
+chip F12 74107
+note F12 extended play
+chip H2 7400
+note H2 one gate (1,2 -> 3)
+chip H12 7400
+note H12 two gates (4,5 -> 6 and 9,10 -> 8)
+chip J10 7400
+note J10 one gate (4,5 -> 6)
+chip J12 7408
+note J12 two gates (4,5 -> 6 and 9,10 -> 8); drawn without bubbles, printed 7408
+chip K11 7404
+note K11 two inverters (5 -> 6 and 9 -> 8)
+chip L6 7400
+note L6 one gate (1,2 -> 3); printed like L8 on this sheet
+chip L9 74107
+note L9 one half (pins 1-4, 12, 13)
+chip L10 7400
+note L10 one gate (9,10 -> 8)
+chip M9 555
+note M9 warning lamp oscillator
+chip M10 555
+note M10 game time oscillator
+
+# ---- coin input --------------------------------------------------------
+# /COIN (edge pin 5) has a 10K to +5 and reaches A3.2 through the .001 MF;
+# that side has no chip pin and is not a net here.
+part C_EC5_A3_2 C .001MF  # .001 MF, from the /COIN row (edge pin 5) to A3.2
+part R_A3_2 R 10K  # 10K, from +5 to A3.2
+part R_A3_7 R 2.2M  # 2.2M, from +5 to A3.7
+part R_A3_7_6 R 10K  # 10K, from A3.7 to A3.6
+part C_A3_6 C .01MF  # .01 MF, from A3.6 to ground
+net -      A3.2 C_EC5_A3_2.2 R_A3_2.2
+net -      A3.7 R_A3_7.2 R_A3_7_6.1
+net -      A3.6 R_A3_7_6.2 C_A3_6.1
+net VCC    A3.8 A3.4
+net GND    A3.1
+net OPEN   A3.5 M9.5                       # control pins, not drawn
+net COIN   A3.3 C9.11 BOARD
+net [/COINCK] C9.10 E8.3 E8.11 E9.4 E9.10  # no drawn label
+
+# ---- E8, E9 and the jumper pads ----------------------------------------
+part JP1 JP -  # jumper pad 1, common of the G.O. jumper
+part JP2 JP -  # jumper pad 2
+part JP3 JP -  # jumper pad 3
+part JP4 JP -  # jumper pad 4, common of the CRDT jumper
+part JP5 JP -  # jumper pad 5
+part JP6 JP -  # jumper pad 6
+part JP7 JP -  # jumper pad 7, common of the ACTIVE jumper
+part JP8 JP -  # jumper pad 8
+part JP9 JP -  # jumper pad 9
+net VCC    E8.4 E8.2 E8.10
+net [PAD9] E8.5 E8.12 JP9.1
+net -      E8.6 JP2.1
+net -      E8.9 JP8.1
+net -      E8.8 JP3.1
+net GND    E9.2
+net [PAD6] E9.5 E9.12 JP6.1
+net -      E9.9 JP5.1
+net NC     E9.6 E9.8                       # no wire drawn
+net ACTIVE JP7.1 F12.8 E10.8 BOARD
+net G.O.   JP1.1 B3.11
+net CRDT   JP4.1 E8.1 E8.13 B3.9
+
+# ---- the /TILT rail ----------------------------------------------------
+part D_TILT D 1N4004  # 1N4004, from the /TILT rail (anode) to +5 (cathode; bar toward +5)
+part R_TILT R 2.2K  # 2.2K, from +5 to the /TILT rail
+part SCR SCR -  # three-lead device of the ANTI-STATIC block, letters A K G; anode on the rail (values U12)
+net /TILT  R_TILT.2 D_TILT.A SCR.A E9.1 E9.13 J12.5 J12.10 K11.9 D8.13
+net TILT   K11.8 F11.11 BOARD
+
+# ---- extended play and game end ----------------------------------------
+part R_F12_2_M10_5 R 5.6K  # 5.6K, from F12.2 to M10.5
+net /START F12.9 BOARD                     # the input label at the bottom left (U1)
+net GND    F12.11 F12.4
+net VCC    F12.1
+net -      F12.5 H12.5
+net [/XPLYA] F12.6 H12.9 L10.10            # no drawn label
+net [/XPLYB] F12.2 L10.9 R_F12_2_M10_5.1     # no drawn label
+net -      F12.3 J10.5
+net OT     J10.4 BOARD
+net -      J10.6 J12.4
+net -      J12.6 F12.10
+net GMCKLD H12.4 H12.10 BOARD
+net -      H12.6 F12.12
+net -      H12.8 J12.9
+net [/GMEND] J12.8 F12.13 K11.5 L9.13      # no drawn label
+net [GMEND]  K11.6 E9.3 E9.11 F11.9 F11.10 # no drawn label
+net XPLY   L10.8 B3.3                      # drawn X PLY
+net -      F11.8 E10.10
+
+# ---- start -------------------------------------------------------------
+part R_START R pull-upfrom+5tothe/STARTrow  # pull-up from +5 to the /START row, value unreadable (U9)
+net /START EC4 R_START.2 E10.9 D8.12 BOARD
+net GND    E10.11
+net IGNTN  E10.5 M10.4 L9.1 BOARD
+net /IGNTN E10.6 BOARD
+net TLTSTR D8.11 BOARD
+
+# ---- game time ---------------------------------------------------------
+part R_M10_7 R 500KGAMETIMEpotand10Kinseries  # 500K GAME TIME pot and 10K in series, from +5 to M10.7
+part R_M10_7_2 R 5.6K  # 5.6K, from M10.7 to M10.2 and M10.6
+part C_M10_6 C 5MF  # 5 MF, from M10.6 to ground
+net -      M10.7 R_M10_7.2 R_M10_7_2.1
+net -      M10.2 M10.6 R_M10_7_2.2 C_M10_6.1
+net -      M10.5 R_F12_2_M10_5.2
+net VCC    M10.8
+net GND    M10.1
+net -      M10.3 L6.2
+net CAMTN  L9.12 BOARD
+net GND    L9.4
+net -      L9.3 L6.1
+net NC     L9.2
+net [/GTCNT] L6.3 H2.1 H2.2                # no drawn label
+net GTCNT  H2.3 BOARD
+
+# ---- lamps -------------------------------------------------------------
+part R_M9_7 R 10K  # 10K, from +5 to M9.7
+part R_M9_7_2 R 100K  # 100K, from M9.7 to M9.2 and M9.6
+part C_M9_6 C 5MF  # 5 MF, from M9.6 to ground
+part R_B3_10 R 560  # 560 ohm, from B3.10 to the base of the G.O. TIP32
+part R_B3_8 R 560  # 560 ohm, from B3.8 to the base of the CRDT TIP32
+part R_B3_4 R 560  # 560 ohm, from B3.4 to the base of the XPLY TIP32
+part R_B3_6 R 560  # 560 ohm, from B3.6 to the base of the WARN TIP32
+net CASTOP M9.4 BOARD
+net VCC    M9.8
+net GND    M9.1
+net -      M9.7 R_M9_7.2 R_M9_7_2.1
+net -      M9.2 M9.6 R_M9_7_2.2 C_M9_6.1
+net -      M9.3 B3.5
+net -      B3.10 R_B3_10.1
+net -      B3.8 R_B3_8.1
+net -      B3.4 R_B3_4.1
+net -      B3.6 R_B3_6.1
+
+# ---- part pins tied to the supply (typed parts, 19 November 2026)
+net VCC      R_A3_2.1 R_A3_7.1 R_TILT.1 R_START.1 R_M10_7.1 R_M9_7.1
+net GND      C_A3_6.2 C_M10_6.2 C_M9_6.2
+
+# ---- parts declared with the typed-part conversion
+# The /COIN row's own 10K (trace, coin input: "10K (first)").
+part R_COIN R 10K  # 10K, from +5 to the /COIN row (value blurred)
+# The four lamp stages (trace, Lamps): 560 ohm to the base, 10K base to
+# emitter rail, collector to the lamp's edge pin, emitters on the
+# +PULS. D.C. rail (edge pin 10).
+part Q_GO Q TIP32
+part Q_CRDT Q TIP32
+part Q_XPLY Q TIP32
+part Q_WARN Q TIP32
+part R_GO_BE R 10K
+part R_CRDT_BE R 10K
+part R_XPLY_BE R 10K
+part R_WARN_BE R 10K
+# The SCR's gate resistor (trace, ANTI-STATIC block). The rest of the
+# block (capacitors, 470, 270, a resistor of unread value and a
+# two-lead part of unread type) is described in the trace and not
+# declared here: kinds and values unread (U12).
+part R_SCR_G R 1K  # "1K", from the SCR gate to the node (2770,1821)
+# analog nodes and off-board ends (no chip pin)
+net -      R_COIN.2 C_EC5_A3_2.1      # the /COIN row, edge pin 5
+net -      R_B3_10.2 Q_GO.B R_GO_BE.1
+net -      R_B3_8.2 Q_CRDT.B R_CRDT_BE.1
+net -      R_B3_4.2 Q_XPLY.B R_XPLY_BE.1
+net -      R_B3_6.2 Q_WARN.B R_WARN_BE.1
+net -      Q_GO.E Q_CRDT.E Q_XPLY.E Q_WARN.E R_GO_BE.2 R_CRDT_BE.2 R_XPLY_BE.2 R_WARN_BE.2   # +PULS. D.C., edge pin 10
+net -      Q_GO.C                     # G.O. LITE, edge pin 8
+net -      Q_CRDT.C                   # CRDT LITE, edge pin 9
+net -      Q_XPLY.C                   # XPLY LITE, edge pin 13
+net -      Q_WARN.C                   # WARN LITE, edge pin 14
+net -      SCR.K                      # G.O. RELEASE, edge pin 2
+net -      SCR.G R_SCR_G.1
+net -      R_SCR_G.2                  # the node (2770,1821), not declared further (U12)
+net VCC    R_COIN.1 D_TILT.K

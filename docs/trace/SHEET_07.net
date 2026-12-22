@@ -1,0 +1,229 @@
+# Midway Wheels sheet 7: GAME TIME GEN. / SCORE GEN. & MULTIPLEXER. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_07_TRACE.md (reviewed the same day by an independent reading:
+# no wiring change, see "Independent review" in the trace). Format and wire names:
+# docs/NET_NAMES.md. This file holds pins only; scripts/net2v.py makes the
+# names and the reference. No resistor, capacitor or diode is drawn on
+# this sheet.
+#
+# Open readings used here (see the trace, "Unresolved"; boxes are page
+# pixels in schematics/wheels/wheels-sch-p07.png):
+#   U1  D11.12 and E11.12 (74192 carry outputs) are drawn tied to the +5
+#       line (980,1130,1370,1300). An output on a rail is an error for
+#       net2v; they are listed as NC here (the carry stays high while the
+#       up input is held high, so nothing is lost).
+#   U2  D8 13,12 -> 11 is drawn clearly (865,1935,955,2000), but sheet 9
+#       uses D8 12,13 -> 11 for TLTSTR. Written as gate BLANK_OT. Review:
+#       the designator here is an oval and a blot (885,1945,935,1975), and
+#       sheet 9's is a blot too; not settled from either sheet.
+#   U3  The inverter printed "C9", pins 9 -> 8 (2505,1775,2560,1845),
+#       clashes with sheet 1 (C9 9 -> 8 in the oscillator). Written as gate
+#       BI_INV. Review: the output digit is an 8 (two lobes), not the 6 the
+#       free section 5 -> 6 would need (2525,1772,2560,1852).
+#   U4  The four 74151 data pins are read from the printed digits where
+#       legible (D10, C10, B10) and from position (A10, digits blurred).
+#   U5  The letter in brackets on the bottom-row labels is a blot. Settled
+#       by function on 22 November 2026 (with a photo of a real Wheels
+#       screen, docs/SHEET_07_LOGIC.md "Re-lettered labels"):
+#       the mux selects 16, 32, 128 and D9.9's 8 are (V); the segment rows
+#       and halves 1, 4, 8, /8 and L9's J and clock (128, 8) are (H); the
+#       column pair at x 2837, 2867 is 4(V), 2(V) (the glyph leans V, as
+#       the review found). Each label has its own riser, so labels with the
+#       same digits are separate nets. Alternative: the reading of 19
+#       November (rows (V), columns (H)), which draws the digits across
+#       the whole line.
+#   U6  L10.2/K10.11 label (2620,2075,2640,2140): first read "1", taken as 2
+#       since 19 December 2026: the digit has a hook on top and a
+#       foot, like the 2 beside it at x 2867, where sheet 1's 1(H) is a bare
+#       stroke. Still a small glyph: alternative 1(H).
+#   U7  D9.9 label "8(V)" (2530,2075,2560,2140), first glyph a narrow blot;
+#       alternatives 1(V), 2(V), 4(V).
+#   U8  The window label at x 2797 read /8(V) (overline, four glyphs)
+#       (2780,2060,2815,2145); the index read /64(V).
+#   U9  L9.10 label overlined and unreadable (3085,2070,3125,2140).
+#       Taken as /H RST (22 November 2026, by function: sheet 1 makes
+#       /H RST and no other sheet reads it; it clears L9 once a line). Review: probably /128(V) by comparison with D8.12's
+#       label (780,2050,820,2150); not settled. With /128(V) the window
+#       K11.12 would be 128(V) exactly (U20 in the trace).
+#   U10 Z at x 2007 is one glyph (B, Z or 2) (1940,2150,2020,2190); the
+#       wire is C11 QD, which sheet 3 reads as Z ("score units reach 8").
+#   U11 SB is drawn "SA" a second time (1215,2150,1280,2185); the wire is
+#       A11 QB, sheet 11's SB. The note "SA, SB, SC, SD SCORE MSD"
+#       (1080,2190,1260,2260) lists four names for the four labels.
+#   U12 START has no overline seen (2370,2145,2470,2180); taken as /START
+#       (sheet 9's output, sheet 11's C12 clear).
+#   U13 GMCKLD is printed like OMCKLO (1785,980,1895,1015).
+#   U14 K11 inverter printed 12 -> 12 (3165,1795,3215,1845); taken as 13 -> 12.
+#   U15 NOR input legs of K10 (2,3), (8,9) not legible; the left leg is
+#       taken as the lower pin number (logic-neutral).
+#   U16 K10.2 joins the L10.3 riser by a T with no dot (2600,1840,2640,1850).
+#   U17 TP101's leader ends on the +5 riser (1108,1225) and TP102's ends
+#       beside the +5 line (1227,1164); the notes fit the load line and the
+#       units borrow line, where they are attached here.
+#   U18 TP104's note ("pulses when hundreds score counter incremented")
+#       does not fit OT, the line its leader ends on (1556,1006).
+#   U19 The decoder outputs and segment gate inputs are joined by drawn
+#       lowercase labels a-g; written as [SEGA]-[SEGG].
+
+chip A10 74151
+note A10 score/time multiplexer, digit bit 3 (MSB, TP112); pin numbers by position (digits blurred)
+chip A11 7490
+note A11 score hundreds; outputs SA-SD (score MSD); designator hidden by wires, A11 from the layout
+chip B10 74151
+note B10 score/time multiplexer, digit bit 2 (TP111); printed 810
+chip B11 7490
+note B11 score tens; designator hidden by wires, B11 from the layout
+chip C10 74151
+note C10 score/time multiplexer, digit bit 1 (TP110)
+chip C11 7490
+note C11 score units, clocked by GTSCR; QD is Z; layout reads 7450 or 7490, the sheet prints 7490
+chip C12 74107
+note C12 one half (pins 6, 8-11): score-over-100 flag (TP108)
+chip D8 7400
+note D8 three gates (1,2 -> 3; 4,5 -> 6; 9,10 -> 8): leading-zero blanking to F10 RBI (TP97); the fourth gate (13,12 -> 11) is drawn here too but sheet 9 uses it: gate BLANK_OT
+chip D9 7400
+note D9 one gate (9,10 -> 8): ?DG-STY window for F10 BI; printed like D3 or D9
+chip D10 74151
+note D10 score/time multiplexer, digit bit 0 (LSB, TP109)
+chip D11 74192
+note D11 time units, counts down on GTCNT, loads 0; QA is V, QB is W; carry pin 12 drawn on +5
+chip E10 74107
+note E10 one half (pins 1-4, 12, 13): time hundreds; Q is OT (time below 100), /Q is the hundreds digit
+chip E11 74192
+note E11 time tens, loads 2; carry pin 12 drawn on +5
+chip E12 7402
+note E12 one gate (8,9 -> 10): game clock load from GMCKLD or TILT
+chip F10 7448
+note F10 7-segment decoder for the score/time digits; pin 4 used as BI input; outputs named a-g
+chip F11 7427
+note F11 two gates (3,4,5 -> 6: GMCKLD; 13,1,2 -> 12: multiplexer strobe, TP98)
+chip H10 7410
+note H10 three gates: segment windows b, c, f (TP121, TP122, TP125); printed like N10
+chip H11 7410
+note H11 two gates (3,4,5 -> 6 and 9,11,10 -> 8): segment windows a, e (TP120, TP124); printed like N11
+chip J10 7400
+note J10 three gates (9,10 -> 8: segment d; 2,1 -> 3: segment g; 13,12 -> 11: SCRVID output)
+chip J11 7430
+note J11 segment OR (TP127)
+chip K10 7402
+note K10 four gates: segment row and column decodes; input pin digits under blots (U15)
+chip K11 7404
+note K11 two inverters (11 -> 10: left column; 13 -> 12, printed 12 -> 12: output window)
+chip L9 74107
+note L9 one half (pins 6, 8-11): score video window, H 128-143 (U5, U9)
+chip L10 7400
+note L10 three gates (1,2 -> 3; 4,5 -> 6; 12,13 -> 11): segment decodes and output window
+chip C9 7404
+note C9 one inverter (13 -> 12): 32(V) into the strobe NOR; the second inverter drawn as C9 (9 -> 8) clashes with sheet 1: gate BI_INV
+gate BLANK_OT 7400            # drawn "D8 7400", pins 13,12 -> 11; U2
+note BLANK_OT printed D8 (pins 13,12 -> 11), which sheet 9 uses for TLTSTR; OT and /128(V) for time zero blanking (U2)
+gate BI_INV 7404              # drawn "C9 04", pins 9 -> 8; U3
+note BI_INV printed C9 (pins 9 -> 8), which sheet 1 uses; drives F10 BI (U3)
+
+# ---- game time counter: D11, E11, E10a ---------------------------------------
+net GTCNT    D11.4 BOARD                     # TP100; count down
+net [UNITS_BO_n] D11.13 E11.4 F11.3              # units borrow; TP102 (leader off the wire, U17)
+net [TENS_BO_n] E11.13 E10.12 F11.4             # tens borrow; TP103
+net NC       D11.12                          # carry, drawn on the +5 line (U1)
+net NC       E11.12                          # carry, drawn on the +5 line (U1)
+net OT       E10.3 F11.5 BLANK_OT.a BOARD    # TP104 (note does not fit, U18)
+net -        E10.2 D10.1                     # time hundreds digit, bit 0
+net [LOAD_n] E12.10 D11.11 E11.11 E10.13     # TP101 (leader on the +5 riser, U17)
+net GMCKLD   F11.6 E12.9 BOARD               # TP105; note GAME CLOCK LOAD; U13
+net TILT     E12.8 BOARD
+
+# ---- time digits to the multiplexers ---------------------------------------------
+net V        D11.3 D10.3 BOARD               # time units bit 0
+net W        D11.2 C10.3 BOARD               # time units bit 1
+net -        D11.6 B10.3
+net -        D11.7 A10.3
+net -        E11.3 D10.2
+net -        E11.2 C10.2
+net -        E11.6 B10.2
+net -        E11.7 A10.2
+
+# ---- score counter: C11, B11, A11, C12b -------------------------------------------
+net GTSCR    C11.14 BOARD                    # TP106
+net TLTSTR   C11.2 C11.3 B11.2 B11.3 A11.2 A11.3 BOARD   # TP107; drawn TLT STR
+net [SC1_QA]  C11.12 C11.1 D10.14
+net -        C11.9 C10.14
+net -        C11.8 B10.14
+net Z        C11.11 B11.14 A10.14 BOARD      # U10
+net [SC10_QA] B11.12 B11.1 D10.13
+net -        B11.9 C10.13
+net -        B11.8 B10.13
+net [SC10_QD] B11.11 A11.14 C12.9 A10.13
+net SA       A11.12 A11.1 D10.12 BOARD
+net SB       A11.9 C10.12 BOARD              # drawn SA (U11)
+net SC       A11.8 B10.12 BOARD
+net SD       A11.11 A10.12 BOARD
+net /START   C12.10 BOARD                    # U12
+net -        C12.6 D8.2                      # TP108
+
+# ---- multiplexers: D10, C10, B10, A10 and the strobe F11c, C9f -------------------
+net 16(V)    D10.11 C10.11 B10.11 A10.11
+net 32(V)    D10.10 C10.10 B10.10 A10.10 C9.13 D8.10
+net 128(V)   D10.9 C10.9 B10.9 A10.9 F11.2 D8.1
+net 128(H)   L10.12 L9.8                     # U5, U20: own riser and label (2990,2075,3010,2140)
+net /128(V)  BLANK_OT.b
+net IGNTN    F11.1 BOARD
+net -        C9.12 F11.13
+net [STROBE] F11.12 D10.7 C10.7 B10.7 A10.7  # TP98
+net -        D10.5 F10.7                     # TP109
+net -        C10.5 F10.1                     # TP110
+net -        B10.5 F10.2                     # TP111
+net -        A10.5 F10.6                     # TP112
+
+# ---- blanking: D8, D9, BLANK_OT, BI_INV ---------------------------------------------
+net -        BLANK_OT.y D8.5
+net -        D8.3 D8.4
+net -        D8.6 D8.9
+net -        D8.8 F10.5                      # TP97; RBI
+net ?DG-STY  D9.10 BOARD
+net -        D9.8 BI_INV.a
+net -        BI_INV.y F10.4                  # BI
+
+# ---- decoder outputs (drawn named wires a-g; net2v labels are case-blind, so
+# ---- a-g would join sheet 4's C and D: tracer names [SEGA]-[SEGG], U19) ----
+net [SEGA] F10.13 H11.5  # TP113; drawn named wire "a" (U19)
+net [SEGB] F10.12 H10.5  # TP114; drawn named wire "b" (U19)
+net [SEGC] F10.11 H10.9  # TP115; drawn named wire "c" (U19)
+net [SEGD] F10.10 J10.9  # TP116; drawn named wire "d" (U19)
+net [SEGE] F10.9 H11.9  # TP117; drawn named wire "e" (U19)
+net [SEGF] F10.15 H10.2  # TP118; drawn named wire "f" (U19)
+net [SEGG] F10.14 J10.2  # TP119; drawn named wire "g" (U19)
+
+# ---- segment windows: K10, L10a, L10b, K11e ------------------------------------------
+net 4(H)     L10.1 K10.12                    # U5
+net 2(H)     L10.2 K10.11                    # U5, U6
+net 4(V)     L10.4 K10.5                     # U5
+net 2(V)     L10.5 K10.6                     # U5
+net 8(H)     H10.10 H11.11 K10.9 L9.9        # U5
+net 8(V)     D9.9                            # U7
+net /8(H)    H11.4 H10.3 H10.1 K10.3         # U5, U8
+net [ROW_n]   L10.3 K10.8 K10.2               # U16
+net -        K10.13 H11.3                    # row a
+net -        K10.10 J10.1                    # row g
+net -        K10.1 J10.10                    # row d
+net [RIGHTCOL] K10.4 H10.4 H10.11              # right column (b, c)
+net -        L10.6 K11.11
+net [LEFTCOL] K11.10 H11.10 H10.13            # left column (e, f)
+
+# ---- segment OR and output: H11, H10, J10, J11, L10d, K11f, L9b -------------------
+net -        H11.6 J11.5                     # TP120
+net -        H10.6 J11.1                     # TP121
+net -        H10.8 J11.3                     # TP122
+net [SEGWIND_n] J10.8 J11.11 J11.12             # TP123
+net -        H11.8 J11.6                     # TP124
+net -        H10.12 J11.2                    # TP125
+net -        J10.3 J11.4                     # TP126
+net -        J11.8 J10.13                    # TP127
+net -        L9.6 L10.13
+net /HRST    L9.10                           # U9
+net -        L10.11 K11.13                   # U14
+net -        K11.12 J10.12
+net /SCRVID  J10.11 BOARD                    # SCORE VIDEO
+
+# ---- supply ties drawn on this sheet ---------------------------------------------------
+net VCC      D11.5 E11.5 E11.1 E10.1 E10.4 C11.5 B11.5 A11.5 C12.8 F10.3 D10.4 D10.15 C10.4 C10.15 B10.4 B10.15 A10.4 A10.15
+net GND      D11.1 D11.9 D11.10 D11.15 D11.14 E11.9 E11.10 E11.15 E11.14 C11.10 C11.6 C11.7 B11.10 B11.6 B11.7 A11.10 A11.6 A11.7 C12.11 L9.11 C10.1 B10.1 A10.1

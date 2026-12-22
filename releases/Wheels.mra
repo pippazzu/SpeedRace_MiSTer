@@ -1,0 +1,39 @@
+<misterromdescription>
+	<name>Wheels</name>
+	<region></region>
+	<homebrew>no</homebrew>
+	<bootleg>no</bootleg>
+	<version>development</version>
+	<alternative></alternative>
+	<platform></platform>
+	<series></series>
+	<year>1975</year>
+	<manufacturer>Midway</manufacturer>
+	<category>Driving</category>
+
+	<setname>wheels</setname>
+	<mameversion></mameversion>
+	<rbf>speedrace</rbf>
+	<about>Midway Wheels rebuilt gate by gate from its schematics. Development core: all eleven sheets joined, with sheet 6's sound. Shares the Speed Race RBF.</about>
+
+	<resolution>15kHz</resolution>
+	<rotation>vertical (cw)</rotation>
+	<flip></flip>
+
+	<players>1</players>
+	<joystick></joystick>
+	<special_controls>steering wheel or paddle</special_controls>
+	<num_buttons>4</num_buttons>
+	<buttons names="Gas,Gear,Coin,Start" default="A,B,Select,Start"/>
+
+	<switches></switches>
+
+	<!-- The board has no PROM and no ROM. The one byte tells the Speed Race
+	     RBF which game to be: 00 Wheels, 01 Speed Race. -->
+	<rom index="1"><part>00</part></rom>
+
+	<nvram></nvram>
+
+	<!-- Install: SpeedRace_YYYYMMDD.rbf in _Arcade/cores/, this file in _Arcade/. -->
+	<remark></remark>
+</misterromdescription>

@@ -1,0 +1,288 @@
+# Midway Wheels sheet 6: SCORE COUNT / AUDIO GEN. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_06_TRACE.md. Format and wire names: docs/NET_NAMES.md and the
+# docstring of scripts/net2v.py. This file holds pins only; net2v makes the
+# names and the reference. Analog sheet: every drawn resistor, capacitor,
+# diode, transistor and pot is a typed part, every chip is wired by DIP pin
+# number; supply pins of the chips are not listed (the generator wires
+# them), except the 555 pins 4 and 8 (to +5) and 1 (to ground), as on
+# sheet 10.
+#
+# Boxes are page pixels (x0,y0,x1,y1) in schematics/wheels/wheels-sch-p06.png.
+#
+# ---- made-up names (nothing on this sheet has a printed reference) -------
+# No resistor, capacitor, diode, transistor or pot on this sheet carries a
+# drawn designator. Every part name below is made up and says only where the
+# part is: R_/C_/D_ + the chip pin or the node it touches (node letters are
+# defined in the trace, section "Analog nodes"). The six 2N3394 are QN1..QN6,
+# numbered left to right as drawn:
+#   QN1 (1610,1680,1665,1740)  base through 82K from E4.2
+#   QN2 (1660,1550,1720,1610)  collector on the +16 V rail
+#   QN3 (1920,1630,1990,1700)  base on the 1N5239 anode
+#   QN4 (2400,1600,2460,1660)  base on the RC ladder
+#   QN5 (2570,1600,2640,1660)  base through 10 MF from QN4
+#   QN6 (2850,1600,2920,1670)  base through 100K from QN5
+# Given wire names: [SCOREOSC] (F1.10, TP95), [B2OUT_n] (E4.2), [C2_PIN9]
+# (C2.9 to C1.13, no part on it), [S6OUTL] and [S6OUTR] (the two bottom-right
+# outputs whose one-glyph labels are unreadable, U9).
+#
+# ---- open readings used here (trace, "Unresolved") ------------------------
+#   U1  settled by the review: F2 switch a (pins
+#       1, 2, 13) is drawn legibly here (985,1130,1080,1260); sheet 10's
+#       blotted F2 digits were moved to switch c (8, 9, 6) there (its U14).
+#   U2  top-left input label read TRIPP (glyphs unreadable, 600,690,700,730).
+#   U3  GTSCR (drawn B?TSCR, 700,700,775,722; joined to sheet 7) and CRASH (590,725,650,765) letters doubtful;
+#       CRASH joined to sheet 2's CRASH (D3.3, input there).
+#   U4  bottom labels CRSHEN (drawn like CRSHSN), R CAR, C CAR, HI SHFT,
+#       BDSHFT (B like 8), RPM, D4 (460,1880,900,2040): joined to the sheet
+#       2/4/10 labels of those spellings.
+#   U5  the C?STOP label (2280,680,2420,730): CASTOP or CRSTOP (the drafter's
+#       A and R look alike); joined to CASTOP, the only such label.
+#   U6  the 1N914 on the score node: cathode read at the top (node side) from
+#       a bar at (785,1203); the symbol is a blot (760,1180,830,1235).
+#   U7  C_B1_3 value "110 pF" (2680,1110,2790,1200); also read "1/0 pF".
+#   U8  R_A1_8 value "27 ohm" (3100,1060,3200,1140): 2.7 or 27 ohm.
+#   U9  bottom-right outputs (2960,1800,3180,1860): labels one blot each.
+#   U10 LM380 input pin glyphs (2980,990,3110,1120) are blots; - input taken
+#       as pin 6 and + input as pin 2 by the drawn - and + signs and the
+#       LM380 data sheet; the ground bracket reads [3,4,5 / 10,11,12].
+#   U11 the 22K/33K crossing at (2241,1673) is read as a dot (a bulge,
+#       2040,1640,2320,1710); the other two crossings on that wire are plain.
+#   U12 1N5239 (1800,1600,1990,1720): digits blurred (1N5239 or 1N5235).
+#   U13 emitter resistors QN4 and QN5 read "470 ohm" (written 47On, could be
+#       47 ohm) (2420,1560,2560,1740).
+#   U14 a lone dot on the +16 V rail at (2997,1390) with no wire on it.
+#   U15 a short stub at (2137,1533)-(2137,1545) under the ladder's feed wire,
+#       ending in empty space by the ".022 MF" label.
+#   U17 the R CAR riser (x 682) has a 1 px break at y 1557 (674,1548,694,1566),
+#       read as a pen skip (review, 19 November 2026).
+
+chip A4 7410
+note A4 sheet 6: one gate (9,10,11 -> 8): crash coincidence of R CAR, C CAR and CRSHEN; TP92
+chip A1 LM380
+note A1 sheet 6: LM380 audio amplifier (layout prints 380); - in 6, + in 2 (glyphs U10), out 8, V+ 14 from +12; ground bracket [3,4,5,10,11,12]; MINIMUM OF 3 SQ. IN. HEAT SINK AREA
+chip B1 741
+note B1 sheet 6: 741 as a follower (6 -> 2) in a Sallen-Key low-pass; +12 on 7, -12 on 4
+chip B2 555
+note B2 sheet 6: crash one-shot (82K, 3.3 MF, 1N914 on 7), triggered by A4.8
+chip C1 3900
+note C1 sheet 6: LM3900; uses amplifiers b (2,3 -> 4: comparator), c (13,8 -> 9: integrator), d (12,11 -> 10: relaxation oscillator): the motor sound
+chip C2 4016
+note C2 sheet 6: CD4016; uses switches c (8-9, control 6) and d (11-10, control 12 = BDSHFT)
+chip D1 555
+note D1 sheet 6: CRASH one-shot (120K, 10 MF, 1N914 on 7), triggered by E4.2
+chip E4 7404
+note E4 sheet 6: one inverter (1 -> 2): B2's output inverted
+chip F1 3900
+note F1 sheet 6: LM3900; uses amplifiers a (1,6 -> 5: integrator) and d (12,11 -> 10: comparator): the score oscillator, TP95
+chip F2 4016
+note F2 sheet 6: CD4016; uses switches a (1-2, control 13) and b (4-3, control 5 = HI SHFT); sheet 10 uses c (U1, settled)
+chip F3 7402
+note F3 sheet 6: two gates (8,9 -> 10: GTSCR; 11,12 -> 13: TP94)
+chip F4 7400
+note F4 sheet 6: one gate (1,2 -> 3): TP93
+
+# ---- parts: score count ------------------------------------------------------
+part D_F2_4 D 1N914          # (760,1180,830,1235); anode on the RPM row, cathode on node S (U6)
+part R_F2_4 R 100K           # (840,960,900,1060); node S to ground
+part R_S_F1_6 R 820K         # (990,940,1075,970); node S to F1.6
+part R_F2_3 R 470K           # (990,1012,1075,1040); F2.3 to F1.6
+part C_F1_6_5 C 0.47MF-mylar # (1135,920,1190,990) "0.47 MF MYLAR"; F1.6 to F1.5
+part R_F2_2 R 47K            # (1085,1045,1135,1135); F2.2 to F1.1
+part R_F1_5_11 R 100K        # (1270,1020,1345,1050); F1.5 to F1.11
+part R_F1_12 R 470K          # (1345,830,1400,925); +5 to F1.12
+part R_F1_10_12 R 270K       # (1410,935,1485,965); F1.10 to F1.12 (hysteresis)
+
+# ---- parts: crash one-shots ----------------------------------------------------
+part R_B2 R 82K              # (945,1570,995,1650); +5 to node B2T
+part D_B2 D 1N914            # (960,1620,1010,1660); anode node B2T, cathode B2.7 (bar at the pin-7 end)
+part C_B2 C 3.3MF            # (890,1715,945,1765); electrolytic, + (pin 1) at node B2T, - to ground
+part C_B2_5 C 0.1MF          # (1005,1715,1055,1765); B2.5 to ground
+part R_D1 R 120K             # (1165,1530,1205,1610); +5 to node D1T
+part D_D1 D 1N914            # (1200,1600,1290,1640); anode node D1T, cathode D1.7 (bar at the pin-7 end)
+part C_D1 C 10MF             # (1160,1700,1215,1750); electrolytic, + (pin 1) at node D1T, - to ground
+part C_D1_5 C 0.1MF          # (1295,1700,1345,1750); D1.5 to ground
+
+# ---- parts: motor sound (C1, C2) -------------------------------------------------
+part R_C1_12 R 5.6M          # (1665,830,1710,925); +5 to C1.12
+part R_C1_12_10 R 5.6M       # (1730,1045,1805,1075); C1.12 to C1.10 (hysteresis)
+part R_C1_10_T R 120K        # (1730,1085,1805,1115); C1.10 to node T
+part C_T C 0.1MF             # (1550,1185,1605,1245); node T to ground
+part C_C2_11_T C 0.047MF     # (1550,1035,1605,1085); C2.11 (pin 1) to node T (pin 2)
+part R_T_C1_11 R 1.8M        # (1600,1160,1665,1190); node T to C1.11
+part R_C2_11_C1_8 R 5.6M     # (1925,930,2000,960); C2.11 to C1.8
+part R_C2_10_C1_8 R 5.6M     # (1980,995,2045,1025); C2.10 to C1.8
+part C_C1_8_9 C 0.01MF       # (2155,915,2195,960); C1.8 to C1.9 (integrator)
+part R_C1_8 R 6.8M           # (1995,1120,2060,1150); +5 to C1.8
+part R_C1_8_RPM R 680K       # (2065,1215,2100,1285); C1.8 to the RPM row
+part R_C2_8 R 470K           # (1995,1165,2060,1192); +5 to C2.8
+part R_C2_8_RPM R 47K        # (2160,1215,2200,1285); C2.8 to the RPM row
+part R_C1_9_3 R 100K         # (2300,1005,2365,1035); C1.9 to C1.3
+part R_CA_C1_3 R 100K        # (2365,855,2405,925); CASTOP row to C1.3
+part R_C1_2 R 470K           # (2410,855,2450,925); +5 to C1.2
+part R_C1_4_2 R 220K         # (2470,915,2545,948); C1.4 to C1.2 (hysteresis)
+# ---- parts: low-pass (B1) and output (A1) --------------------------------------
+part R_C1_4_D R 2.7K         # (2570,1115,2605,1175); C1.4 to node D
+part R_D R 270               # (2570,1215,2605,1285) "270 ohm"; node D to ground
+part R_D_X R 33K             # (2610,1065,2645,1135); node D to node X
+part R_X_B1_3 R 33K          # (2650,1015,2720,1048); node X to B1.3
+part C_B1_6_X C 0.1MF        # (2605,945,2650,995); B1.6 wire (pin 1) to node X (pin 2)
+part C_B1_3 C 110pF          # (2725,1145,2765,1185); B1.3 to ground; value U7
+part C_B1_4 C 47MF           # (2835,1075,2895,1145); electrolytic, + (pin 1) to ground, pin 2 on the -12 row at B1.4 (+ mark at the ground plate)
+part R_B1_6_A1 R 5.6K        # (2920,955,2955,1015); B1.6 wire to A1.6
+part R_A1_6_MX R 22K         # (2920,1195,2955,1265); A1.6 to node MX
+part VR_VOL POT 5K           # (3025,1165,3090,1315) "5K POT AUDIO VOL."; 1 at A1.6, wiper strapped to 1, 3 to ground
+part C_A1_14 C 47MF          # (3045,935,3105,1000); electrolytic, + (pin 1) on the +12 row at A1.14, - to ground
+part C_OUT C 500MF-16V       # (3130,800,3185,865); electrolytic, + (pin 1) at A1.8, - (pin 2) to AUDIO OUT
+part R_A1_8 R 27             # (3145,1075,3180,1140) "27 ohm" (U8); A1.8 to node Z
+part C_A1_8 C 0.1MF          # (3135,1155,3185,1200); node Z to ground
+
+# ---- parts: crash noise (QN1..QN6) -------------------------------------------------
+part R_QN1_B R 82K           # (1580,1625,1615,1705); E4.2 wire to QN1 base
+part QN1 Q 2N3394            # (1610,1680,1665,1740)
+part R_QN2_B R 22K           # (1635,1435,1670,1505); +16 V rail to node QB
+part QN2 Q 2N3394            # (1660,1550,1720,1610); emitter follower
+part R_QE R 2.2K             # (2660,1475,2720,1505); node QE (QN2 emitter) to node V
+part R_V R 22K               # (2760,1645,2790,1720); node V to ground
+part C_V C 10MF              # (2700,1685,2750,1735); electrolytic, + (pin 1) at node V, - to ground
+part R_Z1 R 6.8K             # (1800,1425,1835,1485); +16 V rail to node K3
+part R_Z2 R 6.8K             # (1800,1565,1835,1625); node K3 to node N
+part C_N C 22MF              # (1795,1695,1845,1735); electrolytic, + (pin 1) at node N, - to ground
+part D_Z D 1N5239            # (1855,1640,1900,1680); zener, cathode (bent bar) at node N, anode at QN3 base (U12)
+part QN3 Q 2N3394            # (1920,1630,1990,1700)
+part C_K3 C 10MF             # (1990,1525,2040,1585); electrolytic, + (pin 1) at node K3, - at node M
+part R_M_J R 22K             # (1995,1595,2035,1665); node M to node J
+part C_J C 0.1MF             # (2275,1695,2325,1745); node J to ground
+part R_J R 33K               # (2225,1685,2260,1755); node J to ground
+part R_LC_J R 22K            # (2225,1595,2260,1665); node LC to node J
+part R_LA R 2.2K             # (2055,1685,2090,1755); node LA to ground
+part C_LA_LB C 0.022MF       # (2090,1550,2135,1595) ".022 MF"; node LA to node LB
+part R_LB R 22K              # (2140,1685,2175,1755); node LB to ground
+part C_LB_LC C 0.01MF        # (2175,1550,2220,1595) ".01 MF"; node LB to node LC
+part C_LC_B4 C 0.01MF        # (2260,1550,2305,1595) ".01 MF"; node LC to node B4 (QN4 base)
+part R_B4 R 330K             # (2365,1555,2400,1625); +16 V rail to node B4
+part R_B4_G R 22K            # (2365,1675,2400,1745); node B4 to ground
+part QN4 Q 2N3394            # (2400,1600,2460,1660)
+part R_QN4_C R 15K           # (2420,1415,2455,1485); +16 V rail to node LA (QN4 collector)
+part R_QN4_E R 470           # (2420,1675,2455,1745) "470 ohm" (U13); QN4 emitter to ground
+part C_QN4_E C 33MF          # (2465,1685,2525,1735); electrolytic, + (pin 1) at QN4 emitter, - to ground
+part C_LA_B5 C 10MF          # (2465,1575,2515,1635); electrolytic, + (pin 1) at node LA, - at node B5
+part R_RAIL R 470            # (2655,1415,2725,1450) "470 ohm"; +16 V rail to node R2
+part C_R2 C 47MF-25V         # (2465,1435,2525,1495) "47 MF 25V"; electrolytic, + (pin 1) at node R2, - to ground
+part R_B5 R 47K              # (2535,1525,2570,1585); node R2 to node B5
+part R_B5_G R 4.7K           # (2535,1675,2570,1745); node B5 to ground
+part QN5 Q 2N3394            # (2570,1600,2640,1660)
+part R_QN5_C R 3.3K          # (2590,1515,2625,1585); node R2 to QN5 collector
+part R_QN5_E R 470           # (2590,1675,2625,1745) "470 ohm" (U13); QN5 emitter to ground
+part C_QN5_E C 33MF          # (2635,1685,2695,1735); electrolytic, + (pin 1) at QN5 emitter, - to ground
+part C_QN5_C C 10MF          # (2630,1575,2685,1635); electrolytic, + (pin 1) at QN5 collector, - at node P
+part R_P_B6 R 100K           # (2690,1585,2755,1620); node P to node B6 (QN6 base)
+part R_B6 R 100K             # (2815,1515,2855,1590); node V to node B6
+part R_B6_G R 27K            # (2815,1675,2855,1745); node B6 to ground
+part QN6 Q 2N3394            # (2850,1600,2920,1670)
+part R_QN6_C R 4.7K          # (2870,1515,2905,1590); node V to QN6 collector
+part R_QN6_E R 1K            # (2870,1675,2905,1745); QN6 emitter to ground
+part C_QN6_E C 10MF          # (2925,1675,2975,1735); electrolytic, + (pin 1) at QN6 emitter, - to ground
+part C_QN6_C C 0.1MF         # (2920,1525,2975,1575); QN6 collector to node MX
+
+# ---- inputs from other sheets ----------------------------------------------------
+net RPM      D_F2_4.A R_C1_8_RPM.2 R_C2_8_RPM.2 BOARD   # sheet 10's C1.5; U4
+net HISHFT   F2.5 BOARD                    # drawn HI SHFT; sheet 10 edge pin 15; U4
+net BDSHFT   C2.12 BOARD                   # sheet 10's D2.3; U4
+net D4       F3.12 BOARD                   # sheet 4's C4.8; U4
+net RCAR     A4.10 BOARD                   # drawn R CAR (R like A); sheet 4's F6.10; U4
+net CCAR     A4.9 BOARD                    # drawn C CAR; sheet 8's H2.6; U4
+net CRSHEN   A4.11 BOARD                   # drawn like CRSHSN; sheet 10's E1.5; U4
+net CASTOP   R_CA_C1_3.1 BOARD             # drawn C?STOP; U5
+net TRIPP    F3.9 BOARD                    # U2
+
+# ---- score count -------------------------------------------------------------------
+net -        D_F2_4.K R_F2_4.1 R_S_F1_6.1 F2.4    # node S
+net VCC      F2.1
+net -        F2.3 R_F2_3.1
+net -        F2.2 R_F2_2.1
+net -        F1.6 R_S_F1_6.2 R_F2_3.2 C_F1_6_5.1
+net -        F1.1 R_F2_2.2
+net -        F1.5 C_F1_6_5.2 R_F1_5_11.1
+net -        F1.11 R_F1_5_11.2
+net -        F1.12 R_F1_12.2 R_F1_10_12.2
+net [SCOREOSC] F1.10 F2.13 F3.8 R_F1_10_12.1   # TP95
+net GTSCR    F3.10 BOARD                   # drawn B?TSCR (first glyph B or G), note GATED SCORE PULSES; sheet 7 GTSCR (C11.14); TP96; U3
+
+# ---- crash logic -------------------------------------------------------------------
+net -        A4.8 B2.2                     # TP92
+net VCC      B2.4 B2.8 D1.4 D1.8
+net GND      B2.1 D1.1
+net -        B2.6 R_B2.2 D_B2.A C_B2.1     # node B2T
+net -        B2.7 D_B2.K
+net -        B2.5 C_B2_5.1
+net -        B2.3 E4.1
+net [B2OUT_n] E4.2 D1.2 F4.2 F3.11 R_QN1_B.1
+net -        D1.6 R_D1.2 D_D1.A C_D1.1     # node D1T
+net -        D1.7 D_D1.K
+net -        D1.5 C_D1_5.1
+net CRASH    D1.3 F4.1 BOARD               # U3
+net [S6OUTR] F4.3 BOARD                    # TP93; right-hand bottom output, label unreadable (U9)
+net [S6OUTL] F3.13 BOARD                   # TP94; left-hand bottom output, label unreadable (U9)
+
+# ---- motor sound -------------------------------------------------------------------
+net -        C1.12 R_C1_12.2 R_C1_12_10.1
+net -        C1.10 R_C1_12_10.2 R_C1_10_T.1
+net -        R_C1_10_T.2 C_T.1 C_C2_11_T.2 R_T_C1_11.1   # node T
+net -        C1.11 R_T_C1_11.2
+net -        C2.11 C_C2_11_T.1 R_C2_11_C1_8.1
+net -        C2.10 R_C2_10_C1_8.1
+net -        C1.8 R_C2_11_C1_8.2 R_C2_10_C1_8.2 C_C1_8_9.1 R_C1_8.2 R_C1_8_RPM.1
+net -        C1.9 C_C1_8_9.2 R_C1_9_3.1
+net -        C2.8 R_C2_8.2 R_C2_8_RPM.1
+net [C2_PIN9] C2.9 C1.13
+net -        C1.3 R_C1_9_3.2 R_CA_C1_3.2
+net -        C1.2 R_C1_2.2 R_C1_4_2.2
+net -        C1.4 C2.6 R_C1_4_2.1 R_C1_4_D.1
+
+# ---- low-pass and output amplifier -------------------------------------------------
+net -        R_C1_4_D.2 R_D.1 R_D_X.1      # node D
+net -        R_D_X.2 R_X_B1_3.1 C_B1_6_X.2   # node X
+net -        B1.3 R_X_B1_3.2 C_B1_3.1
+net -        B1.6 B1.2 C_B1_6_X.1 R_B1_6_A1.1
+net -        C_B1_4.2                      # -12 (boxed) at B1.4
+net -        A1.6 R_B1_6_A1.2 R_A1_6_MX.1 VR_VOL.1 VR_VOL.2
+net GND      A1.2                          # + input to ground (U10)
+net -        C_A1_14.1                     # +12 (boxed) at A1.14
+net -        A1.8 C_OUT.1 R_A1_8.1
+net -        R_A1_8.2 C_A1_8.1             # node Z
+net AUDIOOUT C_OUT.2 BOARD                 # drawn AUDIO OUT, to a circled pin cut off at the scan edge
+
+# ---- crash noise ---------------------------------------------------------------------
+net -        R_QN1_B.2 QN1.B
+net -        QN1.C QN2.B R_QN2_B.2         # node QB
+net -        R_QN2_B.1 QN2.C R_Z1.1 R_B4.1 R_QN4_C.1 R_RAIL.1   # +16 V rail (drawn +16 v at the top right edge); U14
+net -        QN2.E R_QE.1                  # node QE
+net -        R_QE.2 R_V.1 C_V.1 R_B6.1 R_QN6_C.1   # node V
+net -        R_Z1.2 R_Z2.1 QN3.C C_K3.1    # node K3
+net -        R_Z2.2 C_N.1 D_Z.K            # node N
+net -        D_Z.A QN3.B
+net -        C_K3.2 R_M_J.1                # node M
+net -        R_M_J.2 C_J.1 R_J.1 R_LC_J.2  # node J (U11)
+net -        QN4.C R_QN4_C.2 R_LA.1 C_LA_LB.1 C_LA_B5.1   # node LA (U15)
+net -        C_LA_LB.2 R_LB.1 C_LB_LC.1    # node LB
+net -        C_LB_LC.2 C_LC_B4.1 R_LC_J.1  # node LC
+net -        C_LC_B4.2 R_B4.2 R_B4_G.1 QN4.B   # node B4
+net -        QN4.E R_QN4_E.1 C_QN4_E.1
+net -        R_RAIL.2 C_R2.1 R_B5.1 R_QN5_C.1   # node R2
+net -        C_LA_B5.2 R_B5.2 R_B5_G.1 QN5.B    # node B5
+net -        QN5.C R_QN5_C.2 C_QN5_C.1
+net -        QN5.E R_QN5_E.1 C_QN5_E.1
+net -        C_QN5_C.2 R_P_B6.1            # node P
+net -        R_P_B6.2 R_B6.2 R_B6_G.1 QN6.B     # node B6
+net -        QN6.C R_QN6_C.2 C_QN6_C.1
+net -        QN6.E R_QN6_E.1 C_QN6_E.1
+net -        C_QN6_C.2 R_A1_6_MX.2         # node MX
+
+# ---- part pins tied to the supply -------------------------------------------------------
+net VCC      R_F1_12.1 R_B2.1 R_D1.1 R_C1_12.1 R_C1_8.1 R_C2_8.1 R_C1_2.1
+net GND      R_F2_4.2 C_B2.2 C_B2_5.2 C_D1.2 C_D1_5.2 C_T.2 R_D.2 C_B1_3.2 C_B1_4.1
+net GND      VR_VOL.3 C_A1_14.2 C_A1_8.2
+net GND      QN1.E R_V.2 C_V.2 C_N.2 QN3.E C_J.2 R_J.2 R_LA.2 R_LB.2 R_B4_G.2
+net GND      R_QN4_E.2 C_QN4_E.2 C_R2.2 R_B5_G.2 R_QN5_E.2 C_QN5_E.2 R_B6_G.2
+net GND      R_QN6_E.2 C_QN6_E.2

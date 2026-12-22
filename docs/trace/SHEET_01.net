@@ -1,0 +1,120 @@
+# Midway Wheels sheet 1: CLOCK / HORIZ SYNC / VERT SYNC. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_01_TRACE.md, written from
+# that reviewed trace on 12 November 2026. The scan was
+# not read again. Format and wire names: docs/NET_NAMES.md. This file holds
+# pins only; scripts/net2v.py makes the names and tests/sheet_01_reference.v.
+#
+# Uncertain printed pin numbers (the wires are certain; see the trace):
+#   U2  C9.3: the print looks like "1"; the output is pin 4, whose 7404
+#       input is pin 3.
+#   U3  M6.5 on 256(H) and M6.6 on 4(H): 5 and 6 in some order, the
+#       review's best reading. All inputs of a 7430 are equivalent.
+#   U4  M5.12 on 16(H): printed "1?", with 13 and 11 on the same gate.
+#   U13 the 7493 output digits 9 and 8 are blots; order 12, 9, 8, 11.
+#   U14 F3.3 and F3.2: which of the two inputs carries which digit.
+
+chip C3 74107
+note C3 one half (pins 5, 8-11)
+chip C9 7404
+note C9 three inverters (crystal oscillator)
+chip D4 7486
+note D4 one gate (4,5 -> 6)
+chip E4 7404
+note E4 one inverter (9 -> 8)
+chip F3 7402
+note F3 two gates (2,3 -> 1 and 5,6 -> 4)
+chip J3 74107
+chip K2 7474
+note K2 one half (pins 1-6)
+chip K3 7410
+note K3 two gates (3,4,5 -> 6 and 9,10,11 -> 8)
+chip K4 7404
+chip K7 7474
+note K7 one half (pins 1-6)
+chip L7 7493
+chip L8 7493
+note L8 designator digit blurred on sheet 1 (trace U7)
+chip M1 7404
+note M1 one inverter (5 -> 6)
+chip M5 7400
+chip M6 7430
+chip M7 7493
+chip M8 7493
+
+# ---- CLOCK -------------------------------------------------------------
+# The oscillator's passive parts have no drawn reference: each is named
+# after what it connects to. This is an analog loop (trace U12); only the
+# pins are recorded here.
+part XTAL X 14.318MHz  # crystal, 14.318 MHz by the ops manual (trace U1)
+part R_C9_3_4 R 330  # 330 ohm, from C9.3 to C9.4 (the left one)
+part R_C9_1_2 R 330  # 330 ohm, from C9.1 to C9.2 (the right one)
+part C_C9_4_1 C 0.1uF  # 0.1 uF, from C9.4 to C9.1
+part C_XTAL_C9_2 C 100pF  # 100 pF, from the crystal to C9.2
+
+net -      C9.3 XTAL.1 R_C9_3_4.1 # node A (pin number: U2)
+net -      C9.4 C9.9 R_C9_3_4.2 C_C9_4_1.1     # node B
+net -      C9.1 C_C9_4_1.2 R_C9_1_2.1          # node D
+net -      C9.2 R_C9_1_2.2 C_XTAL_C9_2.2 # node C
+net -      C9.8 C3.9
+net VCC    C3.8 C3.11 C3.10
+net CLK    C3.5 M8.14 K7.3                 # and the wire end that leaves the sheet
+# C3.6 is not drawn.
+
+# ---- HORIZ SYNC --------------------------------------------------------
+net VCC    M8.5 M7.5
+net GND    M8.10 M7.10
+net 1(H)   M8.12 M8.1
+net 2(H)   M8.9 M6.4
+net 4(H)   M8.8 M6.6                       # M6 pin number: U3
+net 8(H)   M8.11 M7.14 K4.5
+net 16(H)  M7.12 M7.1 M5.12                # M5 pin number: U4
+net 32(H)  M7.9 M5.10
+net 64(H)  M7.8 K4.3 M6.12 M5.13
+net 128(H) M7.11 J3.9 M6.11
+net VCC    J3.8 J3.11
+net 256(H) J3.5 M6.5                       # M6 pin number: U3
+net /256(H) J3.6
+net /8(H)  K4.6
+net /64(H) K4.4
+net VCC    M6.1 M6.2 M6.3
+net -      M6.8 K7.2
+net VCC    K7.4 K7.1
+net /HRST  K7.5 J3.10 M5.5
+net HRST   K7.6 M8.2 M8.3 M7.2 M7.3 L7.14 K2.3
+net -      M5.11 M5.1
+net -      M5.3 M5.4
+net HBLNK  M5.6 M5.2 M5.9
+net /HSYNC M5.8 D4.5
+
+# ---- VERT SYNC ---------------------------------------------------------
+net VCC    L7.5 L8.5
+net GND    L7.10 L8.10
+net 1(V)   L7.12 L7.1 K3.5
+net 2(V)   L7.9 K4.1
+net 4(V)   L7.8 K4.13 K3.4 K3.10
+net 8(V)   L7.11 L8.14 M1.5
+net 16(V)  L8.12 L8.1 F3.2                 # F3 pin number: U14
+net 32(V)  L8.9
+net 64(V)  L8.8 K4.11
+net 128(V) L8.11 J3.12 K4.9
+net VCC    J3.1 J3.4
+net 256(V) J3.3 K3.3
+net /256(V) J3.2
+net /2(V)  K4.2
+net /4(V)  K4.12
+net /64(V) K4.10
+net /128(V) K4.8
+net /8(V)  M1.6 K3.9
+net -      K3.6 K2.2
+net VCC    K2.4 K2.1
+net /VRST  K2.5 J3.13
+net VRST   K2.6 L7.2 L7.3 L8.2 L8.3 F3.6
+net /VBLNK F3.4 F3.3                       # F3 pin number: U14
+net VBLNK  F3.1 F3.5 K3.11
+net /VSYNC K3.8 D4.4
+net COMPSYNC  D4.6 E4.9
+net /COMPSYNC E4.8
+
+# the node between the crystal and the 100 pF (no chip pin)
+net -      XTAL.2 C_XTAL_C9_2.1

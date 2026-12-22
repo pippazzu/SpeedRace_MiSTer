@@ -1,0 +1,2785 @@
+{
+ "source": "schematics/wheels/wheels-ops-p06.png (layout) and wheels-ops-p08..p14.png (tables)",
+ "read_on": "5-6 November 2026",
+ "table_stated_total": "124 (p08 heading \"Trouble Shooting Logic P.C. 591-903 (Total 124 Chips)\", box (300,430,2050,520))",
+ "layout_ic_count": 124,
+ "layout_slots_incl_SW1": 125,
+ "table_count": 124,
+ "positions": {
+  "A1": {
+   "layout": "380",
+   "box": [
+    2431,
+    2343,
+    2611,
+    2423
+   ],
+   "box_source": "estimated from grid",
+   "table": "LM380",
+   "trouble": "No C-car and R-car audio",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1040,
+    2400,
+    1140
+   ],
+   "agree": true,
+   "note": "Layout prints \"380\", table \"LM380\" (prefix only)."
+  },
+  "A2": {
+   "layout": "555",
+   "box": [
+    2237,
+    2342,
+    2417,
+    2422
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "No track motion",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1145,
+    2400,
+    1245
+   ],
+   "agree": true
+  },
+  "A3": {
+   "layout": "555",
+   "box": [
+    2014,
+    2340,
+    2194,
+    2420
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "No credit lite - stays in game-over",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1248,
+    2400,
+    1348
+   ],
+   "agree": true
+  },
+  "A4": {
+   "layout": "7410",
+   "box": [
+    1826,
+    2357,
+    1977,
+    2413
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "No track motion - no crash audio",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1350,
+    2400,
+    1450
+   ],
+   "agree": true
+  },
+  "A5": {
+   "layout": "74161",
+   "box": [
+    1629,
+    2354,
+    1797,
+    2410
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "R-cars run off track - distorted R-cars",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1453,
+    2400,
+    1553
+   ],
+   "agree": true
+  },
+  "A6": {
+   "layout": "74161",
+   "box": [
+    1432,
+    2350,
+    1600,
+    2406
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "R-cars run off track - distorted R-cars",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1555,
+    2400,
+    1655
+   ],
+   "agree": true
+  },
+  "A7": {
+   "layout": "74161",
+   "box": [
+    1243,
+    2347,
+    1409,
+    2402
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "R-cars run off track - distorted R-cars",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1658,
+    2400,
+    1758
+   ],
+   "agree": true
+  },
+  "A8": {
+   "layout": "7400",
+   "box": [
+    1046,
+    2343,
+    1192,
+    2399
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "R-cars run off track on left side only",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1758,
+    2400,
+    1858
+   ],
+   "agree": true
+  },
+  "A9": {
+   "layout": "7400",
+   "box": [
+    836,
+    2338,
+    985,
+    2394
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "R-cars run off left and right sides",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1862,
+    2400,
+    1962
+   ],
+   "agree": true
+  },
+  "A10": {
+   "layout": "74151A",
+   "box": [
+    600,
+    2334,
+    773,
+    2390
+   ],
+   "box_source": "detected outline",
+   "table": "74151",
+   "trouble": "Distorted score and timer display",
+   "table_page": 8,
+   "table_box": [
+    100,
+    1965,
+    2400,
+    2065
+   ],
+   "agree": true,
+   "note": "Layout prints 74151A, table 74151 (suffix only)."
+  },
+  "A11": {
+   "layout": "7490",
+   "box": [
+    412,
+    2330,
+    558,
+    2387
+   ],
+   "box_source": "detected outline",
+   "table": "7490",
+   "trouble": "No 100 score display",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2067,
+    2400,
+    2167
+   ],
+   "agree": true
+  },
+  "A12": {
+   "layout": "7445",
+   "box": [
+    223,
+    2328,
+    395,
+    2384
+   ],
+   "box_source": "detected outline",
+   "table": "7445",
+   "trouble": "No extended play",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2170,
+    2400,
+    2270
+   ],
+   "agree": true
+  },
+  "B1": {
+   "layout": "741",
+   "box": [
+    2435,
+    2127,
+    2615,
+    2207
+   ],
+   "box_source": "estimated from grid",
+   "table": "741",
+   "trouble": "No R-car audio",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2320,
+    2400,
+    2420
+   ],
+   "agree": true
+  },
+  "B2": {
+   "layout": "555",
+   "box": [
+    2238,
+    2126,
+    2418,
+    2206
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "Continuous crash audio and flashing screen",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2425,
+    2400,
+    2525
+   ],
+   "agree": true
+  },
+  "B3": {
+   "layout": "7406",
+   "box": [
+    2027,
+    2142,
+    2172,
+    2198
+   ],
+   "box_source": "detected outline",
+   "table": "7406",
+   "trouble": "No game over - credit/extended play and warning lites",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2525,
+    2400,
+    2675
+   ],
+   "agree": true
+  },
+  "B4": {
+   "layout": "7400",
+   "box": [
+    1829,
+    2138,
+    1979,
+    2197
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "Multiple R-cars distorted vertically",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2678,
+    2400,
+    2778
+   ],
+   "agree": true
+  },
+  "B5": {
+   "layout": "74161",
+   "box": [
+    1632,
+    2135,
+    1800,
+    2194
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "Distorted R-car",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2782,
+    2400,
+    2882
+   ],
+   "agree": true
+  },
+  "B6": {
+   "layout": "74161",
+   "box": [
+    1434,
+    2131,
+    1603,
+    2190
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "Distorted R-car",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2885,
+    2400,
+    2985
+   ],
+   "agree": true
+  },
+  "B7": {
+   "layout": "74161",
+   "box": [
+    1246,
+    2127,
+    1412,
+    2186
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "Distorted R-car",
+   "table_page": 8,
+   "table_box": [
+    100,
+    2987,
+    2400,
+    3087
+   ],
+   "agree": true
+  },
+  "B8": {
+   "layout": "7400",
+   "box": [
+    1023,
+    2113,
+    1243,
+    2193
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "R-car runs off track left and right sides",
+   "table_page": 9,
+   "table_box": [
+    100,
+    610,
+    2400,
+    710
+   ],
+   "agree": true
+  },
+  "B9": {
+   "layout": "7474",
+   "box": [
+    840,
+    2121,
+    989,
+    2179
+   ],
+   "box_source": "detected outline",
+   "table": "7474",
+   "trouble": "R-cars run off track left and right sides",
+   "table_page": 9,
+   "table_box": [
+    100,
+    710,
+    2400,
+    810
+   ],
+   "agree": true
+  },
+  "B10": {
+   "layout": "74151A",
+   "box": [
+    604,
+    2116,
+    776,
+    2175
+   ],
+   "box_source": "detected outline",
+   "table": "74151",
+   "trouble": "Distorted score and timer display",
+   "table_page": 9,
+   "table_box": [
+    100,
+    810,
+    2400,
+    910
+   ],
+   "agree": true,
+   "note": "Layout 74151A, table 74151 (suffix only)."
+  },
+  "B11": {
+   "layout": "7490",
+   "box": [
+    416,
+    2112,
+    564,
+    2172
+   ],
+   "box_source": "detected outline",
+   "table": "7490",
+   "trouble": "No 10-90 score display",
+   "table_page": 9,
+   "table_box": [
+    100,
+    915,
+    2400,
+    1015
+   ],
+   "agree": true
+  },
+  "B12": {
+   "layout": "SW1",
+   "box": [
+    226,
+    2110,
+    397,
+    2168
+   ],
+   "box_source": "detected outline",
+   "agree": false,
+   "note": "SW1 (switch) drawn in the B12 chip slot; not an IC, not in the table."
+  },
+  "C1": {
+   "layout": "3900",
+   "box": [
+    2442,
+    1925,
+    2592,
+    1981
+   ],
+   "box_source": "detected outline",
+   "table": "3900",
+   "trouble": "No track motion - no R-car audio",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1065,
+    2400,
+    1165
+   ],
+   "agree": true
+  },
+  "C2": {
+   "layout": "4016",
+   "box": [
+    2219,
+    1903,
+    2439,
+    1983
+   ],
+   "box_source": "estimated from grid",
+   "table": "4016",
+   "trouble": "Fast track motion - no R-car audio",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1165,
+    2400,
+    1265
+   ],
+   "agree": true
+  },
+  "C3": {
+   "layout": "74107",
+   "box": [
+    2031,
+    1916,
+    2177,
+    1975
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "No video",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1265,
+    2400,
+    1365
+   ],
+   "agree": true
+  },
+  "C4": {
+   "layout": "7493",
+   "box": [
+    1834,
+    1914,
+    1982,
+    1973
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "No C-car wheel modulation",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1370,
+    2400,
+    1470
+   ],
+   "agree": true
+  },
+  "C5": {
+   "layout": "7400",
+   "box": [
+    1635,
+    1912,
+    1786,
+    1969
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "R-cars move horizontally and are distorted",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1470,
+    2400,
+    1570
+   ],
+   "agree": true
+  },
+  "C6": {
+   "layout": "7400",
+   "box": [
+    1437,
+    1908,
+    1588,
+    1967
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "R-cars move horizontally and are distorted",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1570,
+    2400,
+    1670
+   ],
+   "agree": true
+  },
+  "C7": {
+   "layout": "7400",
+   "box": [
+    1217,
+    1894,
+    1437,
+    1974
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "R-cars move horizontally and are distorted",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1670,
+    2400,
+    1770
+   ],
+   "agree": true
+  },
+  "C8": {
+   "layout": "74153",
+   "box": [
+    1051,
+    1902,
+    1221,
+    1960
+   ],
+   "box_source": "detected outline",
+   "table": "74153",
+   "trouble": "No R-car speed change",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1770,
+    2400,
+    1870
+   ],
+   "agree": true
+  },
+  "C9": {
+   "layout": "7404",
+   "box": [
+    844,
+    1898,
+    992,
+    1956
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "No video",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1870,
+    2400,
+    1970
+   ],
+   "agree": true,
+   "note": "Hand note \"LIFT PINS 10 & 11\" (anti-static change step 5)."
+  },
+  "C10": {
+   "layout": "74151A",
+   "box": [
+    606,
+    1894,
+    780,
+    1953
+   ],
+   "box_source": "detected outline",
+   "table": "74151",
+   "trouble": "Distorted score and timer display",
+   "table_page": 9,
+   "table_box": [
+    100,
+    1970,
+    2400,
+    2070
+   ],
+   "agree": true,
+   "note": "Layout 74151A, table 74151 (suffix only)."
+  },
+  "C11": {
+   "layout": "7450?",
+   "box": [
+    420,
+    1891,
+    568,
+    1948
+   ],
+   "box_source": "detected outline",
+   "table": "7490",
+   "trouble": "No 1-9 score display - double scores",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2070,
+    2400,
+    2170
+   ],
+   "agree": "uncertain",
+   "note": "Layout reads \"7450\" (third digit has a flat top like 5) but could be 7490 (B11/A11 read 7490); uncertain, crop (420,1891,568,1948). Table says 7490."
+  },
+  "C12": {
+   "layout": "74107",
+   "box": [
+    232,
+    1888,
+    379,
+    1945
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "Fails to add extra R-car 200 score",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2175,
+    2400,
+    2275
+   ],
+   "agree": true
+  },
+  "D1": {
+   "layout": "555",
+   "box": [
+    2439,
+    1681,
+    2619,
+    1761
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "Slow track motion - no R-car audio",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2325,
+    2400,
+    2425
+   ],
+   "agree": true
+  },
+  "D2": {
+   "layout": "555",
+   "box": [
+    2240,
+    1680,
+    2420,
+    1760
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "Slow track motion",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2425,
+    2400,
+    2525
+   ],
+   "agree": true
+  },
+  "D3": {
+   "layout": "7427",
+   "box": [
+    2001,
+    1680,
+    2221,
+    1760
+   ],
+   "box_source": "estimated from grid",
+   "table": "7427",
+   "trouble": "No R-cars - no C-car - no boundaries - fast track motion",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2530,
+    2400,
+    2680
+   ],
+   "agree": true
+  },
+  "D4": {
+   "layout": "7486",
+   "box": [
+    1835,
+    1693,
+    1983,
+    1752
+   ],
+   "box_source": "detected outline",
+   "table": "7486",
+   "trouble": "Distorted video (horizontally)",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2675,
+    2400,
+    2775
+   ],
+   "agree": true
+  },
+  "D5": {
+   "layout": "7410",
+   "box": [
+    1639,
+    1690,
+    1792,
+    1751
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "Distorted R-cars",
+   "table_page": 9,
+   "table_box": [
+    100,
+    2775,
+    2400,
+    2875
+   ],
+   "agree": true
+  },
+  "D6": {
+   "layout": "7404",
+   "box": [
+    1441,
+    1688,
+    1592,
+    1748
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "Distorted video",
+   "table_page": 10,
+   "table_box": [
+    100,
+    595,
+    2400,
+    695
+   ],
+   "agree": true
+  },
+  "D7": {
+   "layout": "7400",
+   "box": [
+    1219,
+    1674,
+    1439,
+    1754
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "Missing and distorted R-cars",
+   "table_page": 10,
+   "table_box": [
+    100,
+    695,
+    2400,
+    795
+   ],
+   "agree": true
+  },
+  "D8": {
+   "layout": "7400",
+   "box": [
+    1056,
+    1681,
+    1207,
+    1741
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No score display zero blanking",
+   "table_page": 10,
+   "table_box": [
+    100,
+    795,
+    2400,
+    895
+   ],
+   "agree": true
+  },
+  "D9": {
+   "layout": "7400",
+   "box": [
+    815,
+    1667,
+    1035,
+    1747
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "No score display - no timer display",
+   "table_page": 10,
+   "table_box": [
+    100,
+    895,
+    2400,
+    995
+   ],
+   "agree": true,
+   "note": "Drawn with splayed leads and hand-added wiring for the anti-static change (p07)."
+  },
+  "D10": {
+   "layout": "74151A",
+   "box": [
+    612,
+    1674,
+    784,
+    1734
+   ],
+   "box_source": "detected outline",
+   "table": "74151",
+   "trouble": "Distorted score and timer display",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1005,
+    2400,
+    1105
+   ],
+   "agree": true,
+   "note": "Layout 74151A, table 74151 (suffix only)."
+  },
+  "D11": {
+   "layout": "74192",
+   "box": [
+    423,
+    1671,
+    592,
+    1729
+   ],
+   "box_source": "detected outline",
+   "table": "74192",
+   "trouble": "Timer 1-9 display missing",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1105,
+    2400,
+    1205
+   ],
+   "agree": true
+  },
+  "D12": {
+   "layout": "74107",
+   "box": [
+    235,
+    1667,
+    386,
+    1727
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "Fails to add extra R-cars 300 and 400 score",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1205,
+    2400,
+    1355
+   ],
+   "agree": true
+  },
+  "E1": {
+   "layout": "3900",
+   "box": [
+    2449,
+    1483,
+    2601,
+    1541
+   ],
+   "box_source": "detected outline",
+   "table": "3900",
+   "trouble": "No track motion - no C-car and R-car crash",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1405,
+    2400,
+    1555
+   ],
+   "agree": true
+  },
+  "E2": {
+   "layout": "4016",
+   "box": [
+    2251,
+    1480,
+    2403,
+    1539
+   ],
+   "box_source": "detected outline",
+   "table": "4016",
+   "trouble": "Fast track motion in low shift",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1555,
+    2400,
+    1655
+   ],
+   "agree": true
+  },
+  "E3": {
+   "layout": "7425",
+   "box": [
+    2036,
+    1476,
+    2184,
+    1536
+   ],
+   "box_source": "detected outline",
+   "table": "7425",
+   "trouble": "No C-car - no R-car - no boundaries",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1655,
+    2400,
+    1755
+   ],
+   "agree": true
+  },
+  "E4": {
+   "layout": "7404",
+   "box": [
+    1839,
+    1473,
+    1990,
+    1532
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "Distorted video - no R-cars - no C-cars",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1755,
+    2400,
+    1855
+   ],
+   "agree": true
+  },
+  "E5": {
+   "layout": "74107",
+   "box": [
+    1641,
+    1470,
+    1794,
+    1530
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "No R-cars - distorted video",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1855,
+    2400,
+    1955
+   ],
+   "agree": true
+  },
+  "E6": {
+   "layout": "7420",
+   "box": [
+    1446,
+    1468,
+    1596,
+    1525
+   ],
+   "box_source": "detected outline",
+   "table": "7420",
+   "trouble": "R-car wheels missing",
+   "table_page": 10,
+   "table_box": [
+    100,
+    1955,
+    2400,
+    2055
+   ],
+   "agree": true
+  },
+  "E8": {
+   "layout": "7474",
+   "box": [
+    1027,
+    1447,
+    1247,
+    1527
+   ],
+   "box_source": "estimated from grid",
+   "table": "7474",
+   "trouble": "No game over lite",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2055,
+    2400,
+    2155
+   ],
+   "agree": true,
+   "note": "Hand jumper notes \"7-9\" solid, \"7---8\" dashed, \"3-1\" solid, \"2---1\" dashed (coin jumpers, p02)."
+  },
+  "E9": {
+   "layout": "7474",
+   "box": [
+    849,
+    1458,
+    1001,
+    1516
+   ],
+   "box_source": "detected outline",
+   "table": "7474",
+   "trouble": "No credit lite - no two plays for 1 coin",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2155,
+    2400,
+    2255
+   ],
+   "agree": true,
+   "note": "Hand jumper notes \"6-4\" solid (first digit uncertain, could be \"c\"), \"5---4\" dashed (coin jumpers, p02); .001 capacitor to ground drawn from pin 4."
+  },
+  "E10": {
+   "layout": "74107",
+   "box": [
+    613,
+    1453,
+    765,
+    1511
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "No track motion - no timer 100 blanking",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2255,
+    2400,
+    2355
+   ],
+   "agree": true
+  },
+  "E11": {
+   "layout": "74192",
+   "box": [
+    426,
+    1451,
+    596,
+    1509
+   ],
+   "box_source": "detected outline",
+   "table": "74192",
+   "trouble": "No 10-90 timer display",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2355,
+    2400,
+    2455
+   ],
+   "agree": true
+  },
+  "E12": {
+   "layout": "7402",
+   "box": [
+    240,
+    1448,
+    390,
+    1505
+   ],
+   "box_source": "detected outline",
+   "table": "74192",
+   "trouble": "Fails to add extra R-car 300 score",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2455,
+    2400,
+    2555
+   ],
+   "agree": false,
+   "note": "Layout clearly reads 7402, crop (240,1448,390,1505); table p10 says 74192. Unresolved disagreement."
+  },
+  "F1": {
+   "layout": "3900",
+   "box": [
+    2452,
+    1260,
+    2606,
+    1317
+   ],
+   "box_source": "detected outline",
+   "table": "3900",
+   "trouble": "Very fast track in low shift",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2605,
+    2400,
+    2705
+   ],
+   "agree": true
+  },
+  "F2": {
+   "layout": "4016",
+   "box": [
+    2254,
+    1257,
+    2405,
+    1315
+   ],
+   "box_source": "detected outline",
+   "table": "4016",
+   "trouble": "No rapid scoring - no R-car audio gating",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2705,
+    2400,
+    2805
+   ],
+   "agree": true
+  },
+  "F3": {
+   "layout": "7402",
+   "box": [
+    2040,
+    1252,
+    2186,
+    1310
+   ],
+   "box_source": "detected outline",
+   "table": "7402",
+   "trouble": "No C-car - no R-cars - no boundaries",
+   "table_page": 10,
+   "table_box": [
+    100,
+    2805,
+    2400,
+    2905
+   ],
+   "agree": true
+  },
+  "F4": {
+   "layout": "7400",
+   "box": [
+    1804,
+    1241,
+    2024,
+    1321
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "Distorted video - continuous crash audio",
+   "table_page": 11,
+   "table_box": [
+    100,
+    595,
+    2400,
+    695
+   ],
+   "agree": true
+  },
+  "F5": {
+   "layout": "74161",
+   "box": [
+    1645,
+    1246,
+    1816,
+    1307
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "No R-cars - distorted video",
+   "table_page": 11,
+   "table_box": [
+    100,
+    695,
+    2400,
+    795
+   ],
+   "agree": true
+  },
+  "F6": {
+   "layout": "74150",
+   "box": [
+    1383,
+    1238,
+    1613,
+    1363
+   ],
+   "box_source": "measured (large package)",
+   "table": "74150",
+   "trouble": "No R-cars - No C-cars",
+   "table_page": 11,
+   "table_box": [
+    100,
+    795,
+    2400,
+    895
+   ],
+   "agree": true,
+   "note": "Large package drawn spanning columns 7 and 6; table names it F-6."
+  },
+  "F8": {
+   "layout": "7400",
+   "box": [
+    1063,
+    1236,
+    1214,
+    1297
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No R-car program",
+   "table_page": 11,
+   "table_box": [
+    100,
+    895,
+    2400,
+    995
+   ],
+   "agree": true
+  },
+  "F9": {
+   "layout": "7410",
+   "box": [
+    854,
+    1233,
+    1006,
+    1293
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "No R-car program",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1000,
+    2400,
+    1100
+   ],
+   "agree": true
+  },
+  "F10": {
+   "layout": "7448",
+   "box": [
+    618,
+    1230,
+    789,
+    1288
+   ],
+   "box_source": "detected outline",
+   "table": "7448",
+   "trouble": "Distorted score and timer display",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1095,
+    2400,
+    1195
+   ],
+   "agree": true
+  },
+  "F11": {
+   "layout": "7427",
+   "box": [
+    431,
+    1226,
+    582,
+    1285
+   ],
+   "box_source": "detected outline",
+   "table": "7427",
+   "trouble": "Distorted score and timer display - no game over",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1195,
+    2400,
+    1345
+   ],
+   "agree": true
+  },
+  "F12": {
+   "layout": "74107",
+   "box": [
+    203,
+    1221,
+    423,
+    1301
+   ],
+   "box_source": "estimated from grid",
+   "table": "74107",
+   "trouble": "No extended play",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1345,
+    2400,
+    1445
+   ],
+   "agree": true
+  },
+  "H1": {
+   "layout": "74107",
+   "box": [
+    2454,
+    1045,
+    2608,
+    1104
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "Multiple C-cars horizontally",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1495,
+    2400,
+    1595
+   ],
+   "agree": true
+  },
+  "H2": {
+   "layout": "7400",
+   "box": [
+    2256,
+    1043,
+    2408,
+    1102
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No C-car - no score and timer display - no boundaries",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1595,
+    2400,
+    1745
+   ],
+   "agree": true
+  },
+  "H3": {
+   "layout": "7402",
+   "box": [
+    2043,
+    1040,
+    2190,
+    1099
+   ],
+   "box_source": "detected outline",
+   "table": "7402",
+   "trouble": "No C-car - no score and timer display - no boundaries",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1745,
+    2400,
+    1895
+   ],
+   "agree": true
+  },
+  "H4": {
+   "layout": "7420",
+   "box": [
+    1847,
+    1037,
+    1996,
+    1096
+   ],
+   "box_source": "detected outline",
+   "table": "7420",
+   "trouble": "No C-car - no boundaries - distorted track - score and timer display",
+   "table_page": 11,
+   "table_box": [
+    100,
+    1895,
+    2400,
+    2045
+   ],
+   "agree": true
+  },
+  "H5": {
+   "layout": "74161",
+   "box": [
+    1620,
+    1028,
+    1840,
+    1108
+   ],
+   "box_source": "estimated from grid",
+   "table": "74161",
+   "trouble": "No R-cars",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2045,
+    2400,
+    2145
+   ],
+   "agree": true
+  },
+  "H6": {
+   "layout": "74154",
+   "box": [
+    1378,
+    974,
+    1620,
+    1090
+   ],
+   "box_source": "measured (large package)",
+   "table": "74154",
+   "trouble": "No R-cars",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2145,
+    2400,
+    2245
+   ],
+   "agree": true,
+   "note": "Large package drawn spanning columns 7 and 6; table names it H-6."
+  },
+  "H8": {
+   "layout": "7400",
+   "box": [
+    1068,
+    1027,
+    1219,
+    1086
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "Multiple distorted R-cars vertically",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2245,
+    2400,
+    2345
+   ],
+   "agree": true
+  },
+  "H9": {
+   "layout": "7410",
+   "box": [
+    860,
+    1025,
+    1010,
+    1082
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "R-cars fail to program",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2345,
+    2400,
+    2445
+   ],
+   "agree": true
+  },
+  "H10": {
+   "layout": "7410",
+   "box": [
+    624,
+    1020,
+    778,
+    1078
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "Distorted score and timer display",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2445,
+    2400,
+    2545
+   ],
+   "agree": true
+  },
+  "H11": {
+   "layout": "7410",
+   "box": [
+    440,
+    1018,
+    588,
+    1074
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "No R-cars - distorted score and timer display",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2545,
+    2400,
+    2695
+   ],
+   "agree": true
+  },
+  "H12": {
+   "layout": "7400",
+   "box": [
+    251,
+    1016,
+    401,
+    1071
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No game over - no extended play - no added cars",
+   "table_page": 11,
+   "table_box": [
+    100,
+    2695,
+    2400,
+    2845
+   ],
+   "agree": true
+  },
+  "J1": {
+   "layout": "7400",
+   "box": [
+    2459,
+    825,
+    2613,
+    884
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No C-car",
+   "table_page": 12,
+   "table_box": [
+    100,
+    525,
+    2400,
+    625
+   ],
+   "agree": true
+  },
+  "J2": {
+   "layout": "74107",
+   "box": [
+    2257,
+    822,
+    2411,
+    882
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "No C-car",
+   "table_page": 12,
+   "table_box": [
+    100,
+    625,
+    2400,
+    725
+   ],
+   "agree": true
+  },
+  "J3": {
+   "layout": "74107",
+   "box": [
+    2048,
+    820,
+    2193,
+    878
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "Distorted video - no horizontal and vertical sync.",
+   "table_page": 12,
+   "table_box": [
+    100,
+    730,
+    2400,
+    880
+   ],
+   "agree": true
+  },
+  "J4": {
+   "layout": "7425",
+   "box": [
+    1851,
+    817,
+    2001,
+    874
+   ],
+   "box_source": "detected outline",
+   "table": "7425",
+   "trouble": "No C-car - distorted track - score and timer display",
+   "table_page": 12,
+   "table_box": [
+    100,
+    880,
+    2400,
+    1030
+   ],
+   "agree": true
+  },
+  "J5": {
+   "layout": "74161",
+   "box": [
+    1652,
+    814,
+    1823,
+    872
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "No R-cars",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1030,
+    2400,
+    1130
+   ],
+   "agree": true
+  },
+  "J6": {
+   "layout": "74161",
+   "box": [
+    1457,
+    814,
+    1622,
+    871
+   ],
+   "box_source": "detected outline",
+   "table": "74161",
+   "trouble": "No vertical lines in boundaries",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1130,
+    2400,
+    1230
+   ],
+   "agree": true
+  },
+  "J7": {
+   "layout": "7404",
+   "box": [
+    1265,
+    810,
+    1418,
+    869
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "Multiple R-cars vertically",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1235,
+    2400,
+    1335
+   ],
+   "agree": true
+  },
+  "J8": {
+   "layout": "7400",
+   "box": [
+    1072,
+    807,
+    1223,
+    865
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "Missing R-cars",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1335,
+    2400,
+    1435
+   ],
+   "agree": true
+  },
+  "J9": {
+   "layout": "7410",
+   "box": [
+    863,
+    803,
+    1014,
+    862
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "Track motion fast in low shift",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1435,
+    2400,
+    1535
+   ],
+   "agree": true
+  },
+  "J10": {
+   "layout": "7400",
+   "box": [
+    627,
+    800,
+    781,
+    858
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No score and timer display",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1540,
+    2400,
+    1640
+   ],
+   "agree": true
+  },
+  "J11": {
+   "layout": "7430",
+   "box": [
+    442,
+    797,
+    591,
+    855
+   ],
+   "box_source": "detected outline",
+   "table": "7430",
+   "trouble": "No score and timer display (window only)",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1640,
+    2400,
+    1740
+   ],
+   "agree": true
+  },
+  "J12": {
+   "layout": "7408?",
+   "box": [
+    253,
+    796,
+    404,
+    853
+   ],
+   "box_source": "detected outline",
+   "table": "7408",
+   "trouble": "No game over - extended play lite stays on",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1750,
+    2400,
+    1850
+   ],
+   "agree": "uncertain",
+   "note": "Layout last digit ambiguous: reads 7408 (closed upper loop) but could be 7406 (compare B3 \"7406\"); uncertain, crop (253,796,404,853). Table says 7408."
+  },
+  "K1": {
+   "layout": "7486",
+   "box": [
+    2463,
+    605,
+    2612,
+    664
+   ],
+   "box_source": "detected outline",
+   "table": "7486",
+   "trouble": "No C-car - no boundaries - no R-cars",
+   "table_page": 12,
+   "table_box": [
+    100,
+    1905,
+    2400,
+    2005
+   ],
+   "agree": true,
+   "note": "Hand note \"LIFT THIS END AWAY FROM PC BOARD\" points at a 470 ohm resistor right of K1 (anti-static change step 4)."
+  },
+  "K2": {
+   "layout": "7474",
+   "box": [
+    2264,
+    604,
+    2414,
+    663
+   ],
+   "box_source": "detected outline",
+   "table": "7474",
+   "trouble": "No video",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2000,
+    2400,
+    2100
+   ],
+   "agree": true
+  },
+  "K3": {
+   "layout": "7410",
+   "box": [
+    2049,
+    600,
+    2199,
+    659
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "Video rolls vertically",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2105,
+    2400,
+    2205
+   ],
+   "agree": true
+  },
+  "K4": {
+   "layout": "7404",
+   "box": [
+    1852,
+    598,
+    2004,
+    658
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "Distorted score and timer display - no C-car - no boundaries - no track",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2205,
+    2400,
+    2355
+   ],
+   "agree": true
+  },
+  "K5": {
+   "layout": "7420",
+   "box": [
+    1655,
+    596,
+    1805,
+    655
+   ],
+   "box_source": "detected outline",
+   "table": "7420",
+   "trouble": "No score and timer display - no track - missing R-cars",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2355,
+    2400,
+    2505
+   ],
+   "agree": true
+  },
+  "K6": {
+   "layout": "7425",
+   "box": [
+    1460,
+    593,
+    1608,
+    652
+   ],
+   "box_source": "detected outline",
+   "table": "7425",
+   "trouble": "Multiple C-cars vertically.",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2505,
+    2400,
+    2605
+   ],
+   "agree": true
+  },
+  "K7": {
+   "layout": "7474",
+   "box": [
+    1266,
+    591,
+    1421,
+    649
+   ],
+   "box_source": "detected outline",
+   "table": "7474",
+   "trouble": "Distorted video",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2610,
+    2400,
+    2710
+   ],
+   "agree": true
+  },
+  "K8": {
+   "layout": "7400",
+   "box": [
+    1037,
+    580,
+    1257,
+    660
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "Multiple R-cars vertically",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2710,
+    2400,
+    2810
+   ],
+   "agree": true
+  },
+  "K9": {
+   "layout": "7410",
+   "box": [
+    865,
+    584,
+    1018,
+    644
+   ],
+   "box_source": "detected outline",
+   "table": "7410",
+   "trouble": "Missing boundary lines",
+   "table_page": 12,
+   "table_box": [
+    100,
+    2810,
+    2400,
+    2910
+   ],
+   "agree": true
+  },
+  "K10": {
+   "layout": "7402",
+   "box": [
+    629,
+    582,
+    783,
+    640
+   ],
+   "box_source": "detected outline",
+   "table": "7402",
+   "trouble": "No score and timer display (windows only)",
+   "table_page": 13,
+   "table_box": [
+    100,
+    590,
+    2400,
+    690
+   ],
+   "agree": true
+  },
+  "K11": {
+   "layout": "7404",
+   "box": [
+    443,
+    579,
+    592,
+    638
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "No score and timer display - distorted boundaries - no credit lite",
+   "table_page": 13,
+   "table_box": [
+    100,
+    690,
+    2400,
+    840
+   ],
+   "agree": true
+  },
+  "L1": {
+   "layout": "7493",
+   "box": [
+    2465,
+    386,
+    2616,
+    444
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "No C-car",
+   "table_page": 13,
+   "table_box": [
+    100,
+    890,
+    2400,
+    990
+   ],
+   "agree": true
+  },
+  "L2": {
+   "layout": "7420",
+   "box": [
+    2268,
+    384,
+    2419,
+    442
+   ],
+   "box_source": "detected outline",
+   "table": "7420",
+   "trouble": "No C-car",
+   "table_page": 13,
+   "table_box": [
+    100,
+    995,
+    2400,
+    1095
+   ],
+   "agree": true
+  },
+  "L3": {
+   "layout": "7400",
+   "box": [
+    2008,
+    364,
+    2228,
+    444
+   ],
+   "box_source": "estimated from grid",
+   "table": "7400",
+   "trouble": "Distorted R-cars - C-car body missing",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1095,
+    2400,
+    1195
+   ],
+   "agree": true
+  },
+  "L5": {
+   "layout": "74107",
+   "box": [
+    1659,
+    375,
+    1810,
+    434
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "Boundaries full length of screen",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1195,
+    2400,
+    1295
+   ],
+   "agree": true
+  },
+  "L6": {
+   "layout": "7400",
+   "box": [
+    1463,
+    373,
+    1612,
+    431
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "No boundaries - no track",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1295,
+    2400,
+    1395
+   ],
+   "agree": true
+  },
+  "L7": {
+   "layout": "7493",
+   "box": [
+    1269,
+    370,
+    1423,
+    430
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "Distorted score and timer display - no C-car - rolls vertically",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1395,
+    2400,
+    1545
+   ],
+   "agree": true
+  },
+  "L8": {
+   "layout": "7493",
+   "box": [
+    1077,
+    368,
+    1228,
+    428
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "Video rolls vertically - no track - no score and timer display",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1550,
+    2400,
+    1700
+   ],
+   "agree": true
+  },
+  "L9": {
+   "layout": "74107",
+   "box": [
+    867,
+    365,
+    1020,
+    424
+   ],
+   "box_source": "detected outline",
+   "table": "74107",
+   "trouble": "Missing score and timer display - missing R-cars",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1700,
+    2400,
+    1850
+   ],
+   "agree": true
+  },
+  "L10": {
+   "layout": "7400",
+   "box": [
+    634,
+    361,
+    785,
+    422
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "Missing score and timer display",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1850,
+    2400,
+    1950
+   ],
+   "agree": true
+  },
+  "L11": {
+   "layout": "74154",
+   "box": [
+    375,
+    363,
+    613,
+    475
+   ],
+   "box_source": "measured (large package)",
+   "table": "74154",
+   "trouble": "R-car program",
+   "table_page": 13,
+   "table_box": [
+    100,
+    1950,
+    2400,
+    2050
+   ],
+   "agree": true,
+   "note": "Large package drawn spanning columns 12 and 11; table names it L-11."
+  },
+  "M1": {
+   "layout": "7404",
+   "box": [
+    2469,
+    162,
+    2621,
+    221
+   ],
+   "box_source": "detected outline",
+   "table": "7404",
+   "trouble": "No C-car - double boundaries on right side",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2100,
+    2400,
+    2200
+   ],
+   "agree": true
+  },
+  "M2": {
+   "layout": "555",
+   "box": [
+    2246,
+    141,
+    2426,
+    221
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "No C-car",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2200,
+    2400,
+    2300
+   ],
+   "agree": true
+  },
+  "M3": {
+   "layout": "74150",
+   "box": [
+    1988,
+    145,
+    2213,
+    270
+   ],
+   "box_source": "measured (large package)",
+   "table": "74150",
+   "trouble": "No C-car (windows only)",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2305,
+    2400,
+    2405
+   ],
+   "agree": true,
+   "note": "Large package drawn spanning columns 4 and 3; table names it M-3."
+  },
+  "M5": {
+   "layout": "7400",
+   "box": [
+    1662,
+    152,
+    1815,
+    211
+   ],
+   "box_source": "detected outline",
+   "table": "7400",
+   "trouble": "Distorted video",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2405,
+    2400,
+    2505
+   ],
+   "agree": true
+  },
+  "M6": {
+   "layout": "7430",
+   "box": [
+    1467,
+    149,
+    1616,
+    209
+   ],
+   "box_source": "detected outline",
+   "table": "7430",
+   "trouble": "No video",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2505,
+    2400,
+    2605
+   ],
+   "agree": true
+  },
+  "M7": {
+   "layout": "7493",
+   "box": [
+    1274,
+    147,
+    1427,
+    205
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "No video",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2605,
+    2400,
+    2705
+   ],
+   "agree": true
+  },
+  "M8": {
+   "layout": "7493",
+   "box": [
+    1082,
+    145,
+    1232,
+    204
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "No video",
+   "table_page": 13,
+   "table_box": [
+    100,
+    2705,
+    2400,
+    2805
+   ],
+   "agree": true
+  },
+  "M9": {
+   "layout": "555",
+   "box": [
+    850,
+    136,
+    1030,
+    216
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "No warning lite",
+   "table_page": 14,
+   "table_box": [
+    100,
+    590,
+    2400,
+    690
+   ],
+   "agree": true
+  },
+  "M10": {
+   "layout": "555",
+   "box": [
+    615,
+    135,
+    795,
+    215
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "Timer fails to start",
+   "table_page": 14,
+   "table_box": [
+    100,
+    695,
+    2400,
+    795
+   ],
+   "agree": true
+  },
+  "M11": {
+   "layout": "555",
+   "box": [
+    426,
+    134,
+    606,
+    214
+   ],
+   "box_source": "estimated from grid",
+   "table": "555",
+   "trouble": "No R-car program",
+   "table_page": 14,
+   "table_box": [
+    100,
+    795,
+    2400,
+    895
+   ],
+   "agree": true
+  },
+  "M12": {
+   "layout": "7493",
+   "box": [
+    268,
+    135,
+    413,
+    193
+   ],
+   "box_source": "detected outline",
+   "table": "7493",
+   "trouble": "No R-car program",
+   "table_page": 14,
+   "table_box": [
+    100,
+    895,
+    2400,
+    995
+   ],
+   "agree": true
+  }
+ },
+ "other": [
+  {
+   "item": "SW1 (switch; p02 shows an 8-position DIP switch for extended play)",
+   "where": "B12 slot",
+   "box": [
+    226,
+    2110,
+    397,
+    2168
+   ]
+  },
+  {
+   "item": "XTAL (crystal), with 330 ohm, 330 ohm, 100PF, 10MF nearby; crystal 14.318 MHz per p14",
+   "where": "below C9",
+   "box": [
+    800,
+    1975,
+    1000,
+    2080
+   ]
+  },
+  {
+   "item": "500K pot (vertical box labelled 500K)",
+   "where": "above M10/M9",
+   "box": [
+    760,
+    40,
+    820,
+    140
+   ]
+  },
+  {
+   "item": "50K pot (box labelled 50K)",
+   "where": "between A2 and A1",
+   "box": [
+    2370,
+    2310,
+    2420,
+    2420
+   ]
+  },
+  {
+   "item": "5K pot (box labelled 5K)",
+   "where": "right column near D1",
+   "box": [
+    2850,
+    1580,
+    2930,
+    1650
+   ]
+  },
+  {
+   "item": "5K pot (box labelled 5K)",
+   "where": "right column below A1",
+   "box": [
+    2670,
+    2400,
+    2760,
+    2470
+   ]
+  },
+  {
+   "item": "RB1 (resistor/diode pack)",
+   "where": "under M12",
+   "box": [
+    250,
+    225,
+    420,
+    265
+   ]
+  },
+  {
+   "item": "RB2 and a second pack whose label is smudged (reads \"R:3\", probably RB3; uncertain)",
+   "where": "between H6 and F6",
+   "box": [
+    1240,
+    1125,
+    1640,
+    1175
+   ]
+  },
+  {
+   "item": "\"RF4\" (second letter uncertain, could be RB4) and RB5 packs",
+   "where": "above M3",
+   "box": [
+    1840,
+    60,
+    2230,
+    110
+   ]
+  },
+  {
+   "item": "1N914 diode groups with circled/bracketed numbers (3),(5),(9),(10),(11),(13)",
+   "where": "M4/L4, K12, L12, F7/E7",
+   "box": [
+    1830,
+    100,
+    2030,
+    520
+   ]
+  },
+  {
+   "item": "4 x TIP32 transistors",
+   "where": "right edge, rows D-A",
+   "box": [
+    2840,
+    1810,
+    2960,
+    2320
+   ]
+  },
+  {
+   "item": "2N5061 (SCR)",
+   "where": "right of K1",
+   "box": [
+    2680,
+    650,
+    2760,
+    710
+   ]
+  },
+  {
+   "item": "1N5239 zener",
+   "where": "top right resistor column",
+   "box": [
+    2690,
+    180,
+    2780,
+    220
+   ]
+  },
+  {
+   "item": "1N4004 diodes",
+   "where": "left of H12 and right of B1",
+   "box": [
+    [
+     250,
+     925,
+     340,
+     965
+    ],
+    [
+     2560,
+     2120,
+     2660,
+     2160
+    ]
+   ]
+  },
+  {
+   "item": "box labelled \"47M\" with an underlined final glyph (47 MΩ or 47 MF; uncertain)",
+   "where": "right column near H1",
+   "box": [
+    2690,
+    1040,
+    2780,
+    1160
+   ]
+  },
+  {
+   "item": "vertical text near edge connector, reads \"1N914M\"? and \"24\" (uncertain)",
+   "where": "right board edge",
+   "box": [
+    3000,
+    900,
+    3150,
+    1150
+   ]
+  },
+  {
+   "item": "Hand note \"LIFT THIS END AWAY FROM PC BOARD\" with arrow to a 470 ohm resistor",
+   "where": "right of K1",
+   "box": [
+    2090,
+    450,
+    2790,
+    640
+   ]
+  },
+  {
+   "item": "Hand pencil wire from that resistor down to D9",
+   "where": "K1 to D9",
+   "box": [
+    880,
+    600,
+    2720,
+    1760
+   ]
+  },
+  {
+   "item": "Hand note \"SOLDER JUMPERS TO PC BOARD\" with arrow to the D9 lead pair over C9 (pins 11, 10)",
+   "where": "C8-C5",
+   "box": [
+    1050,
+    1780,
+    1700,
+    1900
+   ]
+  },
+  {
+   "item": "Hand note \"LIFT PINS 10 & 11\" with arrow to C9 7404",
+   "where": "C10/C9",
+   "box": [
+    350,
+    1850,
+    1000,
+    2080
+   ]
+  },
+  {
+   "item": "Hand 1K resistor from D9 to \"+5\", and .001 capacitor from E9 to ground symbol",
+   "where": "D10/E10",
+   "box": [
+    450,
+    1520,
+    900,
+    1800
+   ]
+  },
+  {
+   "item": "Hand jumper notes at E9 and E8 (see positions E8/E9), each labelled \"JUMPER\"",
+   "where": "E9/E8",
+   "box": [
+    840,
+    1380,
+    1260,
+    1640
+   ]
+  },
+  {
+   "item": "Hand notes \"ANTI STAT CHAN...\" and \"WHEELS PC591-9..\" (both cut off at the page edge)",
+   "where": "right margin",
+   "box": [
+    3100,
+    200,
+    3300,
+    2450
+   ]
+  }
+ ],
+ "disagreements": [
+  {
+   "position": "B12",
+   "layout": "SW1",
+   "table": null,
+   "note": "SW1 (switch) drawn in the B12 chip slot; not an IC, not in the table."
+  },
+  {
+   "position": "C11",
+   "layout": "7450?",
+   "table": "7490",
+   "note": "Layout reads \"7450\" (third digit has a flat top like 5) but could be 7490 (B11/A11 read 7490); uncertain, crop (420,1891,568,1948). Table says 7490."
+  },
+  {
+   "position": "E12",
+   "layout": "7402",
+   "table": "74192",
+   "note": "Layout clearly reads 7402, crop (240,1448,390,1505); table p10 says 74192. Unresolved disagreement."
+  },
+  {
+   "position": "J12",
+   "layout": "7408?",
+   "table": "7408",
+   "note": "Layout last digit ambiguous: reads 7408 (closed upper loop) but could be 7406 (compare B3 \"7406\"); uncertain, crop (253,796,404,853). Table says 7408."
+  }
+ ]
+}

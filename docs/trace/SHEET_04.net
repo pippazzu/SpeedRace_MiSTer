@@ -1,0 +1,254 @@
+# Midway Wheels sheet 4: R CAR HORIZONTAL POSITION. Netlist.
+#
+# The machine-readable half of docs/trace/SHEET_04_TRACE.md (reviewed the same day by an independent reading:
+# no wiring change, only these comments). Format and wire names:
+# docs/NET_NAMES.md. This file holds pins only; scripts/net2v.py makes the
+# names and the reference.
+#
+# Open readings used here (see the trace, "Unresolved"; boxes are page
+# pixels in schematics/wheels/wheels-sch-p04.png):
+#   U1  the 74161 Q-pin digits are blots (F5 (1880,1880,2060,1925), H5
+#       (2160,1880,2350,1925)). Taken here: F5 draws QD 11, QC 12, QB 13
+#       left to right (QA 14 not drawn), H5 draws QA 14, QD 11, QC 12, QB 13.
+#       Then F6 selects D C B A = H5.QA F5.QD F5.QC F5.QB and H6 D C B A =
+#       E5a.Q H5.QD H5.QC H5.QB (count bits 4..1 and 8..5). The alternative
+#       (QA QB QC on F5, QA QB QC QD on H5) gives scrambled selects and
+#       leaves count bit 3 unused; not taken. Review: kept; H5's first Q
+#       digit looks like 14 and its second and F5's first like 11.
+#   U2  the H6 output pin digits are blots (2225,2080,2370,2125); taken as
+#       output n -> label Rn: Y3 pin 4, Y5 pin 6, Y8 pin 9, Y9 pin 10,
+#       Y12 pin 14 (printed 4?, 6, 9?, 10, 1?).
+#   U3  the bottom H6 label reads R3 or R1 (2255,2270,2320,2305); R3 taken
+#       (sheet 5 reads R3, RCR 3). All five labels: first letter drawn like
+#       A (the drafter's R, as in RCAR). Review: R3 is clear (the glyph is
+#       wider than a 1, and the pin digit reads 4 = Y3).
+#   U4  top labels (800,685,1045,755): 1(V), 2(V), /VRST (bar seen), 1(H)
+#       (letter a blot), VRST (no bar seen; the index read /H RST). CLK
+#       (1765,680,1790,740) and TR (1725,615,1785,640) blurred. Review:
+#       TP65 (narrow vertical columns) supports 1(H) and a frame clock on
+#       C4. TR is R or H on the glyph; by function (F5.3 has the role of
+#       sheet 2's J5.3, the speed input) very likely TH = sheet 2 E4.4.
+#       Kept as TR here until settled.
+#   U5  the bottom-left input (630,1850,720,1890) prints "CRY 4" or "CRY 9";
+#       sheet 4 also has an output CRY 4 (F5.15), so the input is named by
+#       the tracer here, [CRY4IN], to keep the two apart. Review: the
+#       digit has the shape of the output's 4, not of R9's 9; still kept
+#       apart (a carry pulse in the car-line decode would contradict
+#       TP66/TP67).
+#   U6  the outputs printed CRY 6 and CRY 5 (3050,860,3200,950): 6 vs E,
+#       5 vs 8.
+#   U7  breaks with nothing crossing, read as one wire each: D6.6 up to
+#       E6.10 (1445,1340,1456,1352); D4.8 down to label C (1532,1891,
+#       1542,1932); CLK x~1781 at y 809-829 and TR x~1811 at y 786-814
+#       (1770,780,1825,835) (coordinates corrected by the review).
+#   U8  label C (note WHEEL MODULATION) was read as E in the index; it is
+#       C, the C that sheet 8 reads (L3.13).
+#   U9  diode cathodes on the row side (bar at the row end, read at 12x on
+#       (1945,920,2005,980)); block resistor value printed "15 K" (no
+#       decimal point seen).
+#   U11 (review) two breaks at power ties, read as joined: the +5 riser
+#       x~2420 ends 12 px above the dot (2420,1970) on the CLR wire of
+#       F5.1/H5.1/E5.13 (2410,1950,2430,1975); F5.6 stops 4 px short of
+#       the +5 wire (1950,1738,1975,1756). Open pins would read high anyway.
+#
+# Parts: no part on this sheet has a drawn reference. The two 8-unit
+# resistor blocks are named RBL (left, columns E0-E7) and RBR (right,
+# E8-E15); the layout puts RB2 and a smudged RB3 between H6 and F6
+# (docs/index/BOARD_LAYOUT.md), which may be these two (not checked).
+#
+# ---- the diode matrix ----------------------------------------------------
+# Four row wires (E6.6, E6.8, D7.11, D7.8; active low; top to bottom at
+# y 974, 1058, 1143, 1226) and sixteen column wires, one per F6 data input,
+# columns left to right = E0..E15 (the staircase to F6 does not cross).
+# Each column has a 15K pull-up to +5; a 1N914 joins a row to a column
+# where drawn, cathode on the row. A column is the wired AND of the rows
+# that have a diode on it (high always when it has none). net2v models
+# neither diodes nor wired AND: each column net has no chip output and is
+# an input of the reference, which the testbench drives with the AND
+# below. Each diode is a part used on two nets (its row, its column).
+#   E0  (F6.8)  = ROW4                 E8  (F6.23) = ROW3
+#   E1  (F6.7)  = ROW4                 E9  (F6.22) = ROW3
+#   E2  (F6.6)  = ROW1 & ROW2 & ROW4   E10 (F6.21) = ROW3 & ROW4
+#   E3  (F6.5)  = ROW1 & ROW2 & ROW3 & ROW4
+#                                      E11 (F6.20) = ROW1 & ROW2 & ROW4
+#   E4  (F6.4)  = ROW1 & ROW2 & ROW4   E12 (F6.19) = ROW1 & ROW2 & ROW3 & ROW4
+#   E5  (F6.3)  = ROW4                 E13 (F6.18) = ROW1 & ROW2 & ROW4
+#   E6  (F6.2)  = ROW4                 E14 (F6.17) = ROW1 & ROW2
+#   E7  (F6.1)  = ROW3 & ROW4          E15 (F6.16) = 1
+# with ROW1 = E6.6, ROW2 = E6.8, ROW3 = D7.11, ROW4 = D7.8. The +5 rails of
+# the two blocks touch no chip pin and are not nets here.
+
+chip B4 7400
+note B4 the fourth (9,10 -> 8): D3
+chip C4 7493
+note C4 frame counter (D1-D4)
+chip D4 7486
+note D4 the other three: wheel modulation C, car line decodes
+chip D6 7404
+note D6 three inverters (5 -> 6, 9 -> 8, 11 -> 10)
+chip D7 7400
+note D7 two gates (9,10 -> 8 and 12,13 -> 11): R car matrix rows
+chip E4 7404
+note E4 one (5 -> 6)
+chip E5 74107
+note E5 both halves (R car counter's extra bit; frame latch)
+chip E6 7420
+note E6 both gates (R car matrix rows)
+chip F5 74161
+note F5 R car counter, low half; Q pin digits unreadable (sheet 4 trace U1)
+chip F6 74150
+note F6 R car picture selector (diode matrix)
+chip H5 74161
+note H5 R car counter, high half; printed like N5; Q pin digits unreadable (sheet 4 trace U1)
+chip H6 74154
+note H6 R car column strobes R3 R5 R8 R9 R12; printed like N6
+chip H11 7410
+note H11 one gate (1,2,13 -> 12): the R car counter's load; printed like N11
+chip L3 7400
+note L3 the fourth (9,10 -> 8)
+
+# ---- frame counter and D lines: C4, B4c, E4c --------------------------------
+net VRST     C4.14 BOARD                    # U4 (no bar seen)
+net VCC      C4.5
+net GND      C4.10 C4.2 C4.3
+net D2       C4.12 C4.1 B4.9 BOARD
+net -        C4.9 B4.10
+net D4       C4.8 BOARD
+net NC       C4.11                          # no wire drawn
+net D3       B4.8 D4.9 E4.5 BOARD           # TP64 "Same as TP38" (TP38 is at sheet 3's D3)
+net D1       E4.6 BOARD
+
+# ---- wheel modulation: D4c ----------------------------------------------------
+net 1(H)     D4.10 BOARD                    # U4
+net C        D4.8 E6.2 E6.13 BOARD          # TP65; note WHEEL MODULATION; U7, U8
+
+# ---- car line decodes: D4a, D4d, D6, E6, D7 -----------------------------------
+net CRY1     D6.11 BOARD
+net CRY2     D4.12 BOARD
+net CRY3     D4.1 BOARD
+net [CRY4IN] D4.13 D4.2 BOARD               # U5
+net -        D6.10 E6.4
+net [CRY2X4] D4.11 D6.9 E6.9 D7.9           # TP66
+net [CRY3X4] D4.3 D6.5 D7.12 D7.10          # TP67
+net [CRY2X4_n] D6.8 E6.1 D7.13
+net [CRY3X4_n] D6.6 E6.5 E6.12 E6.10        # U7
+
+# ---- frame latch: L3c, E5b ------------------------------------------------------
+net /VRST    E5.9 BOARD                     # U4
+net 2(V)     L3.10 BOARD
+net 1(V)     L3.9 BOARD
+net -        L3.8 E5.10
+net VCC      E5.8
+net GND      E5.11
+net -        E5.5 F5.4                      # TP68
+net NC       E5.6                           # no wire drawn
+
+# ---- horizontal position counter: F5, H5, E5a, H11a -----------------------------
+net CLK      F5.2 H5.2 BOARD                # U4, U7
+net TR       F5.3 BOARD                     # U4, U7
+net VCC      F5.6 F5.7 F5.10 F5.1 H5.3 H5.4 H5.10 H5.1 E5.1 E5.4 E5.13
+net GND      F5.5 H5.5 H5.6
+net CRY4     F5.15 H5.7 H11.13 BOARD
+net CRY5     H5.15 E5.12 H11.2 BOARD        # U6
+net CRY6     E5.3 H11.1 H6.20 BOARD         # U6
+net NC       E5.2                           # no wire drawn
+net [LOAD_n] H11.12 F5.9 H5.9               # TP69
+net NC       F5.14                          # U1: QA not drawn
+net -        F5.11 F6.13                    # U1
+net -        F5.12 F6.14                    # U1
+net -        F5.13 F6.15                    # U1
+net -        H5.14 F6.11                    # U1
+net -        H5.11 H6.21                    # U1
+net -        H5.12 H6.22                    # U1
+net -        H5.13 H6.23                    # U1
+
+# ---- column strobes: H6 -----------------------------------------------------------
+net GND      H6.18 H6.19
+net R3       H6.4 BOARD                     # U2, U3
+net R5       H6.6 BOARD                     # U2
+net R8       H6.9 BOARD                     # U2
+net R9       H6.10 BOARD                    # U2
+net R12      H6.14 BOARD                    # U2
+
+# ---- diode matrix -------------------------------------------------------------------
+part RBL_E0 R 15K  # 15K, unit of the left block, from +5 to F6.8
+part RBL_E1 R 15K  # 15K, unit of the left block, from +5 to F6.7
+part RBL_E2 R 15K  # 15K, unit of the left block, from +5 to F6.6
+part RBL_E3 R 15K  # 15K, unit of the left block, from +5 to F6.5
+part RBL_E4 R 15K  # 15K, unit of the left block, from +5 to F6.4
+part RBL_E5 R 15K  # 15K, unit of the left block, from +5 to F6.3
+part RBL_E6 R 15K  # 15K, unit of the left block, from +5 to F6.2
+part RBL_E7 R 15K  # 15K, unit of the left block, from +5 to F6.1
+part RBR_E8 R 15K  # 15K, unit of the right block, from +5 to F6.23
+part RBR_E9 R 15K  # 15K, unit of the right block, from +5 to F6.22
+part RBR_E10 R 15K  # 15K, unit of the right block, from +5 to F6.21
+part RBR_E11 R 15K  # 15K, unit of the right block, from +5 to F6.20
+part RBR_E12 R 15K  # 15K, unit of the right block, from +5 to F6.19
+part RBR_E13 R 15K  # 15K, unit of the right block, from +5 to F6.18
+part RBR_E14 R 15K  # 15K, unit of the right block, from +5 to F6.17
+part RBR_E15 R 15K  # 15K, unit of the right block, from +5 to F6.16
+part D_R1_E2 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.6
+part D_R1_E3 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.5
+part D_R1_E4 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.4
+part D_R1_E11 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.20
+part D_R1_E12 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.19
+part D_R1_E13 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.18
+part D_R1_E14 D 1N914  # 1N914, cathode on row 1 (E6.6), anode on F6.17
+part D_R2_E2 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.6
+part D_R2_E3 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.5
+part D_R2_E4 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.4
+part D_R2_E11 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.20
+part D_R2_E12 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.19
+part D_R2_E13 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.18
+part D_R2_E14 D 1N914  # 1N914, cathode on row 2 (E6.8), anode on F6.17
+part D_R3_E3 D 1N914  # 1N914, cathode on row 3 (D7.11), anode on F6.5
+part D_R3_E7 D 1N914  # 1N914, cathode on row 3 (D7.11), anode on F6.1
+part D_R3_E8 D 1N914  # 1N914, cathode on row 3 (D7.11), anode on F6.23
+part D_R3_E9 D 1N914  # 1N914, cathode on row 3 (D7.11), anode on F6.22
+part D_R3_E10 D 1N914  # 1N914, cathode on row 3 (D7.11), anode on F6.21
+part D_R3_E12 D 1N914  # 1N914, cathode on row 3 (D7.11), anode on F6.19
+part D_R4_E0 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.8
+part D_R4_E1 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.7
+part D_R4_E2 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.6
+part D_R4_E3 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.5
+part D_R4_E4 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.4
+part D_R4_E5 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.3
+part D_R4_E6 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.2
+part D_R4_E7 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.1
+part D_R4_E10 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.21
+part D_R4_E11 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.20
+part D_R4_E12 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.19
+part D_R4_E13 D 1N914  # 1N914, cathode on row 4 (D7.8), anode on F6.18
+
+net [ROW1_n] E6.6 D_R1_E2.K D_R1_E3.K D_R1_E4.K D_R1_E11.K D_R1_E12.K D_R1_E13.K D_R1_E14.K   # TP70
+net [ROW2_n] E6.8 D_R2_E2.K D_R2_E3.K D_R2_E4.K D_R2_E11.K D_R2_E12.K D_R2_E13.K D_R2_E14.K   # TP71
+net [ROW3_n] D7.11 D_R3_E3.K D_R3_E7.K D_R3_E8.K D_R3_E9.K D_R3_E10.K D_R3_E12.K   # TP72
+net [ROW4_n] D7.8 D_R4_E0.K D_R4_E1.K D_R4_E2.K D_R4_E3.K D_R4_E4.K D_R4_E5.K D_R4_E6.K D_R4_E7.K D_R4_E10.K D_R4_E11.K D_R4_E12.K D_R4_E13.K   # TP73
+
+net [F6_E0] F6.8 RBL_E0.2 D_R4_E0.A   # = ROW4
+net [F6_E1] F6.7 RBL_E1.2 D_R4_E1.A   # = ROW4
+net [F6_E2] F6.6 RBL_E2.2 D_R1_E2.A D_R2_E2.A D_R4_E2.A   # = ROW1 & ROW2 & ROW4
+net [F6_E3] F6.5 RBL_E3.2 D_R1_E3.A D_R2_E3.A D_R3_E3.A D_R4_E3.A   # = ROW1 & ROW2 & ROW3 & ROW4
+net [F6_E4] F6.4 RBL_E4.2 D_R1_E4.A D_R2_E4.A D_R4_E4.A   # = ROW1 & ROW2 & ROW4
+net [F6_E5] F6.3 RBL_E5.2 D_R4_E5.A   # = ROW4
+net [F6_E6] F6.2 RBL_E6.2 D_R4_E6.A   # = ROW4
+net [F6_E7] F6.1 RBL_E7.2 D_R3_E7.A D_R4_E7.A   # = ROW3 & ROW4
+net [F6_E8] F6.23 RBR_E8.2 D_R3_E8.A   # = ROW3
+net [F6_E9] F6.22 RBR_E9.2 D_R3_E9.A   # = ROW3
+net [F6_E10] F6.21 RBR_E10.2 D_R3_E10.A D_R4_E10.A   # = ROW3 & ROW4
+net [F6_E11] F6.20 RBR_E11.2 D_R1_E11.A D_R2_E11.A D_R4_E11.A   # = ROW1 & ROW2 & ROW4
+net [F6_E12] F6.19 RBR_E12.2 D_R1_E12.A D_R2_E12.A D_R3_E12.A D_R4_E12.A   # = ROW1 & ROW2 & ROW3 & ROW4
+net [F6_E13] F6.18 RBR_E13.2 D_R1_E13.A D_R2_E13.A D_R4_E13.A   # = ROW1 & ROW2 & ROW4
+net [F6_E14] F6.17 RBR_E14.2 D_R1_E14.A D_R2_E14.A   # = ROW1 & ROW2
+net [F6_E15] F6.16 RBR_E15.2   # = 1
+
+# ---- multiplexer: F6 ------------------------------------------------------------------
+net VCC      F6.24
+net GND      F6.9 F6.12                     # strobe (pin 9) and the ground pin
+part C_F6_10 C 0.001MF  # 0.001 MF, from the F6.10 wire to ground
+net RCAR     F6.10 C_F6_10.1 BOARD            # TP74; two RCAR arrows on one wire, note R CAR VIDEO
+
+# ---- part pins tied to the supply (typed parts, 19 November 2026)
+net VCC      RBL_E0.1 RBL_E1.1 RBL_E2.1 RBL_E3.1 RBL_E4.1 RBL_E5.1 RBL_E6.1 RBL_E7.1
+net VCC      RBR_E8.1 RBR_E9.1 RBR_E10.1 RBR_E11.1 RBR_E12.1 RBR_E13.1 RBR_E14.1 RBR_E15.1
+net GND      C_F6_10.2

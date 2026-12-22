@@ -1,0 +1,814 @@
+{
+  "sheet": 1,
+  "function": "Master clock (crystal oscillator), horizontal sync chain (H counter 1(H)..256(H), H reset, H sync, H blank) and vertical sync chain (V counter 1(V)..256(V), V reset, V sync, V blank), composite sync output.",
+  "titles": [
+    "CLOCK",
+    "HORIZ SYNC",
+    "VERT SYNC"
+  ],
+  "ics": [
+    {
+      "pos": "C9",
+      "part": "7404",
+      "box": [
+        840,
+        1060,
+        1130,
+        1190
+      ],
+      "confidence": "certain",
+      "notes": "3 inverter sections drawn (crystal oscillator, pins 1-2, 3-4 (pin 3 read '1'? two sections show '1'), 9-8); type printed '04' inside symbol; layout C9 = 7404"
+    },
+    {
+      "pos": "C3",
+      "part": "74107",
+      "box": [
+        1160,
+        1080,
+        1240,
+        1200
+      ],
+      "confidence": "certain",
+      "notes": "1 JK section (pins 8,9,11,5,10), printed '(107)'; divides oscillator; layout C3 = 74107"
+    },
+    {
+      "pos": "M8",
+      "part": "7493",
+      "box": [
+        1350,
+        1060,
+        1500,
+        1170
+      ],
+      "confidence": "certain",
+      "notes": "H counter low nibble, outputs 1(H) 2(H) 4(H) 8(H)"
+    },
+    {
+      "pos": "M7",
+      "part": "7493",
+      "box": [
+        1600,
+        1060,
+        1750,
+        1170
+      ],
+      "confidence": "certain",
+      "notes": "H counter, outputs 16(H) 32(H) 64(H) 128(H)"
+    },
+    {
+      "pos": "J3",
+      "part": "74107",
+      "box": [
+        1810,
+        1140,
+        1890,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "H-side section (pins 8,9,11,5,6,10); outputs 256(H), /256(H)"
+    },
+    {
+      "pos": "M6",
+      "part": "7430",
+      "box": [
+        1780,
+        1340,
+        1870,
+        1560
+      ],
+      "confidence": "certain",
+      "notes": "1 x 8-input NAND, output pin 8"
+    },
+    {
+      "pos": "K7",
+      "part": "7474",
+      "box": [
+        1920,
+        1380,
+        2000,
+        1560
+      ],
+      "confidence": "certain",
+      "notes": "1 D flip-flop section, printed '(74)', pins 2,3,4,1,5,6"
+    },
+    {
+      "pos": "K4",
+      "part": "7404",
+      "box": [
+        1060,
+        1290,
+        1140,
+        1440
+      ],
+      "confidence": "certain",
+      "notes": "2 inverter sections on the H side (5->6, 3->4), drawn pointing left: outputs are /8(H) and /64(H) (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "pos": "K4",
+      "part": "7404",
+      "box": [
+        2150,
+        1300,
+        2220,
+        1530
+      ],
+      "confidence": "certain",
+      "notes": "4 inverter sections on the V side (1->2, 13->12, 11->10, 9->8), drawn pointing left: outputs are the /(V) labels (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "pos": "M5",
+      "part": "7400",
+      "box": [
+        1310,
+        1630,
+        1790,
+        1820
+      ],
+      "confidence": "certain",
+      "notes": "4 NAND sections (12,13->11; 1,2->3 and 4,5->6 cross-coupled latch; 9,10->8)"
+    },
+    {
+      "pos": "M1",
+      "part": "7404",
+      "box": [
+        2200,
+        1595,
+        2260,
+        1660
+      ],
+      "confidence": "certain",
+      "notes": "1 inverter 5->6, output /8(V) (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "pos": "K3",
+      "part": "7410",
+      "box": [
+        2670,
+        1340,
+        2760,
+        1430
+      ],
+      "confidence": "certain",
+      "notes": "3-input NAND pins 3,4,5->6; designator looks like K1 or K3; layout K1 = 7486 and K3 = 7410, so K3 (layout glance) (confirmed by the sheet 1 trace and review, 11 November 2026)"
+    },
+    {
+      "pos": "K2",
+      "part": "7474",
+      "box": [
+        2820,
+        1310,
+        2900,
+        1520
+      ],
+      "confidence": "certain",
+      "notes": "1 D flip-flop section, '(74)', pins 2,3,4,1,5,6; outputs /V RST, V RST"
+    },
+    {
+      "pos": "F3",
+      "part": "7402",
+      "box": [
+        2470,
+        1620,
+        2560,
+        1800
+      ],
+      "confidence": "certain",
+      "notes": "2 NOR sections cross-coupled (5,6->4; 2,3->1); designator F3 vs F8 (layout F3 = 7402) (confirmed by the sheet 1 trace and review, 11 November 2026)"
+    },
+    {
+      "pos": "K3",
+      "part": "7410",
+      "box": [
+        2700,
+        1720,
+        2800,
+        1810
+      ],
+      "confidence": "certain",
+      "notes": "3-input NAND pins 9,10,11->8"
+    },
+    {
+      "pos": "D4",
+      "part": "7486",
+      "box": [
+        2870,
+        1800,
+        2950,
+        1870
+      ],
+      "confidence": "certain",
+      "notes": "1 XOR section pins 4,5->6; output COMP SYNC"
+    },
+    {
+      "pos": "E4",
+      "part": "7404",
+      "box": [
+        2995,
+        1790,
+        3060,
+        1860
+      ],
+      "confidence": "certain",
+      "notes": "1 inverter pins 9->8; output /COMP SYNC"
+    },
+    {
+      "pos": "L7",
+      "part": "7493",
+      "box": [
+        2260,
+        1060,
+        2410,
+        1170
+      ],
+      "confidence": "certain",
+      "notes": "V counter low nibble, outputs 1(V) 2(V) 4(V) 8(V); added by the sheet 1 trace, 11 November 2026 (the index had left it out)"
+    },
+    {
+      "pos": "L8",
+      "part": "7493",
+      "box": [
+        2510,
+        1060,
+        2660,
+        1170
+      ],
+      "confidence": "uncertain",
+      "notes": "V counter, outputs 16(V) 32(V) 64(V) 128(V); designator digit blurred, read 8 (trace U7); added by the sheet 1 trace, 11 November 2026"
+    }
+  ],
+  "signals": [
+    {
+      "label": "1(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1370,
+        1180,
+        1400,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M8 output"
+    },
+    {
+      "label": "2(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1400,
+        1180,
+        1430,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M8"
+    },
+    {
+      "label": "4(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1430,
+        1180,
+        1460,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M8"
+    },
+    {
+      "label": "8(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1460,
+        1180,
+        1500,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M8"
+    },
+    {
+      "label": "16(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1610,
+        1180,
+        1640,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M7"
+    },
+    {
+      "label": "32(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1640,
+        1180,
+        1670,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M7"
+    },
+    {
+      "label": "64(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1670,
+        1180,
+        1710,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M7"
+    },
+    {
+      "label": "128(H)",
+      "dir": "out (named wire)",
+      "box": [
+        1710,
+        1180,
+        1750,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "M7"
+    },
+    {
+      "label": "256(H)",
+      "dir": "out",
+      "box": [
+        1880,
+        1150,
+        1990,
+        1180
+      ],
+      "confidence": "certain",
+      "notes": "J3 pin 5"
+    },
+    {
+      "label": "/256(H)",
+      "dir": "out",
+      "box": [
+        1880,
+        1205,
+        1990,
+        1235
+      ],
+      "confidence": "certain",
+      "notes": "J3 pin 6"
+    },
+    {
+      "label": "1(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2260,
+        1190,
+        2290,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L7"
+    },
+    {
+      "label": "2(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2290,
+        1190,
+        2320,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L7"
+    },
+    {
+      "label": "4(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2320,
+        1190,
+        2350,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L7"
+    },
+    {
+      "label": "8(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2350,
+        1190,
+        2400,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L7"
+    },
+    {
+      "label": "16(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2510,
+        1190,
+        2545,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L8"
+    },
+    {
+      "label": "32(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2545,
+        1190,
+        2580,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L8"
+    },
+    {
+      "label": "64(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2580,
+        1190,
+        2615,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L8"
+    },
+    {
+      "label": "128(V)",
+      "dir": "out (named wire)",
+      "box": [
+        2615,
+        1190,
+        2650,
+        1260
+      ],
+      "confidence": "certain",
+      "notes": "L8"
+    },
+    {
+      "label": "256(V)",
+      "dir": "out",
+      "box": [
+        2780,
+        1155,
+        2880,
+        1185
+      ],
+      "confidence": "certain",
+      "notes": "J3 (V section) pin 3"
+    },
+    {
+      "label": "/256(V)",
+      "dir": "out",
+      "box": [
+        2780,
+        1210,
+        2880,
+        1240
+      ],
+      "confidence": "certain",
+      "notes": "J3 pin 2"
+    },
+    {
+      "label": "/8(H)",
+      "dir": "out",
+      "box": [
+        965,
+        1295,
+        1035,
+        1330
+      ],
+      "confidence": "certain",
+      "notes": "K4.6 output; digits fixed by the traced wire (corrected by the sheet 1 trace, 11 November 2026; the index had read it as an input)"
+    },
+    {
+      "label": "/64(H)",
+      "dir": "out",
+      "box": [
+        960,
+        1380,
+        1045,
+        1415
+      ],
+      "confidence": "certain",
+      "notes": "K4.4 output; digits fixed by the traced wire (corrected by the sheet 1 trace, 11 November 2026; the index had read it as an input)"
+    },
+    {
+      "label": "/2(V)",
+      "dir": "out",
+      "box": [
+        2120,
+        1300,
+        2170,
+        1340
+      ],
+      "confidence": "certain",
+      "notes": "K4.2 output; digits fixed by the traced wire (corrected by the sheet 1 trace, 11 November 2026; the index had read it as an input)"
+    },
+    {
+      "label": "/4(V)",
+      "dir": "out",
+      "box": [
+        2120,
+        1360,
+        2170,
+        1395
+      ],
+      "confidence": "certain",
+      "notes": "K4.12 output; digits fixed by the traced wire (corrected by the sheet 1 trace, 11 November 2026; the index had read it as an input)"
+    },
+    {
+      "label": "/64(V)",
+      "dir": "out",
+      "box": [
+        2115,
+        1415,
+        2170,
+        1450
+      ],
+      "confidence": "certain",
+      "notes": "K4.10 output; digits fixed by the traced wire (corrected by the sheet 1 trace, 11 November 2026; the index had read it as an input)"
+    },
+    {
+      "label": "/128(V)",
+      "dir": "out",
+      "box": [
+        2110,
+        1470,
+        2170,
+        1505
+      ],
+      "confidence": "certain",
+      "notes": "K4.8 output; digits fixed by the traced wire (corrected by the sheet 1 trace, 11 November 2026; the index had read it as an input)"
+    },
+    {
+      "label": "/8(V)",
+      "dir": "out",
+      "box": [
+        2110,
+        1595,
+        2150,
+        1630
+      ],
+      "confidence": "certain",
+      "notes": "M1.6 output; also to K3.9 (corrected by the sheet 1 trace, 11 November 2026; the index had \"?(V)\", input)"
+    },
+    {
+      "label": "CLK",
+      "dir": "out (wire end, bottom left)",
+      "box": [
+        1270,
+        1975,
+        1335,
+        1995
+      ],
+      "confidence": "certain",
+      "notes": "wire from C3 output column"
+    },
+    {
+      "label": "/V RST",
+      "dir": "out",
+      "box": [
+        2995,
+        1355,
+        3080,
+        1390
+      ],
+      "confidence": "certain",
+      "notes": "bar visible but blurred; K2 pin 5; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "label": "V RST",
+      "dir": "out",
+      "box": [
+        2995,
+        1415,
+        3080,
+        1450
+      ],
+      "confidence": "certain",
+      "notes": "K2 pin 6"
+    },
+    {
+      "label": "H RST",
+      "dir": "out",
+      "box": [
+        2985,
+        1520,
+        3080,
+        1550
+      ],
+      "confidence": "certain",
+      "notes": "first letter H read through blur; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "label": "/H RST",
+      "dir": "out",
+      "box": [
+        2985,
+        1550,
+        3080,
+        1580
+      ],
+      "confidence": "certain",
+      "notes": "bar presumed (heavy top); first letter H; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "label": "/V BLNK",
+      "dir": "out",
+      "box": [
+        2970,
+        1630,
+        3035,
+        1660
+      ],
+      "confidence": "certain",
+      "notes": "heavy top suggests bar; F3 pin 4 line; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "label": "V BLNK",
+      "dir": "out",
+      "box": [
+        2970,
+        1665,
+        3035,
+        1685
+      ],
+      "confidence": "certain",
+      "notes": ""
+    },
+    {
+      "label": "/V SYNC",
+      "dir": "out",
+      "box": [
+        2970,
+        1745,
+        3035,
+        1770
+      ],
+      "confidence": "certain",
+      "notes": "bar uncertain; K3 pin 8 line; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "label": "/COMP SYNC",
+      "dir": "out",
+      "box": [
+        3060,
+        1805,
+        3150,
+        1830
+      ],
+      "confidence": "certain",
+      "notes": "E4 pin 8, clear overline"
+    },
+    {
+      "label": "COMP SYNC",
+      "dir": "out",
+      "box": [
+        3060,
+        1840,
+        3150,
+        1865
+      ],
+      "confidence": "certain",
+      "notes": "D4 pin 6; TP15"
+    },
+    {
+      "label": "/H SYNC",
+      "dir": "out",
+      "box": [
+        2970,
+        1895,
+        3035,
+        1920
+      ],
+      "confidence": "certain",
+      "notes": "overline visible; letters 'H SYNC' blurred; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    },
+    {
+      "label": "H BLNK",
+      "dir": "out",
+      "box": [
+        2965,
+        1975,
+        3035,
+        1995
+      ],
+      "confidence": "certain",
+      "notes": "bar presence unclear; polarity fixed by the traced wiring (corrected by the sheet 1 trace, 11 November 2026)"
+    }
+  ],
+  "testpoints": [
+    {
+      "tp": 1,
+      "logic": "HI, LO and pulsing.",
+      "video": "",
+      "at": "CLK, C3.5 -> M8.14 wire"
+    },
+    {
+      "tp": 2,
+      "logic": "HI, LO and pulsing.",
+      "video": "",
+      "at": "M8.11 -> M7.14 wire"
+    },
+    {
+      "tp": 3,
+      "logic": "HI, LO and pulsing.",
+      "video": "Alternating light and dark vertical columns approximately 3 1/2 inches wide.",
+      "at": "128(H) wire (M7.11)"
+    },
+    {
+      "tp": 4,
+      "logic": "HI, LO and pulsing.",
+      "video": "Divides CRT approximately in half where left half is light and right half is dark.",
+      "at": "J3.5, 256(H)"
+    },
+    {
+      "tp": 5,
+      "logic": "LO and pulsing.",
+      "video": "Narrow white vertical line at extreme right edge of course.",
+      "at": "H RST vertical x~2073 (K7.6)"
+    },
+    {
+      "tp": 6,
+      "logic": "HI, LO and pulsing.",
+      "video": "Produces five vertical columns where on[e] is visible to the left of the score, two are in center of CRT.",
+      "at": "M5.11 wire"
+    },
+    {
+      "tp": 7,
+      "logic": "LO and pulsing.",
+      "video": "",
+      "at": "H BLNK rail y~1988 (M5.6)"
+    },
+    {
+      "tp": 8,
+      "logic": "HI and pulsing.",
+      "video": "",
+      "at": "M5.8 wire (/H SYNC)"
+    },
+    {
+      "tp": 9,
+      "logic": "HI, LO and pulsing.",
+      "video": "Alternating light and dark horizontal bars approximately 1/2 inch wide.",
+      "at": "L7.11 -> L8.14 wire (8(V))"
+    },
+    {
+      "tp": 10,
+      "logic": "HI, LO and pulsing.",
+      "video": "Divides CRT in half vertically where top half is dark and bottom half is light.",
+      "at": "128(V) wire (L8.11)"
+    },
+    {
+      "tp": 11,
+      "logic": "LO and pulsing.",
+      "video": "Narrow light horizontal bar at bottom of CRT.",
+      "at": "J3.3, 256(V)"
+    },
+    {
+      "tp": 12,
+      "logic": "LO and pulsing.",
+      "video": "Single light horizon[tal ...] CRT. (text cut off at right edge of scan)",
+      "at": "V RST vertical x~2973 (K2.6)"
+    },
+    {
+      "tp": 13,
+      "logic": "LO and pulsing.",
+      "video": "Narrow light horizo[ntal ...] CRT. (text cut off at right edge of scan)",
+      "at": "F3.1 wire (V BLNK)"
+    },
+    {
+      "tp": 14,
+      "logic": "HI and pulsing.",
+      "video": "",
+      "at": "K3.8 (/V SYNC)"
+    },
+    {
+      "tp": 15,
+      "logic": "LO and pulsing.",
+      "video": "",
+      "at": "COMP SYNC (D4.6)"
+    }
+  ],
+  "proms": [],
+  "diode_matrices": [],
+  "other": [
+    "Crystal 'XTAL 14.31? MHz' printed as '1 4.314 1? MHz' (probably 14.318 MHz, digits blurred, uncertain), box (830,900,960,940)",
+    "Oscillator parts: two 330 ohm resistors, 0.1 uF coupling capacitor, 100 pF feedback capacitor, box (840,900,1130,1060)",
+    "+5 and ground symbols on counters (power only); no edge connector pins, pots or switches on this sheet"
+  ],
+  "unresolved": [
+    "Settled or carried forward by docs/trace/SHEET_01_TRACE.md: see its Unresolved list U1-U15.",
+    "Crystal print on the sheet (800,880,980,940) is unreadable; 14.318 MHz is from ops manual p14.",
+    "Test point 4's video note does not fit 256(H) (trace U9); test point 6's note not reconciled (U10).",
+    "Test point 12 and 13 video notes are cut off at the right edge of the scan (x>3290)."
+  ]
+}
