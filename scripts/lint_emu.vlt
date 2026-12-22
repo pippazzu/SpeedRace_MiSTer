@@ -1,0 +1,26 @@
+`verilator_config
+// Lint waivers for the lint of Wheels.sv (the emu module) inside the
+// MiSTer framework. Read by scripts/lint.py.
+// sys/ is the framework, vendored unchanged (sys/UPSTREAM_REVISION): its
+// own warnings are not ours to fix.
+lint_off -file "*sys*"
+// Quartus accepts procedural assignments to nets declared later or as
+// outputs (hps_io.sv, hq2x.sv); Verilator calls that an error.
+lint_off -rule PROCASSWIRE -file "*sys*"
+// hps_io.sv assigns old_status_set both ways; Verilator 5.020 (CI) calls
+// that unsupported, 5.050 does not.
+lint_off -rule BLKANDNBLK -file "*sys*"
+// sys/ sets a timescale in some files, which makes every other module
+// "missing" one.
+lint_off -rule TIMESCALEMOD
+// The template's conventions: the emu module lives in <core>.sv, hps_io
+// has about a hundred optional ports that a core leaves unconnected, and
+// EXT_BUS() and the PLL's locked() are left empty.
+lint_off -rule DECLFILENAME -file "*Wheels.sv"
+lint_off -rule PINMISSING -file "*Wheels.sv"
+lint_off -rule PINCONNECTEMPTY -file "*Wheels.sv"
+// The stand-ins of tests/lint/emu/
+lint_off -file "*tests*lint*emu*"
+// HPS_BUS is one inout bus that hps_io both reads and drives; its loop is
+// reported at the port declaration in sys/emu_ports.vh.
+lint_off -rule UNOPTFLAT -file "*emu_ports.vh" -match "*HPS_BUS*"
